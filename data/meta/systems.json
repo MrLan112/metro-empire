@@ -1,0 +1,2841 @@
+{
+ "systems": {
+  "moscow": {
+   "qid": "Q5499",
+   "city": "Q649",
+   "country": "Q159",
+   "nameRu": "Московский метрополитен",
+   "nameEn": "Moscow Metro",
+   "opened": "1935",
+   "coord": {
+    "lat": 55.7502,
+    "lon": 37.6186
+   }
+  },
+  "saint-petersburg": {
+   "qid": "Q250225",
+   "city": "Q2191",
+   "country": "Q159",
+   "nameRu": "Петербургский метрополитен",
+   "nameEn": "Saint Petersburg Metro",
+   "opened": "1955",
+   "coord": {
+    "lat": 59.95,
+    "lon": 30.316666666
+   }
+  },
+  "london": {
+   "qid": "Q20075",
+   "city": "Q23306",
+   "country": "Q145",
+   "nameRu": "Лондонский метрополитен",
+   "nameEn": "London Underground",
+   "opened": "1890",
+   "coord": {
+    "lat": 51.49277778,
+    "lon": -0.10083333
+   }
+  },
+  "paris": {
+   "qid": "Q50716",
+   "city": "Q90",
+   "country": "Q142",
+   "nameRu": "Парижский метрополитен",
+   "nameEn": "Paris Métro",
+   "opened": "1900",
+   "coord": {
+    "lat": 48.856944444444,
+    "lon": 2.3513888888889
+   }
+  },
+  "berlin": {
+   "qid": "Q68646",
+   "city": "Q64",
+   "country": "Q183",
+   "nameRu": "Берлинский метрополитен",
+   "nameEn": "Berlin U-Bahn",
+   "opened": "1902",
+   "coord": {
+    "lat": 52.49936,
+    "lon": 13.37405
+   }
+  },
+  "madrid": {
+   "qid": "Q191987",
+   "city": "Q5756",
+   "country": "Q29",
+   "nameRu": "Мадридский метрополитен",
+   "nameEn": "Madrid Metro",
+   "opened": "1919",
+   "coord": {
+    "lat": 40.42526,
+    "lon": -3.69063
+   }
+  },
+  "barcelona": {
+   "qid": "Q237189",
+   "city": "Q1492",
+   "country": "Q29",
+   "nameRu": "Барселонский метрополитен",
+   "nameEn": "Barcelona Metro",
+   "opened": "1924",
+   "coord": {
+    "lat": 41.394,
+    "lon": 2.14418
+   }
+  },
+  "rome": {
+   "qid": "Q237480",
+   "city": "Q220",
+   "country": "Q38",
+   "nameRu": "Римский метрополитен",
+   "nameEn": "Rome Metro",
+   "coord": {
+    "lat": 41.893055555555556,
+    "lon": 12.482777777777777
+   }
+  },
+  "milan": {
+   "qid": "Q735559",
+   "city": "Q490",
+   "country": "Q38",
+   "nameRu": "Миланский метрополитен",
+   "nameEn": "Milan Metro",
+   "opened": "1964",
+   "coord": {
+    "lat": 45.466944444,
+    "lon": 9.19
+   }
+  },
+  "lisbon": {
+   "qid": "Q746032",
+   "city": "Q597",
+   "country": "Q45",
+   "nameRu": "Лиссабонский метрополитен",
+   "nameEn": "Lisbon Metro",
+   "opened": "1959",
+   "coord": {
+    "lat": 38.71666666666667,
+    "lon": -9.15
+   }
+  },
+  "vienna": {
+   "qid": "Q209400",
+   "city": "Q1741",
+   "country": "Q40",
+   "nameRu": "Венский метрополитен",
+   "nameEn": "Vienna metro",
+   "opened": "1978",
+   "coord": {
+    "lat": 48.2415,
+    "lon": 16.3632
+   }
+  },
+  "prague": {
+   "qid": "Q190271",
+   "city": "Q1085",
+   "country": "Q213",
+   "nameRu": "Пражский метрополитен",
+   "nameEn": "Prague Metro",
+   "opened": "1974",
+   "coord": {
+    "lat": 50.0875,
+    "lon": 14.421388888
+   }
+  },
+  "warsaw": {
+   "qid": "Q320028",
+   "city": "Q270",
+   "country": "Q36",
+   "nameRu": "Варшавский метрополитен",
+   "nameEn": "Warsaw Metro",
+   "opened": "1995",
+   "coord": {
+    "lat": 52.21666666666667,
+    "lon": 21.033333333333335
+   }
+  },
+  "budapest": {
+   "qid": "Q211044",
+   "city": "Q1781",
+   "country": "Q28",
+   "nameRu": "Будапештский метрополитен",
+   "nameEn": "Budapest Metro",
+   "opened": "1896",
+   "coord": {
+    "lat": 47.498333333333,
+    "lon": 19.040833333333
+   }
+  },
+  "kyiv": {
+   "qid": "Q215871",
+   "city": "Q1899",
+   "country": "Q212",
+   "nameRu": "Киевский метрополитен",
+   "nameEn": "Kyiv Metro",
+   "opened": "1960",
+   "coord": {
+    "lat": 50.45,
+    "lon": 30.523611111
+   }
+  },
+  "minsk": {
+   "qid": "Q232164",
+   "city": "Q2280",
+   "country": "Q184",
+   "nameRu": "Минский метрополитен",
+   "nameEn": "Minsk Metro",
+   "opened": "1984",
+   "coord": {
+    "lat": 53.89472222222222,
+    "lon": 27.548333333333332
+   }
+  },
+  "istanbul": {
+   "qid": "Q498172",
+   "city": "Q534799",
+   "country": "Q43",
+   "nameRu": "Стамбульский метрополитен",
+   "nameEn": "Istanbul Metro",
+   "opened": "1989",
+   "coord": {
+    "lat": 41.01,
+    "lon": 28.960277777777776
+   }
+  },
+  "athens": {
+   "qid": "Q336488",
+   "city": "Q755165",
+   "country": "Q41",
+   "nameRu": "Афинский метрополитен",
+   "nameEn": "Athens Metro",
+   "opened": "1869",
+   "coord": {
+    "lat": 37.975466703141976,
+    "lon": 23.735458772626707
+   }
+  },
+  "stockholm": {
+   "qid": "Q272926",
+   "city": "Q104231",
+   "country": "Q34",
+   "nameRu": "Стокгольмский метрополитен",
+   "nameEn": "Stockholm Metro",
+   "opened": "1950",
+   "coord": {
+    "lat": 59.333333333333336,
+    "lon": 18.05
+   }
+  },
+  "helsinki": {
+   "qid": "Q207287",
+   "city": "Q1757",
+   "country": "Q33",
+   "nameRu": "Хельсинкский метрополитен",
+   "nameEn": "Helsinki Metro",
+   "opened": "1982",
+   "coord": {
+    "lat": 60.21028,
+    "lon": 25.07806
+   }
+  },
+  "amsterdam": {
+   "qid": "Q260870",
+   "city": "Q9899",
+   "country": "Q55",
+   "nameRu": "Амстердамский метрополитен",
+   "nameEn": "Amsterdam Metro",
+   "opened": "1977",
+   "coord": {
+    "lat": 52.366666666,
+    "lon": 4.883333333
+   }
+  },
+  "brussels": {
+   "qid": "Q506298",
+   "city": "Q240",
+   "country": "Q31",
+   "nameRu": "Брюссельский метрополитен",
+   "nameEn": "Brussels Metro",
+   "coord": {
+    "lat": 50.846666666,
+    "lon": 4.3525
+   }
+  },
+  "tokyo": {
+   "qid": "Q962135",
+   "city": "Q1490",
+   "country": "Q17",
+   "nameRu": "Токийский метрополитен",
+   "nameEn": "Tokyo subway",
+   "coord": {
+    "lat": 35.689444444,
+    "lon": 139.691666666
+   }
+  },
+  "osaka": {
+   "qid": "Q303026",
+   "city": "Q35765",
+   "country": "Q17",
+   "nameRu": "Осакский метрополитен",
+   "nameEn": "Osaka Metro",
+   "coord": {
+    "lat": 34.69375,
+    "lon": 135.502111111
+   }
+  },
+  "seoul": {
+   "qid": "Q16950",
+   "city": "Q8684",
+   "country": "Q884",
+   "nameRu": "Сеульский метрополитен",
+   "nameEn": "Seoul Metropolitan Subway",
+   "opened": "1974",
+   "coord": {
+    "lat": 37.56,
+    "lon": 126.99
+   }
+  },
+  "busan": {
+   "qid": "Q51972",
+   "city": "Q16520",
+   "country": "Q884",
+   "nameRu": "Пусанский метрополитен",
+   "nameEn": "Busan Metro",
+   "opened": "1985",
+   "coord": {
+    "lat": 35.18,
+    "lon": 129.075
+   }
+  },
+  "beijing": {
+   "qid": "Q235319",
+   "city": "Q956",
+   "country": "Q148",
+   "nameRu": "Пекинский метрополитен",
+   "nameEn": "Beijing Subway",
+   "opened": "1971",
+   "coord": {
+    "lat": 39.9138,
+    "lon": 116.3916
+   }
+  },
+  "shanghai": {
+   "qid": "Q462201",
+   "city": "Q8686",
+   "country": "Q148",
+   "nameRu": "Шанхайский метрополитен",
+   "nameEn": "Shanghai Metro",
+   "opened": "1993",
+   "coord": {
+    "lat": 31.166666666,
+    "lon": 121.466666666
+   }
+  },
+  "guangzhou": {
+   "qid": "Q660751",
+   "city": "Q16572",
+   "country": "Q148",
+   "nameRu": "Метрополитен Гуанчжоу",
+   "nameEn": "Guangzhou Metro",
+   "opened": "1997",
+   "coord": {
+    "lat": 23.108888888889,
+    "lon": 113.26472222222
+   }
+  },
+  "shenzhen": {
+   "qid": "Q867680",
+   "city": "Q15174",
+   "country": "Q148",
+   "nameRu": "Шэньчжэньский метрополитен",
+   "nameEn": "Shenzhen Metro",
+   "opened": "2004",
+   "coord": {
+    "lat": 22.535,
+    "lon": 114.054
+   }
+  },
+  "hong-kong": {
+   "qid": "Q14751",
+   "city": "Q8646",
+   "country": "Q1054923",
+   "nameRu": "Гонконгский метрополитен",
+   "nameEn": "MTR",
+   "opened": "1979",
+   "coord": {
+    "lat": 22.278333333,
+    "lon": 114.158611111
+   }
+  },
+  "singapore": {
+   "qid": "Q40176",
+   "city": "Q334",
+   "country": "Q334",
+   "nameRu": "Сингапурский метрополитен",
+   "nameEn": "Mass Rapid Transit",
+   "opened": "1987",
+   "coord": {
+    "lat": 1.3,
+    "lon": 103.8
+   }
+  },
+  "delhi": {
+   "qid": "Q271195",
+   "city": "Q1353",
+   "country": "Q668",
+   "nameRu": "Делийский метрополитен",
+   "nameEn": "Delhi Metro",
+   "opened": "2002",
+   "coord": {
+    "lat": 28.61472222,
+    "lon": 77.21194444
+   }
+  },
+  "mumbai": {
+   "qid": "Q646414",
+   "city": "Q1156",
+   "country": "Q668",
+   "nameRu": "Мумбайский метрополитен",
+   "nameEn": "Mumbai Metro",
+   "opened": "2014",
+   "coord": {
+    "lat": 19.075833333,
+    "lon": 72.8775
+   }
+  },
+  "bangkok": {
+   "qid": "Q806501",
+   "city": "Q1861",
+   "country": "Q869",
+   "nameRu": "BTS Skytrain (система метро, Бангкок)",
+   "nameEn": "BTS Skytrain",
+   "opened": "1999",
+   "coord": {
+    "lat": 13.802583,
+    "lon": 100.553833
+   }
+  },
+  "bangkok-mrt": {
+   "qid": "Q806485",
+   "city": "Q1861",
+   "country": "Q869",
+   "nameRu": "Подземное метро Бангкока",
+   "nameEn": "MRT",
+   "opened": "2004",
+   "coord": {
+    "lat": 13.75,
+    "lon": 100.516666666
+   }
+  },
+  "tashkent": {
+   "qid": "Q491886",
+   "city": "Q269",
+   "country": "Q265",
+   "nameRu": "Ташкентский метрополитен",
+   "nameEn": "Tashkent Metro",
+   "opened": "1977",
+   "coord": {
+    "lat": 41.311111111,
+    "lon": 69.279722222
+   }
+  },
+  "almaty": {
+   "qid": "Q484433",
+   "city": "Q35493",
+   "country": "Q232",
+   "nameRu": "Алматинский метрополитен",
+   "nameEn": "Almaty Metro",
+   "opened": "2011",
+   "coord": {
+    "lat": 43.24,
+    "lon": 76.915
+   }
+  },
+  "novosibirsk": {
+   "qid": "Q272558",
+   "city": "Q883",
+   "country": "Q159",
+   "nameRu": "Новосибирский метрополитен",
+   "nameEn": "Novosibirsk Metro",
+   "opened": "1986",
+   "coord": {
+    "lat": 55.033333333,
+    "lon": 82.916666666
+   }
+  },
+  "yekaterinburg": {
+   "qid": "Q750441",
+   "city": "Q887",
+   "country": "Q159",
+   "nameRu": "Екатеринбургский метрополитен",
+   "nameEn": "Yekaterinburg Metro",
+   "opened": "1991",
+   "coord": {
+    "lat": 56.83543,
+    "lon": 60.61283
+   }
+  },
+  "kazan": {
+   "qid": "Q494079",
+   "city": "Q900",
+   "country": "Q159",
+   "nameRu": "Казанский метрополитен",
+   "nameEn": "Kazan Metro",
+   "opened": "2005",
+   "coord": {
+    "lat": 55.7956,
+    "lon": 49.1061
+   }
+  },
+  "nizhny-novgorod": {
+   "qid": "Q333696",
+   "city": "Q891",
+   "country": "Q159",
+   "nameRu": "Нижегородский метрополитен",
+   "nameEn": "Nizhny Novgorod Metro",
+   "opened": "1985",
+   "coord": {
+    "lat": 56.326944444,
+    "lon": 44.0075
+   }
+  },
+  "samara": {
+   "qid": "Q2106",
+   "city": "Q894",
+   "country": "Q159",
+   "nameRu": "Самарский метрополитен",
+   "nameEn": "Samara Metro",
+   "opened": "1987",
+   "coord": {
+    "lat": 53.202,
+    "lon": 50.222
+   }
+  },
+  "new-york": {
+   "qid": "Q7733",
+   "city": "Q60",
+   "country": "Q30",
+   "nameRu": "Нью-Йоркский метрополитен",
+   "nameEn": "New York City Subway",
+   "opened": "1904",
+   "coord": {
+    "lat": 40.7,
+    "lon": -74
+   }
+  },
+  "chicago": {
+   "qid": "Q820880",
+   "city": "Q1297",
+   "country": "Q30",
+   "nameRu": "Чикагский метрополитен",
+   "nameEn": "Chicago \"L\"",
+   "opened": "1892",
+   "coord": {
+    "lat": 41.85003,
+    "lon": -87.65005
+   }
+  },
+  "washington": {
+   "qid": "Q171221",
+   "city": "Q61",
+   "country": "Q30",
+   "nameRu": "Вашингтонский метрополитен",
+   "nameEn": "Washington Metro",
+   "opened": "1976",
+   "coord": {
+    "lat": 38.899055555556,
+    "lon": -77.028944444444
+   }
+  },
+  "toronto": {
+   "qid": "Q20379",
+   "city": "Q172",
+   "country": "Q16",
+   "nameRu": "Метрополитен Торонто",
+   "nameEn": "Toronto subway",
+   "opened": "1954",
+   "coord": {
+    "lat": 43.670277777,
+    "lon": -79.386666666
+   }
+  },
+  "montreal": {
+   "qid": "Q392377",
+   "city": "Q340",
+   "country": "Q16",
+   "nameRu": "Монреальский метрополитен",
+   "nameEn": "Montreal Metro",
+   "opened": "1966",
+   "coord": {
+    "lat": 45.508888888,
+    "lon": -73.561666666
+   }
+  },
+  "mexico-city": {
+   "qid": "Q735042",
+   "city": "Q1489",
+   "country": "Q96",
+   "nameRu": "Метрополитен Мехико",
+   "nameEn": "Mexico City Metro",
+   "opened": "1969",
+   "coord": {
+    "lat": 19.419444444,
+    "lon": -99.145555555
+   }
+  },
+  "sao-paulo": {
+   "qid": "Q483343",
+   "city": "Q174",
+   "country": "Q155",
+   "nameRu": "метрополитен Сан-Паулу",
+   "nameEn": "São Paulo Metrô",
+   "opened": "1974",
+   "coord": {
+    "lat": -23.550394444,
+    "lon": -46.633947222
+   }
+  },
+  "rio": {
+   "qid": "Q1133623",
+   "city": "Q8678",
+   "country": "Q155",
+   "nameRu": "метрополитен Рио-де-Жанейро",
+   "nameEn": "Rio de Janeiro Metro",
+   "opened": "1979",
+   "coord": {
+    "lat": -22.911111111,
+    "lon": -43.205555555
+   }
+  },
+  "buenos-aires": {
+   "qid": "Q497044",
+   "city": "Q1486",
+   "country": "Q414",
+   "nameRu": "Метрополитен Буэнос-Айреса",
+   "nameEn": "Buenos Aires Underground",
+   "opened": "1913",
+   "coord": {
+    "lat": -34.599722222,
+    "lon": -58.381944444
+   }
+  },
+  "santiago": {
+   "qid": "Q913314",
+   "city": "Q2887",
+   "country": "Q298",
+   "nameRu": "Метрополитен Сантьяго",
+   "nameEn": "Santiago Metro",
+   "opened": "1975",
+   "coord": {
+    "lat": -33.4375,
+    "lon": -70.65
+   }
+  },
+  "lima": {
+   "qid": "Q139738",
+   "city": "Q2868",
+   "country": "Q419",
+   "nameRu": "Лимский метрополитен",
+   "nameEn": "Lima and Callao Subway",
+   "opened": "1990",
+   "coord": {
+    "lat": -12.06,
+    "lon": -77.0375
+   }
+  },
+  "medellin": {
+   "qid": "Q654751",
+   "city": "Q48278",
+   "country": "Q739",
+   "nameRu": "Медельинский метрополитен",
+   "nameEn": "Medellín Metro",
+   "opened": "1995"
+  },
+  "cairo": {
+   "qid": "Q685381",
+   "city": "Q85",
+   "country": "Q79",
+   "nameRu": "Каирский метрополитен",
+   "nameEn": "Cairo Metro",
+   "opened": "1987",
+   "coord": {
+    "lat": 30.044444444,
+    "lon": 31.235833333
+   }
+  },
+  "algiers": {
+   "qid": "Q728045",
+   "city": "Q3561",
+   "country": "Q262",
+   "nameRu": "Алжирский метрополитен",
+   "nameEn": "Algiers Metro",
+   "opened": "2011",
+   "coord": {
+    "lat": 36.776388888,
+    "lon": 3.058611111
+   }
+  },
+  "tbilisi": {
+   "qid": "Q37006",
+   "city": "Q994",
+   "country": "Q230",
+   "nameRu": "Тбилисский метрополитен",
+   "nameEn": "Tbilisi Metro",
+   "opened": "1966",
+   "coord": {
+    "lat": 41.7225,
+    "lon": 44.7925
+   }
+  },
+  "baku": {
+   "qid": "Q213271",
+   "city": "Q9248",
+   "country": "Q227",
+   "nameRu": "Бакинский метрополитен",
+   "nameEn": "Baku Metro",
+   "opened": "1940",
+   "coord": {
+    "lat": 40.366655555,
+    "lon": 49.835183333
+   }
+  },
+  "kharkiv": {
+   "qid": "Q673320",
+   "city": "Q42308",
+   "country": "Q212",
+   "nameRu": "Харьковский метрополитен",
+   "nameEn": "Kharkiv Metro",
+   "opened": "1975",
+   "coord": {
+    "lat": 49.9925,
+    "lon": 36.231111111
+   }
+  },
+  "dnipro": {
+   "qid": "Q219374",
+   "city": "Q48256",
+   "country": "Q212",
+   "nameRu": "Днипровский метрополитен",
+   "nameEn": "Dnipro Metro",
+   "opened": "1995",
+   "coord": {
+    "lat": 48.4675,
+    "lon": 35.04
+   }
+  },
+  "sofia": {
+   "qid": "Q234707",
+   "city": "Q4442915",
+   "country": "Q219",
+   "nameRu": "Софийский метрополитен",
+   "nameEn": "Sofia Metro",
+   "opened": "1998",
+   "coord": {
+    "lat": 42.69751111111111,
+    "lon": 23.32415
+   }
+  },
+  "bucharest": {
+   "qid": "Q622884",
+   "city": "Q19660",
+   "country": "Q218",
+   "nameRu": "Бухарестский метрополитен",
+   "nameEn": "Bucharest Metro",
+   "opened": "1979",
+   "coord": {
+    "lat": 44.4,
+    "lon": 26.083333333
+   }
+  },
+  "hamburg": {
+   "qid": "Q6445",
+   "city": "Q1055",
+   "country": "Q183",
+   "nameRu": "Гамбургский метрополитен",
+   "nameEn": "Hamburg U-Bahn",
+   "opened": "1912",
+   "coord": {
+    "lat": 53.566666666667,
+    "lon": 10.033333333333
+   }
+  },
+  "munich": {
+   "qid": "Q164054",
+   "city": "Q1726",
+   "country": "Q183",
+   "nameRu": "Мюнхенский метрополитен",
+   "nameEn": "Munich U-Bahn",
+   "coord": {
+    "lat": 48.133333333333,
+    "lon": 11.566666666667
+   }
+  },
+  "oslo": {
+   "qid": "Q24492",
+   "city": "Q5245991",
+   "country": "Q20",
+   "nameRu": "метрополитен Осло",
+   "nameEn": "Oslo Metro",
+   "opened": "1928",
+   "coord": {
+    "lat": 59.91183,
+    "lon": 10.73367
+   }
+  },
+  "lyon": {
+   "qid": "Q1552",
+   "city": "Q456",
+   "country": "Q142",
+   "nameRu": "Лионский метрополитен",
+   "nameEn": "Lyon Metro",
+   "opened": "1978",
+   "coord": {
+    "lat": 45.758888888889,
+    "lon": 4.8413888888889
+   }
+  },
+  "marseille": {
+   "qid": "Q275267",
+   "city": "Q23482",
+   "country": "Q142",
+   "nameRu": "Марсельский метрополитен",
+   "nameEn": "Marseille Metro",
+   "opened": "1977",
+   "coord": {
+    "lat": 43.2975,
+    "lon": 5.3769444444444
+   }
+  },
+  "naples": {
+   "qid": "Q747184",
+   "city": "Q2634",
+   "country": "Q38",
+   "nameRu": "Неаполитанский метрополитен",
+   "nameEn": "Naples Metro",
+   "opened": "1993",
+   "coord": {
+    "lat": 40.835833333,
+    "lon": 14.248611111
+   }
+  },
+  "genoa": {
+   "qid": "Q1163754",
+   "city": "Q1449",
+   "country": "Q38",
+   "nameRu": "Генуэзский метрополитен",
+   "nameEn": "Genoa Metro",
+   "opened": "1990",
+   "coord": {
+    "lat": 44.407186111,
+    "lon": 8.933983333
+   }
+  },
+  "seville": {
+   "qid": "Q309023",
+   "city": "Q8717",
+   "country": "Q29",
+   "nameRu": "Севильский метрополитен",
+   "nameEn": "Seville Metro",
+   "coord": {
+    "lat": 37.37861111111111,
+    "lon": -5.979444444444445
+   }
+  },
+  "bilbao": {
+   "qid": "Q325309",
+   "city": "Q93366",
+   "country": "Q29",
+   "nameRu": "метрополитен Бильбао",
+   "nameEn": "Metro Bilbao",
+   "opened": "1995",
+   "coord": {
+    "lat": 43.2627,
+    "lon": -2.9354
+   }
+  },
+  "valencia": {
+   "qid": "Q511171",
+   "city": "Q8818",
+   "country": "Q29",
+   "nameRu": "Метрополитен Валенсии",
+   "nameEn": "Metrovalencia",
+   "coord": {
+    "lat": 39.47,
+    "lon": -0.376388888
+   }
+  },
+  "rotterdam": {
+   "qid": "Q691704",
+   "city": "Q2680952",
+   "country": "Q55",
+   "nameRu": "Роттердамский метрополитен",
+   "nameEn": "Rotterdam Metro",
+   "opened": "1968",
+   "coord": {
+    "lat": 51.92,
+    "lon": 4.48
+   }
+  },
+  "nuremberg": {
+   "qid": "Q697512",
+   "city": "Q2090",
+   "country": "Q183",
+   "nameRu": "Нюрнбергский метрополитен",
+   "nameEn": "Nuremberg U-Bahn",
+   "opened": "1972",
+   "coord": {
+    "lat": 49.45,
+    "lon": 11.083333333333
+   }
+  },
+  "bengaluru": {
+   "qid": "Q279343",
+   "city": "Q1355",
+   "country": "Q668",
+   "nameRu": "Бангалорский метрополитен",
+   "nameEn": "Namma Metro",
+   "opened": "2011",
+   "coord": {
+    "lat": 12.9791198,
+    "lon": 77.5912997
+   }
+  },
+  "chennai": {
+   "qid": "Q1639576",
+   "city": "Q1352",
+   "country": "Q668",
+   "nameRu": "Ченнайский метрополитен",
+   "nameEn": "Chennai Metro",
+   "opened": "2015",
+   "coord": {
+    "lat": 13.0825,
+    "lon": 80.275
+   }
+  },
+  "kolkata": {
+   "qid": "Q1048849",
+   "city": "Q3349812",
+   "country": "Q668",
+   "nameRu": "Калькуттский метрополитен",
+   "nameEn": "Kolkata Metro",
+   "opened": "1984",
+   "coord": {
+    "lat": 22.541111111,
+    "lon": 88.337777777
+   }
+  },
+  "hyderabad": {
+   "qid": "Q646209",
+   "city": "Q1361",
+   "country": "Q668",
+   "nameRu": "Хайдарабадский метрополитен",
+   "nameEn": "Hyderabad Metro",
+   "opened": "2017",
+   "coord": {
+    "lat": 17.361666666,
+    "lon": 78.474722222
+   }
+  },
+  "jaipur": {
+   "qid": "Q6124135",
+   "city": "Q66485",
+   "country": "Q668",
+   "nameRu": "Метрополитен Джайпура",
+   "nameEn": "Jaipur Metro",
+   "opened": "2015",
+   "coord": {
+    "lat": 26.9156,
+    "lon": 75.8183
+   }
+  },
+  "lucknow": {
+   "qid": "Q6697779",
+   "city": "Q47916",
+   "country": "Q668",
+   "nameRu": "метрополитен Лакхнау",
+   "nameEn": "Lucknow Metro",
+   "opened": "2017",
+   "coord": {
+    "lat": 26.847,
+    "lon": 80.947
+   }
+  },
+  "ahmedabad": {
+   "qid": "Q1895288",
+   "city": "Q1070",
+   "country": "Q668",
+   "nameRu": "Гуджаратский метрополитен",
+   "nameEn": "Ahmedabad Metro",
+   "opened": "2019",
+   "coord": {
+    "lat": 23.021944444,
+    "lon": 72.579722222
+   }
+  },
+  "pune": {
+   "qid": "Q3595697",
+   "city": "Q7260110",
+   "country": "Q668",
+   "nameRu": "Метрополитен Пуны",
+   "nameEn": "Pune Metro",
+   "coord": {
+    "lat": 18.5221,
+    "lon": 73.8545
+   }
+  },
+  "kochi": {
+   "qid": "Q3522910",
+   "city": "Q1356097",
+   "country": "Q668",
+   "nameRu": "Кочинский метрополитен",
+   "nameEn": "Kochi Metro",
+   "opened": "2017",
+   "coord": {
+    "lat": 9.9672,
+    "lon": 76.2456
+   }
+  },
+  "nagpur": {
+   "qid": "Q6959014",
+   "city": "Q1513",
+   "country": "Q668",
+   "nameRu": "Нагпурский метрополитен",
+   "nameEn": "Nagpur Metro Rail",
+   "opened": "2019",
+   "coord": {
+    "lat": 21.149722222,
+    "lon": 79.080555555
+   }
+  },
+  "nanjing": {
+   "qid": "Q429366",
+   "city": "Q16666",
+   "country": "Q148",
+   "nameRu": "Нанкинский метрополитен",
+   "nameEn": "Nanjing Metro",
+   "opened": "2005",
+   "coord": {
+    "lat": 32.060833333333335,
+    "lon": 118.77888888888889
+   }
+  },
+  "tianjin": {
+   "qid": "Q515817",
+   "city": "Q11736",
+   "country": "Q148",
+   "nameRu": "Тяньцзиньский метрополитен",
+   "nameEn": "Tianjin Metro",
+   "opened": "1984",
+   "coord": {
+    "lat": 39.14666666666667,
+    "lon": 117.20555555555555
+   }
+  },
+  "xian": {
+   "qid": "Q555733",
+   "city": "Q5826",
+   "country": "Q148",
+   "nameRu": "Сианьский метрополитен",
+   "nameEn": "Xi'an Metro",
+   "opened": "2011",
+   "coord": {
+    "lat": 34.261111111,
+    "lon": 108.942222222
+   }
+  },
+  "shenyang": {
+   "qid": "Q646466",
+   "city": "Q11720",
+   "country": "Q148",
+   "nameRu": "Шэньянский метрополитен",
+   "nameEn": "Shenyang Metro",
+   "opened": "2010",
+   "coord": {
+    "lat": 41.8025,
+    "lon": 123.428055555
+   }
+  },
+  "chengdu": {
+   "qid": "Q1660063",
+   "city": "Q30002",
+   "country": "Q148",
+   "nameRu": "Метрополитен Чэнду",
+   "nameEn": "Chengdu Metro",
+   "opened": "2010",
+   "coord": {
+    "lat": 30.66,
+    "lon": 104.063333333
+   }
+  },
+  "wuhan": {
+   "qid": "Q1660441",
+   "city": "Q11746",
+   "country": "Q148",
+   "nameRu": "Уханьский метрополитен",
+   "nameEn": "Wuhan Metro",
+   "opened": "2004",
+   "coord": {
+    "lat": 30.587222222,
+    "lon": 114.288055555
+   }
+  },
+  "hangzhou": {
+   "qid": "Q2419742",
+   "city": "Q4970",
+   "country": "Q148",
+   "nameRu": "Метрополитен Ханчжоу",
+   "nameEn": "Hangzhou Metro",
+   "opened": "2012",
+   "coord": {
+    "lat": 30.3063,
+    "lon": 120.2396
+   }
+  },
+  "chongqing": {
+   "qid": "Q1190894",
+   "city": "Q11725",
+   "country": "Q148",
+   "nameRu": "Чунцинский метрополитен",
+   "nameEn": "Chongqing Rail Transit",
+   "opened": "2005",
+   "coord": {
+    "lat": 29.55,
+    "lon": 106.506944444
+   }
+  },
+  "suzhou": {
+   "qid": "Q914748",
+   "city": "Q42622",
+   "country": "Q148",
+   "nameRu": "Метрополитен Сучжоу",
+   "nameEn": "Suzhou Metro",
+   "opened": "2012",
+   "coord": {
+    "lat": 31.3,
+    "lon": 120.619444444
+   }
+  },
+  "qingdao": {
+   "qid": "Q2620251",
+   "city": "Q170322",
+   "country": "Q148",
+   "nameRu": "Метрополитен Циндао",
+   "nameEn": "Qingdao Metro",
+   "opened": "2015",
+   "coord": {
+    "lat": 36.116666666,
+    "lon": 120.4
+   }
+  },
+  "zhengzhou": {
+   "qid": "Q1002598",
+   "city": "Q30340",
+   "country": "Q148",
+   "nameRu": "Чжэнчжоуский метрополитен",
+   "nameEn": "Zhengzhou Metro",
+   "opened": "2013",
+   "coord": {
+    "lat": 34.74919,
+    "lon": 113.66051
+   }
+  },
+  "kunming": {
+   "qid": "Q1660425",
+   "city": "Q182852",
+   "country": "Q148",
+   "nameRu": "Куньминский метрополитен",
+   "nameEn": "Kunming Metro",
+   "opened": "2012",
+   "coord": {
+    "lat": 25.043333333,
+    "lon": 102.706111111
+   }
+  },
+  "dalian": {
+   "qid": "Q1660254",
+   "city": "Q74881",
+   "country": "Q148",
+   "nameRu": "Метрополитен Даляня",
+   "nameEn": "Dalian Metro",
+   "opened": "2003",
+   "coord": {
+    "lat": 38.9882,
+    "lon": 121.6592
+   }
+  },
+  "harbin": {
+   "qid": "Q2688234",
+   "city": "Q42956",
+   "country": "Q148",
+   "nameRu": "Харбинский метрополитен",
+   "nameEn": "Harbin Metro",
+   "opened": "2013",
+   "coord": {
+    "lat": 45.75,
+    "lon": 126.63333333333334
+   }
+  },
+  "hefei": {
+   "qid": "Q2688118",
+   "city": "Q185684",
+   "country": "Q148",
+   "nameRu": "Хэфэйский метрополитен",
+   "nameEn": "Hefei Metro",
+   "opened": "2016",
+   "coord": {
+    "lat": 31.86389,
+    "lon": 117.28083
+   }
+  },
+  "fuzhou": {
+   "qid": "Q1022261",
+   "city": "Q68481",
+   "country": "Q148",
+   "nameRu": "Фучжоуский метрополитен",
+   "nameEn": "Fuzhou Metro",
+   "opened": "2016",
+   "coord": {
+    "lat": 26.076944444,
+    "lon": 119.291666666
+   }
+  },
+  "xiamen": {
+   "qid": "Q10911453",
+   "city": "Q68744",
+   "country": "Q148",
+   "nameRu": "Сямыньский метрополитен",
+   "nameEn": "Xiamen Metro",
+   "opened": "2017",
+   "coord": {
+    "lat": 24.479722222,
+    "lon": 118.081944444
+   }
+  },
+  "nanning": {
+   "qid": "Q10907375",
+   "city": "Q179608",
+   "country": "Q148",
+   "nameRu": "Наньнинский метрополитен",
+   "nameEn": "Nanning Rail Transit",
+   "opened": "2016",
+   "coord": {
+    "lat": 22.81918,
+    "lon": 108.31501
+   }
+  },
+  "wuxi": {
+   "qid": "Q2620237",
+   "city": "Q42651",
+   "country": "Q148",
+   "nameRu": "Метрополитен Уси",
+   "nameEn": "Wuxi Metro",
+   "opened": "2014",
+   "coord": {
+    "lat": 31.566667,
+    "lon": 120.283333
+   }
+  },
+  "ningbo": {
+   "qid": "Q1000022",
+   "city": "Q42780",
+   "country": "Q148",
+   "nameRu": "Метрополитен Нинбо",
+   "nameEn": "Ningbo Rail Transit",
+   "opened": "2014",
+   "coord": {
+    "lat": 29.875,
+    "lon": 121.54916666666666
+   }
+  },
+  "changsha": {
+   "qid": "Q1054256",
+   "city": "Q174091",
+   "country": "Q148",
+   "nameRu": "Метрополитен Чанши",
+   "nameEn": "Changsha Metro",
+   "opened": "2014",
+   "coord": {
+    "lat": 28.20349,
+    "lon": 112.95767
+   }
+  },
+  "jinan": {
+   "qid": "Q16259331",
+   "city": "Q170247",
+   "country": "Q148",
+   "nameRu": "Цзинаньский метрополитен",
+   "nameEn": "Jinan Metro",
+   "opened": "2019",
+   "coord": {
+    "lat": 36.666666666,
+    "lon": 116.983333333
+   }
+  },
+  "kaohsiung": {
+   "qid": "Q700041",
+   "city": "Q181557",
+   "country": "Q865",
+   "nameRu": "Гаосюнский метрополитен",
+   "nameEn": "Kaohsiung Metro",
+   "opened": "2008",
+   "coord": {
+    "lat": 22.62472,
+    "lon": 120.30139
+   }
+  },
+  "los-angeles": {
+   "qid": "Q1339558",
+   "city": "Q65",
+   "country": "Q30",
+   "nameRu": "Метрополитен Лос-Анджелеса",
+   "nameEn": "Los Angeles Metro Rail",
+   "opened": "1990",
+   "coord": {
+    "lat": 34.05223,
+    "lon": -118.24368
+   }
+  },
+  "atlanta": {
+   "qid": "Q6714497",
+   "city": "Q23556",
+   "country": "Q30",
+   "nameRu": "MARTA rail",
+   "nameEn": "MARTA rail",
+   "opened": "1979",
+   "coord": {
+    "lat": 33.75694444444444,
+    "lon": -84.39027777777778
+   }
+  },
+  "philadelphia": {
+   "qid": "Q11158637",
+   "city": "Q1345",
+   "country": "Q30",
+   "nameRu": "Метрополитен Филадельфии",
+   "nameEn": "SEPTA Metro",
+   "coord": {
+    "lat": 39.952777777,
+    "lon": -75.163611111
+   }
+  },
+  "miami": {
+   "qid": "Q1926608",
+   "city": "Q468557",
+   "country": "Q30",
+   "nameRu": "Метрополитен Майами",
+   "nameEn": "Miami Metrorail",
+   "opened": "1984",
+   "coord": {
+    "lat": 25.774167,
+    "lon": -80.193611
+   }
+  },
+  "panama": {
+   "qid": "Q3295198",
+   "city": "Q3306",
+   "country": "Q804",
+   "nameRu": "Панамский метрополитен",
+   "nameEn": "Panama Metro",
+   "opened": "2014",
+   "coord": {
+    "lat": 8.98333333,
+    "lon": -79.51666667
+   }
+  },
+  "quito": {
+   "qid": "Q3333791",
+   "city": "Q2900",
+   "country": "Q736",
+   "nameRu": "Метрополитен Кито",
+   "nameEn": "Quito Metro",
+   "coord": {
+    "lat": -0.22,
+    "lon": -78.5125
+   }
+  },
+  "jakarta": {
+   "qid": "Q3333785",
+   "city": "Q3630",
+   "country": "Q252",
+   "nameRu": "Метрополитен Джакарты",
+   "nameEn": "Jakarta MRT",
+   "opened": "2019",
+   "coord": {
+    "lat": -6.175,
+    "lon": 106.8275
+   }
+  },
+  "hanoi": {
+   "qid": "Q1934701",
+   "city": "Q1858",
+   "country": "Q881",
+   "nameRu": "Ханойский метрополитен",
+   "nameEn": "Hanoi Metro",
+   "coord": {
+    "lat": 21.0245,
+    "lon": 105.84117
+   }
+  },
+  "ho-chi-minh": {
+   "qid": "Q2198304",
+   "city": "Q1854",
+   "country": "Q881",
+   "nameRu": "Хошиминский метрополитен",
+   "nameEn": "Ho Chi Minh City Metro"
+  },
+  "dhaka": {
+   "qid": "Q5268740",
+   "city": "Q1354",
+   "country": "Q902",
+   "nameRu": "Метрополитен Дакки",
+   "nameEn": "Dhaka Metro Rail",
+   "coord": {
+    "lat": 23.728888888,
+    "lon": 90.394444444
+   }
+  },
+  "casablanca": {
+   "qid": "Q501481",
+   "city": "Q7903",
+   "country": "Q1028",
+   "nameRu": "Метрополитен Касабланки",
+   "nameEn": "Casablanca metro (project)"
+  },
+  "thessaloniki": {
+   "qid": "Q1326567",
+   "city": "Q6627746",
+   "country": "Q41",
+   "nameRu": "Салоникский метрополитен",
+   "nameEn": "Thessaloniki Metro",
+   "opened": "2024",
+   "coord": {
+    "lat": 40.6156,
+    "lon": 22.9601
+   }
+  },
+  "bratislava": {
+   "qid": "Q12041084",
+   "city": "Q1780",
+   "country": "Q214",
+   "nameRu": "Братиславский метрополитен",
+   "nameEn": "Bratislava Metro"
+  },
+  "zagreb": {
+   "qid": "Q4183746",
+   "city": "Q1435",
+   "country": "Q224",
+   "nameRu": "Загребское лёгкое метро",
+   "nameEn": "Zagreb Metro"
+  },
+  "belgrade": {
+   "qid": "Q1277337",
+   "city": "Q3711",
+   "country": "Q403",
+   "nameRu": "Белградский метрополитен",
+   "nameEn": "Belgrade Metro"
+  },
+  "porto-alegre": {
+   "qid": "Q1418233",
+   "city": "Q40269",
+   "country": "Q155",
+   "nameRu": "метрополитен Порту-Алегри",
+   "nameEn": "Porto Alegre Metro",
+   "opened": "1985",
+   "coord": {
+    "lat": -30.032777777,
+    "lon": -51.23
+   }
+  },
+  "recife": {
+   "qid": "Q1808272",
+   "city": "Q48344",
+   "country": "Q155",
+   "nameRu": "метрополитен Ресифи",
+   "nameEn": "Recife Metro",
+   "opened": "1985",
+   "coord": {
+    "lat": -8.053888888,
+    "lon": -34.880833333
+   }
+  },
+  "fortaleza": {
+   "qid": "Q1847969",
+   "city": "Q43463",
+   "country": "Q155",
+   "nameRu": "Форталезский метрополитен",
+   "nameEn": "Fortaleza Metro",
+   "coord": {
+    "lat": -3.720211669805559,
+    "lon": -38.53437716745625
+   }
+  },
+  "salvador": {
+   "qid": "Q306253",
+   "city": "Q36947",
+   "country": "Q155",
+   "nameRu": "метрополитен Салвадора",
+   "nameEn": "Salvador Metro",
+   "opened": "2014",
+   "coord": {
+    "lat": -12.983055555,
+    "lon": -38.492777777
+   }
+  },
+  "brasilia": {
+   "qid": "Q691322",
+   "city": "Q119158",
+   "country": "Q155",
+   "nameRu": "метрополитен Бразилиа",
+   "nameEn": "Federal District Metro",
+   "opened": "2001",
+   "coord": {
+    "lat": -15.783333333,
+    "lon": -47.75
+   }
+  },
+  "tokyo-toei": {
+   "qid": "Q247782",
+   "city": "Q1490",
+   "country": "Q17",
+   "nameRu": "Метро, управляемое метрополией",
+   "nameEn": "Toei Subway",
+   "opened": "1960",
+   "coord": {
+    "lat": 35.689444444,
+    "lon": 139.691666666
+   }
+  }
+ },
+ "cities": {
+  "Q649": {
+   "nameRu": "Москва",
+   "nameEn": "Moscow",
+   "population": 13274285,
+   "coord": {
+    "lat": 55.75055555555556,
+    "lon": 37.6175
+   }
+  },
+  "Q2191": {
+   "nameRu": "Ленинградская область",
+   "nameEn": "Leningrad Oblast",
+   "population": 2035762,
+   "coord": {
+    "lat": 60.05,
+    "lon": 31.75
+   }
+  },
+  "Q23306": {
+   "nameRu": "Большой Лондон",
+   "nameEn": "Greater London",
+   "population": 8866180,
+   "coord": {
+    "lat": 51.52,
+    "lon": -0.1
+   }
+  },
+  "Q90": {
+   "nameRu": "Париж",
+   "nameEn": "Paris",
+   "population": 2103778,
+   "coord": {
+    "lat": 48.85666666666667,
+    "lon": 2.352222222222222
+   }
+  },
+  "Q64": {
+   "nameRu": "Берлин",
+   "nameEn": "Berlin",
+   "population": 3913644,
+   "coord": {
+    "lat": 52.516666666667,
+    "lon": 13.383333333333
+   }
+  },
+  "Q5756": {
+   "nameRu": "Мадрид",
+   "nameEn": "Community of Madrid",
+   "population": 7001715,
+   "coord": {
+    "lat": 40.42526,
+    "lon": -3.69063
+   }
+  },
+  "Q1492": {
+   "nameRu": "Барселона",
+   "nameEn": "Barcelona",
+   "population": 1731649,
+   "coord": {
+    "lat": 41.3825,
+    "lon": 2.1769444444444
+   }
+  },
+  "Q220": {
+   "nameRu": "Рим",
+   "nameEn": "Rome",
+   "population": 2743851,
+   "coord": {
+    "lat": 41.893055555556,
+    "lon": 12.482777777778
+   }
+  },
+  "Q490": {
+   "nameRu": "Милан",
+   "nameEn": "Milan",
+   "population": 1363093,
+   "coord": {
+    "lat": 45.466944444444,
+    "lon": 9.19
+   }
+  },
+  "Q597": {
+   "nameRu": "Лиссабон",
+   "nameEn": "Lisbon",
+   "population": 545796,
+   "coord": {
+    "lat": 38.708042,
+    "lon": -9.139016
+   }
+  },
+  "Q1741": {
+   "nameRu": "Вена",
+   "nameEn": "Vienna",
+   "population": 2028289,
+   "coord": {
+    "lat": 48.208333333333336,
+    "lon": 16.3725
+   }
+  },
+  "Q1085": {
+   "nameRu": "Прага",
+   "nameEn": "Prague",
+   "population": 1397880,
+   "coord": {
+    "lat": 50.0875,
+    "lon": 14.421388888888888
+   }
+  },
+  "Q270": {
+   "nameRu": "Варшава",
+   "nameEn": "Warsaw",
+   "population": 1862402,
+   "coord": {
+    "lat": 52.23,
+    "lon": 21.011111111111113
+   }
+  },
+  "Q1781": {
+   "nameRu": "Будапешт",
+   "nameEn": "Budapest",
+   "population": 1675777,
+   "coord": {
+    "lat": 47.498333333333,
+    "lon": 19.040833333333
+   }
+  },
+  "Q1899": {
+   "nameRu": "Киев",
+   "nameEn": "Kyiv",
+   "population": 2952301,
+   "coord": {
+    "lat": 50.45,
+    "lon": 30.523611111111
+   }
+  },
+  "Q2280": {
+   "nameRu": "Минск",
+   "nameEn": "Minsk",
+   "population": 1995091,
+   "coord": {
+    "lat": 53.902246,
+    "lon": 27.561837
+   }
+  },
+  "Q534799": {
+   "nameRu": "Стамбул",
+   "nameEn": "Istanbul Province",
+   "population": 15655924,
+   "coord": {
+    "lat": 41.01222222222222,
+    "lon": 28.976111111111113
+   }
+  },
+  "Q755165": {
+   "nameRu": "Северные Афины",
+   "nameEn": "North Athens Regional Unit",
+   "population": 481758,
+   "coord": {
+    "lat": 38.05,
+    "lon": 23.8
+   }
+  },
+  "Q104231": {
+   "nameRu": "Стокгольм",
+   "nameEn": "Stockholm County",
+   "population": 2487896,
+   "coord": {
+    "lat": 59.333333333333,
+    "lon": 18.166666666667
+   }
+  },
+  "Q1757": {
+   "nameRu": "Хельсинки",
+   "nameEn": "Helsinki",
+   "population": 686595,
+   "coord": {
+    "lat": 60.170833333333334,
+    "lon": 24.9375
+   }
+  },
+  "Q9899": {
+   "nameRu": "Амстердам",
+   "nameEn": "Amsterdam",
+   "population": 917923,
+   "coord": {
+    "lat": 52.366666666667,
+    "lon": 4.8833333333333
+   }
+  },
+  "Q240": {
+   "nameRu": "Брюссельский столичный регион",
+   "nameEn": "Brussels-Capital Region",
+   "population": 1255795,
+   "coord": {
+    "lat": 50.846666666666664,
+    "lon": 4.3525
+   }
+  },
+  "Q1490": {
+   "nameRu": "Токио",
+   "nameEn": "Tokyo",
+   "population": 14264798,
+   "coord": {
+    "lat": 35.68944444444445,
+    "lon": 139.69166666666666
+   }
+  },
+  "Q35765": {
+   "nameRu": "Осака",
+   "nameEn": "Osaka",
+   "population": 2751862,
+   "coord": {
+    "lat": 34.69375,
+    "lon": 135.5021111111111
+   }
+  },
+  "Q8684": {
+   "nameRu": "Сеул",
+   "nameEn": "Seoul",
+   "population": 9668465,
+   "coord": {
+    "lat": 37.56,
+    "lon": 126.99
+   }
+  },
+  "Q16520": {
+   "nameRu": "Пусан",
+   "nameEn": "Busan",
+   "population": 3453198,
+   "coord": {
+    "lat": 35.18,
+    "lon": 129.075
+   }
+  },
+  "Q956": {
+   "nameRu": "Пекин",
+   "nameEn": "Beijing",
+   "population": 21893095,
+   "coord": {
+    "lat": 39.90403,
+    "lon": 116.407526
+   }
+  },
+  "Q8686": {
+   "nameRu": "Шанхай",
+   "nameEn": "Shanghai",
+   "population": 24870895,
+   "coord": {
+    "lat": 31.2325,
+    "lon": 121.46916666666667
+   }
+  },
+  "Q16572": {
+   "nameRu": "Гуанчжоу",
+   "nameEn": "Guangzhou",
+   "population": 18676605,
+   "coord": {
+    "lat": 23.13,
+    "lon": 113.26
+   }
+  },
+  "Q15174": {
+   "nameRu": "Шэньчжэнь",
+   "nameEn": "Shenzhen",
+   "population": 17681600,
+   "coord": {
+    "lat": 22.546666666666667,
+    "lon": 114.05444444444444
+   }
+  },
+  "Q8646": {
+   "nameRu": "Гонконг",
+   "nameEn": "Hong Kong",
+   "population": 7413070,
+   "coord": {
+    "lat": 22.278333333333,
+    "lon": 114.15861111111
+   }
+  },
+  "Q334": {
+   "nameRu": "Сингапур",
+   "nameEn": "Singapore",
+   "population": 5866139,
+   "coord": {
+    "lat": 1.3,
+    "lon": 103.8
+   }
+  },
+  "Q1353": {
+   "nameRu": "Дели",
+   "nameEn": "Delhi",
+   "population": 26495000,
+   "coord": {
+    "lat": 28.666666666667,
+    "lon": 77.216666666667
+   }
+  },
+  "Q1156": {
+   "nameRu": "Мумбаи",
+   "nameEn": "Mumbai",
+   "population": 15414288,
+   "coord": {
+    "lat": 19.075833333333332,
+    "lon": 72.8775
+   }
+  },
+  "Q1861": {
+   "nameRu": "Бангкок",
+   "nameEn": "Bangkok",
+   "population": 5676648,
+   "coord": {
+    "lat": 13.75,
+    "lon": 100.51666666667
+   }
+  },
+  "Q269": {
+   "nameRu": "Ташкент",
+   "nameEn": "Tashkent",
+   "population": 2956384,
+   "coord": {
+    "lat": 41.31111111111111,
+    "lon": 69.27972222222222
+   }
+  },
+  "Q35493": {
+   "nameRu": "Алма-Ата",
+   "nameEn": "Almaty",
+   "population": 2228675,
+   "coord": {
+    "lat": 43.24,
+    "lon": 76.915
+   }
+  },
+  "Q883": {
+   "nameRu": "Новосибирск",
+   "nameEn": "Novosibirsk",
+   "population": 1637266,
+   "coord": {
+    "lat": 55.033333333333,
+    "lon": 82.916666666667
+   }
+  },
+  "Q887": {
+   "nameRu": "Екатеринбург",
+   "nameEn": "Yekaterinburg",
+   "population": 1468833,
+   "coord": {
+    "lat": 56.83555555555556,
+    "lon": 60.61277777777778
+   }
+  },
+  "Q900": {
+   "nameRu": "Казань",
+   "nameEn": "Kazan",
+   "population": 1329825,
+   "coord": {
+    "lat": 55.790833333333,
+    "lon": 49.114444444444
+   }
+  },
+  "Q891": {
+   "nameRu": "Нижний Новгород",
+   "nameEn": "Nizhny Novgorod",
+   "population": 1198245,
+   "coord": {
+    "lat": 56.326944444444,
+    "lon": 44.0075
+   }
+  },
+  "Q894": {
+   "nameRu": "Самара",
+   "nameEn": "Samara",
+   "population": 1154223,
+   "coord": {
+    "lat": 53.183333333333,
+    "lon": 50.116666666667
+   }
+  },
+  "Q60": {
+   "nameRu": "Нью-Йорк",
+   "nameEn": "New York City",
+   "population": 8804190,
+   "coord": {
+    "lat": 40.71277777777778,
+    "lon": -74.00611111111111
+   }
+  },
+  "Q1297": {
+   "nameRu": "Чикаго",
+   "nameEn": "Chicago",
+   "population": 2731585,
+   "coord": {
+    "lat": 41.88194444444444,
+    "lon": -87.62777777777778
+   }
+  },
+  "Q61": {
+   "nameRu": "Вашингтон",
+   "nameEn": "Washington, D.C.",
+   "population": 689545,
+   "coord": {
+    "lat": 38.895,
+    "lon": -77.036666666667
+   }
+  },
+  "Q172": {
+   "nameRu": "Торонто",
+   "nameEn": "Toronto",
+   "population": 2794356,
+   "coord": {
+    "lat": 43.670277777778,
+    "lon": -79.386666666667
+   }
+  },
+  "Q340": {
+   "nameRu": "Монреаль",
+   "nameEn": "Montreal",
+   "population": 1895211,
+   "coord": {
+    "lat": 45.5033426,
+    "lon": -73.5868411
+   }
+  },
+  "Q1489": {
+   "nameRu": "Мехико",
+   "nameEn": "Mexico City",
+   "population": 9209944,
+   "coord": {
+    "lat": 19.353773,
+    "lon": -99.13589
+   }
+  },
+  "Q174": {
+   "nameRu": "Сан-Паулу",
+   "nameEn": "São Paulo",
+   "population": 11904961,
+   "coord": {
+    "lat": -23.550394444444,
+    "lon": -46.633947222222
+   }
+  },
+  "Q8678": {
+   "nameRu": "Рио-де-Жанейро",
+   "nameEn": "Rio de Janeiro",
+   "population": 6730729,
+   "coord": {
+    "lat": -22.91111111111111,
+    "lon": -43.205555555555556
+   }
+  },
+  "Q1486": {
+   "nameRu": "Буэнос-Айрес",
+   "nameEn": "Buenos Aires",
+   "population": 3121707,
+   "coord": {
+    "lat": -34.599722222222,
+    "lon": -58.381944444444
+   }
+  },
+  "Q2887": {
+   "nameRu": "Сантьяго",
+   "nameEn": "Santiago",
+   "population": 6257516,
+   "coord": {
+    "lat": -33.4375,
+    "lon": -70.65
+   }
+  },
+  "Q2868": {
+   "nameRu": "Лима",
+   "nameEn": "Lima",
+   "population": 9943800,
+   "coord": {
+    "lat": -12.06,
+    "lon": -77.0375
+   }
+  },
+  "Q48278": {
+   "nameRu": "Медельин",
+   "nameEn": "Medellín",
+   "population": 2529403,
+   "coord": {
+    "lat": 6.250200154878975,
+    "lon": -75.56758450069736
+   }
+  },
+  "Q85": {
+   "nameRu": "Каир",
+   "nameEn": "Cairo",
+   "population": 9801536,
+   "coord": {
+    "lat": 30.044444444444444,
+    "lon": 31.235833333333332
+   }
+  },
+  "Q3561": {
+   "nameRu": "Алжир",
+   "nameEn": "Algiers",
+   "population": 3415811,
+   "coord": {
+    "lat": 36.776388888889,
+    "lon": 3.0586111111111
+   }
+  },
+  "Q994": {
+   "nameRu": "Тбилиси",
+   "nameEn": "Tbilisi",
+   "population": 1258526,
+   "coord": {
+    "lat": 41.7225,
+    "lon": 44.7925
+   }
+  },
+  "Q9248": {
+   "nameRu": "Баку",
+   "nameEn": "Baku",
+   "population": 2300500,
+   "coord": {
+    "lat": 40.366655555556,
+    "lon": 49.835183333333
+   }
+  },
+  "Q42308": {
+   "nameRu": "Харьков",
+   "nameEn": "Kharkiv",
+   "population": 1421125,
+   "coord": {
+    "lat": 49.9925,
+    "lon": 36.23111111111111
+   }
+  },
+  "Q48256": {
+   "nameRu": "Днепр",
+   "nameEn": "Dnipro",
+   "population": 968502,
+   "coord": {
+    "lat": 48.4675,
+    "lon": 35.04
+   }
+  },
+  "Q4442915": {
+   "nameRu": "Столична",
+   "nameEn": "Stolichna Municipality",
+   "population": 1303813,
+   "coord": {
+    "lat": 42.68647,
+    "lon": 23.30561
+   }
+  },
+  "Q19660": {
+   "nameRu": "Бухарест",
+   "nameEn": "Bucharest",
+   "population": 1716961,
+   "coord": {
+    "lat": 44.41336111111111,
+    "lon": 26.09777777777778
+   }
+  },
+  "Q1055": {
+   "nameRu": "Гамбург",
+   "nameEn": "Hamburg",
+   "population": 1869473,
+   "coord": {
+    "lat": 53.55,
+    "lon": 10
+   }
+  },
+  "Q1726": {
+   "nameRu": "Мюнхен",
+   "nameEn": "Munich",
+   "population": 1505036,
+   "coord": {
+    "lat": 48.1375,
+    "lon": 11.575
+   }
+  },
+  "Q5245991": {
+   "nameRu": "Осло",
+   "nameEn": "Oslo Municipality",
+   "population": 728714,
+   "coord": {
+    "lat": 59.91183,
+    "lon": 10.73367
+   }
+  },
+  "Q456": {
+   "nameRu": "Лион",
+   "nameEn": "Lyon",
+   "population": 519127,
+   "coord": {
+    "lat": 45.7675,
+    "lon": 4.835
+   }
+  },
+  "Q23482": {
+   "nameRu": "Марсель",
+   "nameEn": "Marseille",
+   "population": 886040,
+   "coord": {
+    "lat": 43.296666666667,
+    "lon": 5.3763888888889
+   }
+  },
+  "Q2634": {
+   "nameRu": "Неаполь",
+   "nameEn": "Naples",
+   "population": 901747,
+   "coord": {
+    "lat": 40.83583333333333,
+    "lon": 14.248611111111112
+   }
+  },
+  "Q1449": {
+   "nameRu": "Генуя",
+   "nameEn": "Genoa",
+   "population": 567362,
+   "coord": {
+    "lat": 44.407222222222224,
+    "lon": 8.93388888888889
+   }
+  },
+  "Q8717": {
+   "nameRu": "Севилья",
+   "nameEn": "Seville",
+   "population": 689423,
+   "coord": {
+    "lat": 37.38861111111111,
+    "lon": -5.995
+   }
+  },
+  "Q93366": {
+   "nameRu": "Бискайя",
+   "nameEn": "Biscay",
+   "population": 1160133,
+   "coord": {
+    "lat": 43.261944444444445,
+    "lon": -2.9322222222222223
+   }
+  },
+  "Q8818": {
+   "nameRu": "Валенсия",
+   "nameEn": "Valencia",
+   "population": 840792,
+   "coord": {
+    "lat": 39.47,
+    "lon": -0.3763888888888889
+   }
+  },
+  "Q2680952": {
+   "nameRu": "Роттердам",
+   "nameEn": "Rotterdam",
+   "population": 655468,
+   "coord": {
+    "lat": 51.95,
+    "lon": 4.4166666666667
+   }
+  },
+  "Q2090": {
+   "nameRu": "Нюрнберг",
+   "nameEn": "Nuremberg",
+   "population": 531159,
+   "coord": {
+    "lat": 49.45388888888889,
+    "lon": 11.0775
+   }
+  },
+  "Q1355": {
+   "nameRu": "Бангалор",
+   "nameEn": "Bengaluru",
+   "population": 12327000,
+   "coord": {
+    "lat": 12.9791198,
+    "lon": 77.5912997
+   }
+  },
+  "Q1352": {
+   "nameRu": "Ченнаи",
+   "nameEn": "Chennai",
+   "population": 6599000,
+   "coord": {
+    "lat": 13.0825,
+    "lon": 80.275
+   }
+  },
+  "Q3349812": {
+   "nameRu": "Kolkata Metropolitan Area",
+   "nameEn": "Kolkata Metropolitan Area",
+   "population": 14112536,
+   "coord": {
+    "lat": 22.541111111111,
+    "lon": 88.337777777778
+   }
+  },
+  "Q1361": {
+   "nameRu": "Хайдарабад",
+   "nameEn": "Hyderabad",
+   "population": 9191000,
+   "coord": {
+    "lat": 17.361666666666668,
+    "lon": 78.47472222222223
+   }
+  },
+  "Q66485": {
+   "nameRu": "Джайпур",
+   "nameEn": "Jaipur",
+   "population": 3073350,
+   "coord": {
+    "lat": 26.915,
+    "lon": 75.82
+   }
+  },
+  "Q47916": {
+   "nameRu": "Лакхнау",
+   "nameEn": "Lucknow",
+   "population": 3382000,
+   "coord": {
+    "lat": 26.847,
+    "lon": 80.947
+   }
+  },
+  "Q1070": {
+   "nameRu": "Ахмадабад",
+   "nameEn": "Ahmedabad",
+   "population": 7645000,
+   "coord": {
+    "lat": 23.021944444444443,
+    "lon": 72.57972222222222
+   }
+  },
+  "Q7260110": {
+   "nameRu": "Pune Metropolitan Region",
+   "nameEn": "Pune Metropolitan Region",
+   "population": 7541946,
+   "coord": {
+    "lat": 18.647735731137622,
+    "lon": 73.767481575583
+   }
+  },
+  "Q1356097": {
+   "nameRu": "Эрнакулам",
+   "nameEn": "Ernakulam district",
+   "population": 3282388,
+   "coord": {
+    "lat": 10,
+    "lon": 76.33
+   }
+  },
+  "Q1513": {
+   "nameRu": "Нагпур",
+   "nameEn": "Nagpur",
+   "population": 2405665,
+   "coord": {
+    "lat": 21.149722222222223,
+    "lon": 79.08055555555555
+   }
+  },
+  "Q16666": {
+   "nameRu": "Нанкин",
+   "nameEn": "Nanjing",
+   "population": 9314685,
+   "coord": {
+    "lat": 32.060833333333335,
+    "lon": 118.77888888888889
+   }
+  },
+  "Q11736": {
+   "nameRu": "Тяньцзинь",
+   "nameEn": "Tianjin",
+   "population": 13866009,
+   "coord": {
+    "lat": 39.146666666667,
+    "lon": 117.20555555556
+   }
+  },
+  "Q5826": {
+   "nameRu": "Сиань",
+   "nameEn": "Xi'an",
+   "population": 12952907,
+   "coord": {
+    "lat": 34.26111111111111,
+    "lon": 108.94222222222223
+   }
+  },
+  "Q11720": {
+   "nameRu": "Шэньян",
+   "nameEn": "Shenyang",
+   "population": 9070093,
+   "coord": {
+    "lat": 41.8025,
+    "lon": 123.42805555555556
+   }
+  },
+  "Q30002": {
+   "nameRu": "Чэнду",
+   "nameEn": "Chengdu",
+   "population": 20937757,
+   "coord": {
+    "lat": 30.66,
+    "lon": 104.06333333333333
+   }
+  },
+  "Q11746": {
+   "nameRu": "Ухань",
+   "nameEn": "Wuhan",
+   "population": 12326518,
+   "coord": {
+    "lat": 30.595,
+    "lon": 114.2975
+   }
+  },
+  "Q4970": {
+   "nameRu": "Ханчжоу",
+   "nameEn": "Hangzhou",
+   "population": 11936010,
+   "coord": {
+    "lat": 30.25,
+    "lon": 120.1675
+   }
+  },
+  "Q11725": {
+   "nameRu": "Чунцин",
+   "nameEn": "Chongqing",
+   "population": 32054159,
+   "coord": {
+    "lat": 29.55,
+    "lon": 106.50694444444
+   }
+  },
+  "Q42622": {
+   "nameRu": "Сучжоу",
+   "nameEn": "Suzhou",
+   "population": 12748262,
+   "coord": {
+    "lat": 31.3,
+    "lon": 120.61944444444444
+   }
+  },
+  "Q170322": {
+   "nameRu": "Циндао",
+   "nameEn": "Qingdao",
+   "population": 10071722,
+   "coord": {
+    "lat": 36.116666666667,
+    "lon": 120.4
+   }
+  },
+  "Q30340": {
+   "nameRu": "Чжэнчжоу",
+   "nameEn": "Zhengzhou",
+   "population": 12600574,
+   "coord": {
+    "lat": 34.74919,
+    "lon": 113.66051
+   }
+  },
+  "Q182852": {
+   "nameRu": "Куньмин",
+   "nameEn": "Kunming",
+   "population": 8460088,
+   "coord": {
+    "lat": 25.043333333333,
+    "lon": 102.70611111111
+   }
+  },
+  "Q74881": {
+   "nameRu": "Далянь",
+   "nameEn": "Dalian",
+   "population": 7450785,
+   "coord": {
+    "lat": 38.9,
+    "lon": 121.6
+   }
+  },
+  "Q42956": {
+   "nameRu": "Харбин",
+   "nameEn": "Harbin",
+   "population": 10009854,
+   "coord": {
+    "lat": 45.75,
+    "lon": 126.63333333333
+   }
+  },
+  "Q185684": {
+   "nameRu": "Хэфэй",
+   "nameEn": "Hefei",
+   "population": 9369881,
+   "coord": {
+    "lat": 31.86389,
+    "lon": 117.28083
+   }
+  },
+  "Q68481": {
+   "nameRu": "Фучжоу",
+   "nameEn": "Fuzhou",
+   "population": 8291268,
+   "coord": {
+    "lat": 26.076944444444,
+    "lon": 119.29166666667
+   }
+  },
+  "Q68744": {
+   "nameRu": "Сямэнь",
+   "nameEn": "Xiamen",
+   "population": 5163970,
+   "coord": {
+    "lat": 24.479722222222,
+    "lon": 118.08194444444
+   }
+  },
+  "Q179608": {
+   "nameRu": "Наньнин",
+   "nameEn": "Nanning",
+   "population": 8741584,
+   "coord": {
+    "lat": 22.81918,
+    "lon": 108.31501
+   }
+  },
+  "Q42651": {
+   "nameRu": "Уси",
+   "nameEn": "Wuxi",
+   "population": 7462135,
+   "coord": {
+    "lat": 31.566667,
+    "lon": 120.283333
+   }
+  },
+  "Q42780": {
+   "nameRu": "Нинбо",
+   "nameEn": "Ningbo",
+   "population": 9404283,
+   "coord": {
+    "lat": 29.875,
+    "lon": 121.54916666667
+   }
+  },
+  "Q174091": {
+   "nameRu": "Чанша",
+   "nameEn": "Changsha",
+   "population": 10047914,
+   "coord": {
+    "lat": 28.19874,
+    "lon": 112.97087
+   }
+  },
+  "Q170247": {
+   "nameRu": "Цзинань",
+   "nameEn": "Jinan",
+   "population": 9202432,
+   "coord": {
+    "lat": 36.666666666667,
+    "lon": 116.98333333333
+   }
+  },
+  "Q181557": {
+   "nameRu": "Гаосюн",
+   "nameEn": "Kaohsiung",
+   "population": 2713032,
+   "coord": {
+    "lat": 22.615,
+    "lon": 120.2975
+   }
+  },
+  "Q65": {
+   "nameRu": "Лос-Анджелес",
+   "nameEn": "Los Angeles",
+   "population": 3898747,
+   "coord": {
+    "lat": 34.05223,
+    "lon": -118.24368
+   }
+  },
+  "Q23556": {
+   "nameRu": "Атланта",
+   "nameEn": "Atlanta",
+   "population": 498715,
+   "coord": {
+    "lat": 33.754444444444445,
+    "lon": -84.38972222222222
+   }
+  },
+  "Q1345": {
+   "nameRu": "Филадельфия",
+   "nameEn": "Philadelphia",
+   "population": 1603797,
+   "coord": {
+    "lat": 39.952777777778,
+    "lon": -75.163611111111
+   }
+  },
+  "Q468557": {
+   "nameRu": "Майами-Дейд",
+   "nameEn": "Miami-Dade County",
+   "population": 2701767,
+   "coord": {
+    "lat": 25.774166666666666,
+    "lon": -80.19361111111111
+   }
+  },
+  "Q3306": {
+   "nameRu": "Панама",
+   "nameEn": "Panama City",
+   "population": 1540000,
+   "coord": {
+    "lat": 8.971111111111112,
+    "lon": -79.53472222222223
+   }
+  },
+  "Q2900": {
+   "nameRu": "Кито",
+   "nameEn": "Quito",
+   "population": 1763275,
+   "coord": {
+    "lat": -0.22,
+    "lon": -78.5125
+   }
+  },
+  "Q3630": {
+   "nameRu": "Джакарта",
+   "nameEn": "Jakarta",
+   "population": 11135191,
+   "coord": {
+    "lat": -6.175277777777778,
+    "lon": 106.82694444444445
+   }
+  },
+  "Q1858": {
+   "nameRu": "Ханой",
+   "nameEn": "Hanoi",
+   "population": 8717600,
+   "coord": {
+    "lat": 21.0245,
+    "lon": 105.84117
+   }
+  },
+  "Q1854": {
+   "nameRu": "Хошимин",
+   "nameEn": "Ho Chi Minh City",
+   "population": 14002598,
+   "coord": {
+    "lat": 10.775555555555556,
+    "lon": 106.70194444444445
+   }
+  },
+  "Q1354": {
+   "nameRu": "Дакка",
+   "nameEn": "Dhaka",
+   "population": 16800000,
+   "coord": {
+    "lat": 23.72888888888889,
+    "lon": 90.39444444444445
+   }
+  },
+  "Q7903": {
+   "nameRu": "Касабланка",
+   "nameEn": "Casablanca",
+   "population": 3215935,
+   "coord": {
+    "lat": 33.599166666667,
+    "lon": -7.62
+   }
+  },
+  "Q6627746": {
+   "nameRu": "Салоники",
+   "nameEn": "Thessaloniki Municipality",
+   "population": 244569,
+   "coord": {
+    "lat": 40.633333,
+    "lon": 22.95
+   }
+  },
+  "Q1780": {
+   "nameRu": "Братислава",
+   "nameEn": "Bratislava",
+   "population": 480902,
+   "coord": {
+    "lat": 48.1516988,
+    "lon": 17.1093063
+   }
+  },
+  "Q1435": {
+   "nameRu": "Загреб",
+   "nameEn": "Zagreb",
+   "population": 767131,
+   "coord": {
+    "lat": 45.81305555555556,
+    "lon": 15.977222222222222
+   }
+  },
+  "Q3711": {
+   "nameRu": "Белград",
+   "nameEn": "Belgrade",
+   "population": 1197714,
+   "coord": {
+    "lat": 44.81777777777778,
+    "lon": 20.456944444444446
+   }
+  },
+  "Q40269": {
+   "nameRu": "Порту-Алегри",
+   "nameEn": "Porto Alegre",
+   "population": 1388794,
+   "coord": {
+    "lat": -30.032777777778,
+    "lon": -51.23
+   }
+  },
+  "Q48344": {
+   "nameRu": "Ресифи",
+   "nameEn": "Recife",
+   "population": 1588376,
+   "coord": {
+    "lat": -8.0538888888889,
+    "lon": -34.880833333333
+   }
+  },
+  "Q43463": {
+   "nameRu": "Форталеза",
+   "nameEn": "Fortaleza",
+   "population": 2578483,
+   "coord": {
+    "lat": -3.7275,
+    "lon": -38.5275
+   }
+  },
+  "Q36947": {
+   "nameRu": "Салвадор",
+   "nameEn": "Salvador",
+   "population": 2564204,
+   "coord": {
+    "lat": -12.983055555555556,
+    "lon": -38.492777777777775
+   }
+  },
+  "Q119158": {
+   "nameRu": "Федеральный округ",
+   "nameEn": "Federal District",
+   "population": 2817381,
+   "coord": {
+    "lat": -15.783333333333333,
+    "lon": -47.75
+   }
+  }
+ },
+ "countries": {
+  "Q159": {
+   "nameRu": "Россия",
+   "nameEn": "Russia"
+  },
+  "Q145": {
+   "nameRu": "Великобритания",
+   "nameEn": "United Kingdom"
+  },
+  "Q142": {
+   "nameRu": "Франция",
+   "nameEn": "France"
+  },
+  "Q183": {
+   "nameRu": "Германия",
+   "nameEn": "Germany"
+  },
+  "Q29": {
+   "nameRu": "Испания",
+   "nameEn": "Spain"
+  },
+  "Q38": {
+   "nameRu": "Италия",
+   "nameEn": "Italy"
+  },
+  "Q45": {
+   "nameRu": "Португалия",
+   "nameEn": "Portugal"
+  },
+  "Q40": {
+   "nameRu": "Австрия",
+   "nameEn": "Austria"
+  },
+  "Q213": {
+   "nameRu": "Чехия",
+   "nameEn": "Czech Republic"
+  },
+  "Q36": {
+   "nameRu": "Польша",
+   "nameEn": "Poland"
+  },
+  "Q28": {
+   "nameRu": "Венгрия",
+   "nameEn": "Hungary"
+  },
+  "Q212": {
+   "nameRu": "Украина",
+   "nameEn": "Ukraine"
+  },
+  "Q184": {
+   "nameRu": "Беларусь",
+   "nameEn": "Belarus"
+  },
+  "Q43": {
+   "nameRu": "Турция",
+   "nameEn": "Turkey"
+  },
+  "Q41": {
+   "nameRu": "Греция",
+   "nameEn": "Greece"
+  },
+  "Q34": {
+   "nameRu": "Швеция",
+   "nameEn": "Sweden"
+  },
+  "Q33": {
+   "nameRu": "Финляндия",
+   "nameEn": "Finland"
+  },
+  "Q55": {
+   "nameRu": "Нидерланды",
+   "nameEn": "Netherlands"
+  },
+  "Q31": {
+   "nameRu": "Бельгия",
+   "nameEn": "Belgium"
+  },
+  "Q17": {
+   "nameRu": "Япония",
+   "nameEn": "Japan"
+  },
+  "Q884": {
+   "nameRu": "Республика Корея",
+   "nameEn": "South Korea"
+  },
+  "Q148": {
+   "nameRu": "Китай",
+   "nameEn": "People's Republic of China"
+  },
+  "Q1054923": {
+   "nameRu": "Британский Гонконг",
+   "nameEn": "British Hong Kong"
+  },
+  "Q334": {
+   "nameRu": "Сингапур",
+   "nameEn": "Singapore"
+  },
+  "Q668": {
+   "nameRu": "Индия",
+   "nameEn": "India"
+  },
+  "Q869": {
+   "nameRu": "Таиланд",
+   "nameEn": "Thailand"
+  },
+  "Q265": {
+   "nameRu": "Узбекистан",
+   "nameEn": "Uzbekistan"
+  },
+  "Q232": {
+   "nameRu": "Казахстан",
+   "nameEn": "Kazakhstan"
+  },
+  "Q30": {
+   "nameRu": "США",
+   "nameEn": "United States"
+  },
+  "Q16": {
+   "nameRu": "Канада",
+   "nameEn": "Canada"
+  },
+  "Q96": {
+   "nameRu": "Мексика",
+   "nameEn": "Mexico"
+  },
+  "Q155": {
+   "nameRu": "Бразилия",
+   "nameEn": "Brazil"
+  },
+  "Q414": {
+   "nameRu": "Аргентина",
+   "nameEn": "Argentina"
+  },
+  "Q298": {
+   "nameRu": "Чили",
+   "nameEn": "Chile"
+  },
+  "Q419": {
+   "nameRu": "Перу",
+   "nameEn": "Peru"
+  },
+  "Q739": {
+   "nameRu": "Колумбия",
+   "nameEn": "Colombia"
+  },
+  "Q79": {
+   "nameRu": "Египет",
+   "nameEn": "Egypt"
+  },
+  "Q262": {
+   "nameRu": "Алжир",
+   "nameEn": "Algeria"
+  },
+  "Q230": {
+   "nameRu": "Грузия",
+   "nameEn": "Georgia"
+  },
+  "Q227": {
+   "nameRu": "Азербайджан",
+   "nameEn": "Azerbaijan"
+  },
+  "Q219": {
+   "nameRu": "Болгария",
+   "nameEn": "Bulgaria"
+  },
+  "Q218": {
+   "nameRu": "Румыния",
+   "nameEn": "Romania"
+  },
+  "Q20": {
+   "nameRu": "Норвегия",
+   "nameEn": "Norway"
+  },
+  "Q865": {
+   "nameRu": "Китайская Республика",
+   "nameEn": "Taiwan"
+  },
+  "Q804": {
+   "nameRu": "Панама",
+   "nameEn": "Panama"
+  },
+  "Q736": {
+   "nameRu": "Эквадор",
+   "nameEn": "Ecuador"
+  }
+ }
+}

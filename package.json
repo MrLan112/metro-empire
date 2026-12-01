@@ -1,0 +1,26 @@
+{
+  "name": "metro-empire",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "METRO EMPIRE — worldwide metro management and economic simulation game",
+  "scripts": {
+    "dev": "node scripts/sync-data.mjs && vite",
+    "build": "node scripts/sync-data.mjs && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "data:fetch": "node scripts/fetch-raw.mjs && node scripts/fetch-meta.mjs && node scripts/build-cities.mjs",
+    "data:build": "node scripts/build-cities.mjs",
+    "data:validate": "node scripts/validate-data.mjs",
+    "test": "vitest run",
+    "icons": "node scripts/make-icons.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/ibm-plex-mono": "^5.2.6",
+    "@fontsource/ibm-plex-sans": "^5.2.6",
+    "cheerio": "^1.1.2",
+    "typescript": "^5.9.3",
+    "vite": "^7.1.12",
+    "vite-plugin-pwa": "^1.1.0",
+    "vitest": "^3.2.4"
+  }
+}

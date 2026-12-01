@@ -1,0 +1,25 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+dev-dist/
+
+# generated runtime data (built from data/ by scripts/sync-data.mjs)
+public/data/
+
+# raw upstream dumps (large, reproducible with npm run data:fetch)
+data/raw/
+
+# validation artefacts
+data/validation/*.json
+
+# local tooling / editor
+.opencode/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*

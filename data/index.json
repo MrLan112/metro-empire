@@ -1,0 +1,2344 @@
+{
+ "version": 1,
+ "generated": "2026-11-28",
+ "attribution": "Data derived from Wikidata (CC0 1.0). Station coordinates and adjacency from OpenStreetMap-linked Wikidata statements.",
+ "cities": [
+  {
+   "id": "chongqing",
+   "nameRu": "Чунцин",
+   "nameEn": "Chongqing",
+   "countryRu": "Китай",
+   "countryEn": "People's Republic of China",
+   "population": 32054159,
+   "stations": 354,
+   "lines": 22,
+   "opened": "2005",
+   "completeness": "partial",
+   "center": {
+    "lat": 29.55,
+    "lon": 106.50694
+   },
+   "attractions": 8,
+   "costIndex": 1,
+   "unlockCost": 2424855
+  },
+  {
+   "id": "delhi",
+   "nameRu": "Дели",
+   "nameEn": "Delhi",
+   "countryRu": "Индия",
+   "countryEn": "India",
+   "population": 26495000,
+   "stations": 268,
+   "lines": 10,
+   "opened": "2002",
+   "completeness": "partial",
+   "center": {
+    "lat": 28.66667,
+    "lon": 77.21667
+   },
+   "attractions": 12,
+   "costIndex": 0.4,
+   "unlockCost": 840825
+  },
+  {
+   "id": "shanghai",
+   "nameRu": "Шанхай",
+   "nameEn": "Shanghai",
+   "countryRu": "Китай",
+   "countryEn": "People's Republic of China",
+   "population": 24870895,
+   "stations": 453,
+   "lines": 22,
+   "opened": "1993",
+   "completeness": "partial",
+   "center": {
+    "lat": 31.2325,
+    "lon": 121.46917
+   },
+   "attractions": 12,
+   "costIndex": 1,
+   "unlockCost": 2004662
+  },
+  {
+   "id": "beijing",
+   "nameRu": "Пекин",
+   "nameEn": "Beijing",
+   "countryRu": "Китай",
+   "countryEn": "People's Republic of China",
+   "population": 21893095,
+   "stations": 490,
+   "lines": 31,
+   "opened": "1971",
+   "completeness": "partial",
+   "center": {
+    "lat": 39.90403,
+    "lon": 116.40753
+   },
+   "attractions": 12,
+   "costIndex": 1,
+   "unlockCost": 1821809
+  },
+  {
+   "id": "chengdu",
+   "nameRu": "Чэнду",
+   "nameEn": "Chengdu",
+   "countryRu": "Китай",
+   "countryEn": "People's Republic of China",
+   "population": 20937757,
+   "stations": 387,
+   "lines": 18,
+   "opened": "2010",
+   "completeness": "verified",
+   "center": {
+    "lat": 30.66,
+    "lon": 104.06333
+   },
+   "attractions": 11,
+   "costIndex": 1,
+   "unlockCost": 1761855
+  },
+  {
+   "id": "guangzhou",
+   "nameRu": "Гуанчжоу",
+   "nameEn": "Guangzhou",
+   "countryRu": "Китай",
+   "countryEn": "People's Republic of China",
+   "population": 18676605,
+   "stations": 410,
+   "lines": 23,
+   "opened": "1997",
+   "completeness": "partial",
+   "center": {
+    "lat": 23.13,
+    "lon": 113.26
+   },
+   "attractions": 12,
+   "costIndex": 1,
+   "unlockCost": 1617134
+  },
+  {
+   "id": "shenzhen",
+   "nameRu": "Шэньчжэнь",
+   "nameEn": "Shenzhen",
+   "countryRu": "Китай",
+   "countryEn": "People's Republic of China",
+   "population": 17681600,
+   "stations": 383,
+   "lines": 17,
+   "opened": "2004",
+   "completeness": "partial",
+   "center": {
+    "lat": 22.54667,
+    "lon": 114.05444
+   },
+   "attractions": 7,
+   "costIndex": 1,
+   "unlockCost": 1552078
+  },
+  {
+   "id": "dhaka",
+   "nameRu": "Дакка",
+   "nameEn": "Dhaka",
+   "countryRu": "Unknown",
+   "countryEn": "Unknown",
+   "population": 16800000,
+   "stations": 23,
+   "lines": 1,
+   "opened": null,
+   "completeness": "partial",
+   "center": {
+    "lat": 23.72889,
+    "lon": 90.39444
+   },
+   "attractions": 12,
+   "costIndex": 1,
+   "unlockCost": 1493669
+  },
+  {
+   "id": "istanbul",
+   "nameRu": "Стамбул",
+   "nameEn": "Istanbul",
+   "countryRu": "Турция",
+   "countryEn": "Turkey",
+   "population": 15655924,
+   "stations": 228,
+   "lines": 17,
+   "opened": "1989",
+   "completeness": "partial",
+   "center": {
+    "lat": 41.01222,
+    "lon": 28.97611
+   },
+   "attractions": 7,
+   "costIndex": 0.7,
+   "unlockCost": 991698
+  },
+  {
+   "id": "mumbai",
+   "nameRu": "Мумбаи",
+   "nameEn": "Mumbai",
+   "countryRu": "Индия",
+   "countryEn": "India",
+   "population": 15414288,
+   "stations": 85,
+   "lines": 5,
+   "opened": "2014",
+   "completeness": "partial",
+   "center": {
+    "lat": 19.07583,
+    "lon": 72.8775
+   },
+   "attractions": 12,
+   "costIndex": 0.4,
+   "unlockCost": 560112
+  },
+  {
+   "id": "tokyo",
+   "nameRu": "Токио",
+   "nameEn": "Tokyo",
+   "countryRu": "Япония",
+   "countryEn": "Japan",
+   "population": 14264798,
+   "stations": 253,
+   "lines": 23,
+   "opened": null,
+   "completeness": "partial",
+   "center": {
+    "lat": 35.68944,
+    "lon": 139.69167
+   },
+   "attractions": 12,
+   "costIndex": 1.3,
+   "unlockCost": 1717572
+  },
+  {
+   "id": "kolkata",
+   "nameRu": "Калькутта",
+   "nameEn": "Kolkata",
+   "countryRu": "Индия",
+   "countryEn": "India",
+   "population": 14112536,
+   "stations": 79,
+   "lines": 6,
+   "opened": "1984",
+   "completeness": "partial",
+   "center": {
+    "lat": 22.54111,
+    "lon": 88.33778
+   },
+   "attractions": 0,
+   "costIndex": 0.4,
+   "unlockCost": 524247
+  },
+  {
+   "id": "ho-chi-minh",
+   "nameRu": "Хошимин",
+   "nameEn": "Ho Chi Minh City",
+   "countryRu": "Unknown",
+   "countryEn": "Unknown",
+   "population": 14002598,
+   "stations": 30,
+   "lines": 2,
+   "opened": null,
+   "completeness": "partial",
+   "center": {
+    "lat": 10.77556,
+    "lon": 106.70194
+   },
+   "attractions": 12,
+   "costIndex": 1,
+   "unlockCost": 1302954
+  },
+  {
+   "id": "tianjin",
+   "nameRu": "Тяньцзинь",
+   "nameEn": "Tianjin",
+   "countryRu": "Китай",
+   "countryEn": "People's Republic of China",
+   "population": 13866009,
+   "stations": 280,
+   "lines": 13,
+   "opened": "1984",
+   "completeness": "partial",
+   "center": {
+    "lat": 39.14667,
+    "lon": 117.20556
+   },
+   "attractions": 12,
+   "costIndex": 1,
+   "unlockCost": 1293410
+  },
+  {
+   "id": "moscow",
+   "nameRu": "Москва",
+   "nameEn": "Moscow",
+   "countryRu": "Россия",
+   "countryEn": "Russia",
+   "population": 13274285,
+   "stations": 352,
+   "lines": 19,
+   "opened": "1935",
+   "completeness": "partial",
+   "center": {
+    "lat": 55.75056,
+    "lon": 37.6175
+   },
+   "attractions": 12,
+   "costIndex": 0.7,
+   "unlockCost": 876252
+  },
+  {
+   "id": "xian",
+   "nameRu": "Сиань",
+   "nameEn": "Xi'an",
+   "countryRu": "Китай",
+   "countryEn": "People's Republic of China",
+   "population": 12952907,
+   "stations": 279,
+   "lines": 15,
+   "opened": "2011",
+   "completeness": "verified",
+   "center": {
+    "lat": 34.26111,
+    "lon": 108.94222
+   },
+   "attractions": 7,
+   "costIndex": 1,
+   "unlockCost": 1228989
+  },
+  {
+   "id": "suzhou",
+   "nameRu": "Сучжоу",
+   "nameEn": "Suzhou",
+   "countryRu": "Китай",
+   "countryEn": "People's Republic of China",
+   "population": 12748262,
+   "stations": 254,
+   "lines": 9,
+   "opened": "2012",
+   "completeness": "partial",
+   "center": {
+    "lat": 31.3,
+    "lon": 120.61944
+   },
+   "attractions": 12,
+   "costIndex": 1,
+   "unlockCost": 1214397
+  },
+  {
+   "id": "zhengzhou",
+   "nameRu": "Чжэнчжоу",
+   "nameEn": "Zhengzhou",
+   "countryRu": "Китай",
+   "countryEn": "People's Republic of China",
+   "population": 12600574,
+   "stations": 248,
+   "lines": 13,
+   "opened": "2013",
+   "completeness": "partial",
+   "center": {
+    "lat": 34.74919,
+    "lon": 113.66051
+   },
+   "attractions": 4,
+   "costIndex": 1,
+   "unlockCost": 1203830
+  },
+  {
+   "id": "bengaluru",
+   "nameRu": "Бенгалуру",
+   "nameEn": "Bengaluru",
+   "countryRu": "Индия",
+   "countryEn": "India",
+   "population": 12327000,
+   "stations": 138,
+   "lines": 6,
+   "opened": "2011",
+   "completeness": "partial",
+   "center": {
+    "lat": 12.97912,
+    "lon": 77.5913
+   },
+   "attractions": 12,
+   "costIndex": 0.4,
+   "unlockCost": 473670
+  },
+  {
+   "id": "wuhan",
+   "nameRu": "Ухань",
+   "nameEn": "Wuhan",
+   "countryRu": "Китай",
+   "countryEn": "People's Republic of China",
+   "population": 12326518,
+   "stations": 309,
+   "lines": 14,
+   "opened": "2004",
+   "completeness": "partial",
+   "center": {
+    "lat": 30.595,
+    "lon": 114.2975
+   },
+   "attractions": 8,
+   "costIndex": 1,
+   "unlockCost": 1184139
+  },
+  {
+   "id": "hangzhou",
+   "nameRu": "Ханчжоу",
+   "nameEn": "Hangzhou",
+   "countryRu": "Китай",
+   "countryEn": "People's Republic of China",
+   "population": 11936010,
+   "stations": 288,
+   "lines": 16,
+   "opened": "2012",
+   "completeness": "partial",
+   "center": {
+    "lat": 30.25,
+    "lon": 120.1675
+   },
+   "attractions": 12,
+   "costIndex": 1,
+   "unlockCost": 1155891
+  },
+  {
+   "id": "sao-paulo",
+   "nameRu": "Сан-Паулу",
+   "nameEn": "São Paulo",
+   "countryRu": "Бразилия",
+   "countryEn": "Brazil",
+   "population": 11904961,
+   "stations": 135,
+   "lines": 9,
+   "opened": "1974",
+   "completeness": "partial",
+   "center": {
+    "lat": -23.55039,
+    "lon": -46.63395
+   },
+   "attractions": 12,
+   "costIndex": 0.62,
+   "unlockCost": 715254
+  },
+  {
+   "id": "jakarta",
+   "nameRu": "Джакарта",
+   "nameEn": "Jakarta",
+   "countryRu": "Unknown",
+   "countryEn": "Unknown",
+   "population": 11135191,
+   "stations": 21,
+   "lines": 1,
+   "opened": "2019",
+   "completeness": "verified",
+   "center": {
+    "lat": -6.17528,
+    "lon": 106.82694
+   },
+   "attractions": 12,
+   "costIndex": 1,
+   "unlockCost": 1097225
+  },
+  {
+   "id": "qingdao",
+   "nameRu": "Циндао",
+   "nameEn": "Qingdao",
+   "countryRu": "Китай",
+   "countryEn": "People's Republic of China",
+   "population": 10071722,
+   "stations": 191,
+   "lines": 9,
+   "opened": "2015",
+   "completeness": "partial",
+   "center": {
+    "lat": 36.11667,
+    "lon": 120.4
+   },
+   "attractions": 9,
+   "costIndex": 1,
+   "unlockCost": 1017654
+  },
+  {
+   "id": "changsha",
+   "nameRu": "Чанша",
+   "nameEn": "Changsha",
+   "countryRu": "Китай",
+   "countryEn": "People's Republic of China",
+   "population": 10047914,
+   "stations": 160,
+   "lines": 7,
+   "opened": "2014",
+   "completeness": "verified",
+   "center": {
+    "lat": 28.19874,
+    "lon": 112.97087
+   },
+   "attractions": 12,
+   "costIndex": 1,
+   "unlockCost": 1015850
+  },
+  {
+   "id": "harbin",
+   "nameRu": "Харбин",
+   "nameEn": "Harbin",
+   "countryRu": "Китай",
+   "countryEn": "People's Republic of China",
+   "population": 10009854,
+   "stations": 78,
+   "lines": 3,
+   "opened": "2013",
+   "completeness": "partial",
+   "center": {
+    "lat": 45.75,
+    "lon": 126.63333
+   },
+   "attractions": 12,
+   "costIndex": 1,
+   "unlockCost": 1012962
+  },
+  {
+   "id": "lima",
+   "nameRu": "Лима",
+   "nameEn": "Lima",
+   "countryRu": "Перу",
+   "countryEn": "Peru",
+   "population": 9943800,
+   "stations": 54,
+   "lines": 4,
+   "opened": "1990",
+   "completeness": "partial",
+   "center": {
+    "lat": -12.06,
+    "lon": -77.0375
+   },
+   "attractions": 12,
+   "costIndex": 0.55,
+   "unlockCost": 554370
+  },
+  {
+   "id": "cairo",
+   "nameRu": "Каир",
+   "nameEn": "Cairo",
+   "countryRu": "Египет",
+   "countryEn": "Egypt",
+   "population": 9801536,
+   "stations": 94,
+   "lines": 3,
+   "opened": "1987",
+   "completeness": "partial",
+   "center": {
+    "lat": 30.04444,
+    "lon": 31.23583
+   },
+   "attractions": 12,
+   "costIndex": 0.45,
+   "unlockCost": 448700
+  },
+  {
+   "id": "seoul",
+   "nameRu": "Сеул",
+   "nameEn": "Seoul",
+   "countryRu": "Южная Корея",
+   "countryEn": "South Korea",
+   "population": 9668465,
+   "stations": 598,
+   "lines": 48,
+   "opened": "1974",
+   "completeness": "partial",
+   "center": {
+    "lat": 37.56,
+    "lon": 126.99
+   },
+   "attractions": 12,
+   "costIndex": 1,
+   "unlockCost": 986940
+  },
+  {
+   "id": "ningbo",
+   "nameRu": "Нинбо",
+   "nameEn": "Ningbo",
+   "countryRu": "Китай",
+   "countryEn": "People's Republic of China",
+   "population": 9404283,
+   "stations": 198,
+   "lines": 10,
+   "opened": "2014",
+   "completeness": "partial",
+   "center": {
+    "lat": 29.875,
+    "lon": 121.54917
+   },
+   "attractions": 12,
+   "costIndex": 1,
+   "unlockCost": 966644
+  },
+  {
+   "id": "hefei",
+   "nameRu": "Хэфэй",
+   "nameEn": "Hefei",
+   "countryRu": "Китай",
+   "countryEn": "People's Republic of China",
+   "population": 9369881,
+   "stations": 185,
+   "lines": 9,
+   "opened": "2016",
+   "completeness": "partial",
+   "center": {
+    "lat": 31.86389,
+    "lon": 117.28083
+   },
+   "attractions": 6,
+   "costIndex": 1,
+   "unlockCost": 963991
+  },
+  {
+   "id": "nanjing",
+   "nameRu": "Нанкин",
+   "nameEn": "Nanjing",
+   "countryRu": "Китай",
+   "countryEn": "People's Republic of China",
+   "population": 9314685,
+   "stations": 327,
+   "lines": 19,
+   "opened": "2005",
+   "completeness": "partial",
+   "center": {
+    "lat": 32.06083,
+    "lon": 118.77889
+   },
+   "attractions": 6,
+   "costIndex": 1,
+   "unlockCost": 959729
+  },
+  {
+   "id": "mexico-city",
+   "nameRu": "Мехико",
+   "nameEn": "Mexico City",
+   "countryRu": "Мексика",
+   "countryEn": "Mexico",
+   "population": 9209944,
+   "stations": 175,
+   "lines": 12,
+   "opened": "1969",
+   "completeness": "partial",
+   "center": {
+    "lat": 19.35377,
+    "lon": -99.13589
+   },
+   "attractions": 12,
+   "costIndex": 0.6,
+   "unlockCost": 570974
+  },
+  {
+   "id": "jinan",
+   "nameRu": "Цзинань",
+   "nameEn": "Jinan",
+   "countryRu": "Китай",
+   "countryEn": "People's Republic of China",
+   "population": 9202432,
+   "stations": 111,
+   "lines": 7,
+   "opened": "2019",
+   "completeness": "partial",
+   "center": {
+    "lat": 36.66667,
+    "lon": 116.98333
+   },
+   "attractions": 6,
+   "costIndex": 1,
+   "unlockCost": 951041
+  },
+  {
+   "id": "hyderabad",
+   "nameRu": "Хайдарабад",
+   "nameEn": "Hyderabad",
+   "countryRu": "Индия",
+   "countryEn": "India",
+   "population": 9191000,
+   "stations": 63,
+   "lines": 3,
+   "opened": "2017",
+   "completeness": "partial",
+   "center": {
+    "lat": 17.36167,
+    "lon": 78.47472
+   },
+   "attractions": 12,
+   "costIndex": 0.4,
+   "unlockCost": 380062
+  },
+  {
+   "id": "shenyang",
+   "nameRu": "Шэньян",
+   "nameEn": "Shenyang",
+   "countryRu": "Китай",
+   "countryEn": "People's Republic of China",
+   "population": 9070093,
+   "stations": 144,
+   "lines": 6,
+   "opened": "2010",
+   "completeness": "verified",
+   "center": {
+    "lat": 41.8025,
+    "lon": 123.42806
+   },
+   "attractions": 5,
+   "costIndex": 1,
+   "unlockCost": 940765
+  },
+  {
+   "id": "london",
+   "nameRu": "Лондон",
+   "nameEn": "London",
+   "countryRu": "Великобритания",
+   "countryEn": "United Kingdom",
+   "population": 8866180,
+   "stations": 372,
+   "lines": 23,
+   "opened": "1890",
+   "completeness": "partial",
+   "center": {
+    "lat": 51.52,
+    "lon": -0.1
+   },
+   "attractions": 3,
+   "costIndex": 1.3,
+   "unlockCost": 1202315
+  },
+  {
+   "id": "new-york",
+   "nameRu": "Нью-Йорк",
+   "nameEn": "New York City",
+   "countryRu": "США",
+   "countryEn": "United States",
+   "population": 8804190,
+   "stations": 786,
+   "lines": 42,
+   "opened": "1904",
+   "completeness": "partial",
+   "center": {
+    "lat": 40.71278,
+    "lon": -74.00611
+   },
+   "attractions": 12,
+   "costIndex": 1.1,
+   "unlockCost": 1012004
+  },
+  {
+   "id": "nanning",
+   "nameRu": "Наньнин",
+   "nameEn": "Nanning",
+   "countryRu": "Китай",
+   "countryEn": "People's Republic of China",
+   "population": 8741584,
+   "stations": 96,
+   "lines": 6,
+   "opened": "2016",
+   "completeness": "partial",
+   "center": {
+    "lat": 22.81918,
+    "lon": 108.31501
+   },
+   "attractions": 6,
+   "costIndex": 1,
+   "unlockCost": 915093
+  },
+  {
+   "id": "hanoi",
+   "nameRu": "Ханой",
+   "nameEn": "Hanoi",
+   "countryRu": "Unknown",
+   "countryEn": "Unknown",
+   "population": 8717600,
+   "stations": 28,
+   "lines": 2,
+   "opened": null,
+   "completeness": "partial",
+   "center": {
+    "lat": 21.0245,
+    "lon": 105.84117
+   },
+   "attractions": 12,
+   "costIndex": 1,
+   "unlockCost": 913209
+  },
+  {
+   "id": "kunming",
+   "nameRu": "Куньмин",
+   "nameEn": "Kunming",
+   "countryRu": "Китай",
+   "countryEn": "People's Republic of China",
+   "population": 8460088,
+   "stations": 110,
+   "lines": 6,
+   "opened": "2012",
+   "completeness": "partial",
+   "center": {
+    "lat": 25.04333,
+    "lon": 102.70611
+   },
+   "attractions": 11,
+   "costIndex": 1,
+   "unlockCost": 892902
+  },
+  {
+   "id": "fuzhou",
+   "nameRu": "Фучжоу",
+   "nameEn": "Fuzhou",
+   "countryRu": "Китай",
+   "countryEn": "People's Republic of China",
+   "population": 8291268,
+   "stations": 114,
+   "lines": 6,
+   "opened": "2016",
+   "completeness": "partial",
+   "center": {
+    "lat": 26.07694,
+    "lon": 119.29167
+   },
+   "attractions": 11,
+   "costIndex": 1,
+   "unlockCost": 879505
+  },
+  {
+   "id": "ahmedabad",
+   "nameRu": "Ахмадабад",
+   "nameEn": "Ahmedabad",
+   "countryRu": "Индия",
+   "countryEn": "India",
+   "population": 7645000,
+   "stations": 58,
+   "lines": 4,
+   "opened": "2019",
+   "completeness": "partial",
+   "center": {
+    "lat": 23.02194,
+    "lon": 72.57972
+   },
+   "attractions": 10,
+   "costIndex": 0.4,
+   "unlockCost": 331029
+  },
+  {
+   "id": "pune",
+   "nameRu": "Пуна",
+   "nameEn": "Pune",
+   "countryRu": "Индия",
+   "countryEn": "India",
+   "population": 7541946,
+   "stations": 52,
+   "lines": 3,
+   "opened": null,
+   "completeness": "partial",
+   "center": {
+    "lat": 18.64774,
+    "lon": 73.76748
+   },
+   "attractions": 0,
+   "costIndex": 0.4,
+   "unlockCost": 327676
+  },
+  {
+   "id": "wuxi",
+   "nameRu": "Уси",
+   "nameEn": "Wuxi",
+   "countryRu": "Китай",
+   "countryEn": "People's Republic of China",
+   "population": 7462135,
+   "stations": 94,
+   "lines": 5,
+   "opened": "2014",
+   "completeness": "partial",
+   "center": {
+    "lat": 31.56667,
+    "lon": 120.28333
+   },
+   "attractions": 5,
+   "costIndex": 1,
+   "unlockCost": 812680
+  },
+  {
+   "id": "dalian",
+   "nameRu": "Далянь",
+   "nameEn": "Dalian",
+   "countryRu": "Китай",
+   "countryEn": "People's Republic of China",
+   "population": 7450785,
+   "stations": 101,
+   "lines": 6,
+   "opened": "2003",
+   "completeness": "partial",
+   "center": {
+    "lat": 38.9,
+    "lon": 121.6
+   },
+   "attractions": 11,
+   "costIndex": 1,
+   "unlockCost": 811753
+  },
+  {
+   "id": "hong-kong",
+   "nameRu": "Гонконг",
+   "nameEn": "Hong Kong",
+   "countryRu": "Британский Гонконг",
+   "countryEn": "British Hong Kong",
+   "population": 7413070,
+   "stations": 151,
+   "lines": 13,
+   "opened": "1979",
+   "completeness": "partial",
+   "center": {
+    "lat": 22.27833,
+    "lon": 114.15861
+   },
+   "attractions": 12,
+   "costIndex": 1,
+   "unlockCost": 808670
+  },
+  {
+   "id": "madrid",
+   "nameRu": "Мадрид",
+   "nameEn": "Madrid",
+   "countryRu": "Испания",
+   "countryEn": "Spain",
+   "population": 7001715,
+   "stations": 260,
+   "lines": 14,
+   "opened": "1919",
+   "completeness": "verified",
+   "center": {
+    "lat": 40.42526,
+    "lon": -3.69063
+   },
+   "attractions": 12,
+   "costIndex": 1,
+   "unlockCost": 774775
+  },
+  {
+   "id": "rio",
+   "nameRu": "Рио-де-Жанейро",
+   "nameEn": "Rio de Janeiro",
+   "countryRu": "Бразилия",
+   "countryEn": "Brazil",
+   "population": 6730729,
+   "stations": 46,
+   "lines": 3,
+   "opened": "1979",
+   "completeness": "partial",
+   "center": {
+    "lat": -22.91111,
+    "lon": -43.20556
+   },
+   "attractions": 12,
+   "costIndex": 0.62,
+   "unlockCost": 466349
+  },
+  {
+   "id": "chennai",
+   "nameRu": "Ченнаи",
+   "nameEn": "Chennai",
+   "countryRu": "Индия",
+   "countryEn": "India",
+   "population": 6599000,
+   "stations": 74,
+   "lines": 5,
+   "opened": "2015",
+   "completeness": "partial",
+   "center": {
+    "lat": 13.0825,
+    "lon": 80.275
+   },
+   "attractions": 12,
+   "costIndex": 0.4,
+   "unlockCost": 296443
+  },
+  {
+   "id": "santiago",
+   "nameRu": "Сантьяго",
+   "nameEn": "Santiago",
+   "countryRu": "Чили",
+   "countryEn": "Chile",
+   "population": 6257516,
+   "stations": 140,
+   "lines": 7,
+   "opened": "1975",
+   "completeness": "partial",
+   "center": {
+    "lat": -33.4375,
+    "lon": -70.65
+   },
+   "attractions": 12,
+   "costIndex": 0.68,
+   "unlockCost": 484265
+  },
+  {
+   "id": "singapore",
+   "nameRu": "Сингапур",
+   "nameEn": "Singapore",
+   "countryRu": "Сингапур",
+   "countryEn": "Singapore",
+   "population": 5866139,
+   "stations": 204,
+   "lines": 9,
+   "opened": "1987",
+   "completeness": "partial",
+   "center": {
+    "lat": 1.3,
+    "lon": 103.8
+   },
+   "attractions": 12,
+   "costIndex": 1.25,
+   "unlockCost": 848099
+  },
+  {
+   "id": "bangkok",
+   "nameRu": "Бангкок",
+   "nameEn": "Bangkok",
+   "countryRu": "Таиланд",
+   "countryEn": "Thailand",
+   "population": 5676648,
+   "stations": 218,
+   "lines": 12,
+   "opened": "1999",
+   "completeness": "partial",
+   "center": {
+    "lat": 13.75,
+    "lon": 100.51667
+   },
+   "attractions": 12,
+   "costIndex": 0.5,
+   "unlockCost": 330987
+  },
+  {
+   "id": "xiamen",
+   "nameRu": "Сямэнь",
+   "nameEn": "Xiamen",
+   "countryRu": "Китай",
+   "countryEn": "People's Republic of China",
+   "population": 5163970,
+   "stations": 111,
+   "lines": 5,
+   "opened": "2017",
+   "completeness": "partial",
+   "center": {
+    "lat": 24.47972,
+    "lon": 118.08194
+   },
+   "attractions": 5,
+   "costIndex": 1,
+   "unlockCost": 616610
+  },
+  {
+   "id": "berlin",
+   "nameRu": "Берлин",
+   "nameEn": "Berlin",
+   "countryRu": "Германия",
+   "countryEn": "Germany",
+   "population": 3913644,
+   "stations": 196,
+   "lines": 10,
+   "opened": "1902",
+   "completeness": "partial",
+   "center": {
+    "lat": 52.51667,
+    "lon": 13.38333
+   },
+   "attractions": 12,
+   "costIndex": 1.15,
+   "unlockCost": 575979
+  },
+  {
+   "id": "los-angeles",
+   "nameRu": "Лос-Анджелес",
+   "nameEn": "Los Angeles",
+   "countryRu": "США",
+   "countryEn": "United States",
+   "population": 3898747,
+   "stations": 35,
+   "lines": 2,
+   "opened": "1990",
+   "completeness": "partial",
+   "center": {
+    "lat": 34.05223,
+    "lon": -118.24368
+   },
+   "attractions": 12,
+   "costIndex": 1.1,
+   "unlockCost": 549362
+  },
+  {
+   "id": "busan",
+   "nameRu": "Пусан",
+   "nameEn": "Busan",
+   "countryRu": "Южная Корея",
+   "countryEn": "South Korea",
+   "population": 3453198,
+   "stations": 153,
+   "lines": 7,
+   "opened": "1985",
+   "completeness": "verified",
+   "center": {
+    "lat": 35.18,
+    "lon": 129.075
+   },
+   "attractions": 12,
+   "costIndex": 1,
+   "unlockCost": 455972
+  },
+  {
+   "id": "algiers",
+   "nameRu": "Алжир",
+   "nameEn": "Algiers",
+   "countryRu": "Алжир",
+   "countryEn": "Algeria",
+   "population": 3415811,
+   "stations": 34,
+   "lines": 1,
+   "opened": "2011",
+   "completeness": "verified",
+   "center": {
+    "lat": 36.77639,
+    "lon": 3.05861
+   },
+   "attractions": 12,
+   "costIndex": 0.45,
+   "unlockCost": 203519
+  },
+  {
+   "id": "lucknow",
+   "nameRu": "Лакхнау",
+   "nameEn": "Lucknow",
+   "countryRu": "Индия",
+   "countryEn": "India",
+   "population": 3382000,
+   "stations": 35,
+   "lines": 1,
+   "opened": "2017",
+   "completeness": "incomplete",
+   "center": {
+    "lat": 26.847,
+    "lon": 80.947
+   },
+   "attractions": 10,
+   "costIndex": 0.4,
+   "unlockCost": 179561
+  },
+  {
+   "id": "kochi",
+   "nameRu": "Кочи",
+   "nameEn": "Kochi",
+   "countryRu": "Индия",
+   "countryEn": "India",
+   "population": 3282388,
+   "stations": 26,
+   "lines": 1,
+   "opened": "2017",
+   "completeness": "verified",
+   "center": {
+    "lat": 10,
+    "lon": 76.33
+   },
+   "attractions": 12,
+   "costIndex": 0.4,
+   "unlockCost": 175580
+  },
+  {
+   "id": "buenos-aires",
+   "nameRu": "Буэнос-Айрес",
+   "nameEn": "Buenos Aires",
+   "countryRu": "Аргентина",
+   "countryEn": "Argentina",
+   "population": 3121707,
+   "stations": 130,
+   "lines": 7,
+   "opened": "1913",
+   "completeness": "partial",
+   "center": {
+    "lat": -34.59972,
+    "lon": -58.38194
+   },
+   "attractions": 12,
+   "costIndex": 0.58,
+   "unlockCost": 245185
+  },
+  {
+   "id": "jaipur",
+   "nameRu": "Джайпур",
+   "nameEn": "Jaipur",
+   "countryRu": "Индия",
+   "countryEn": "India",
+   "population": 3073350,
+   "stations": 13,
+   "lines": 1,
+   "opened": "2015",
+   "completeness": "partial",
+   "center": {
+    "lat": 26.915,
+    "lon": 75.82
+   },
+   "attractions": 12,
+   "costIndex": 0.4,
+   "unlockCost": 167125
+  },
+  {
+   "id": "tashkent",
+   "nameRu": "Ташкент",
+   "nameEn": "Tashkent",
+   "countryRu": "Узбекистан",
+   "countryEn": "Uzbekistan",
+   "population": 2956384,
+   "stations": 55,
+   "lines": 4,
+   "opened": "1977",
+   "completeness": "partial",
+   "center": {
+    "lat": 41.31111,
+    "lon": 69.27972
+   },
+   "attractions": 12,
+   "costIndex": 0.55,
+   "unlockCost": 223206
+  },
+  {
+   "id": "kyiv",
+   "nameRu": "Киев",
+   "nameEn": "Kyiv",
+   "countryRu": "Украина",
+   "countryEn": "Ukraine",
+   "population": 2952301,
+   "stations": 91,
+   "lines": 5,
+   "opened": "1960",
+   "completeness": "partial",
+   "center": {
+    "lat": 50.45,
+    "lon": 30.52361
+   },
+   "attractions": 12,
+   "costIndex": 0.58,
+   "unlockCost": 235137
+  },
+  {
+   "id": "brasilia",
+   "nameRu": "Федеральный округ",
+   "nameEn": "Federal",
+   "countryRu": "Бразилия",
+   "countryEn": "Brazil",
+   "population": 2817381,
+   "stations": 31,
+   "lines": 2,
+   "opened": "2001",
+   "completeness": "partial",
+   "center": {
+    "lat": -15.78333,
+    "lon": -47.75
+   },
+   "attractions": 2,
+   "costIndex": 0.62,
+   "unlockCost": 242688
+  },
+  {
+   "id": "toronto",
+   "nameRu": "Торонто",
+   "nameEn": "Toronto",
+   "countryRu": "Канада",
+   "countryEn": "Canada",
+   "population": 2794356,
+   "stations": 132,
+   "lines": 7,
+   "opened": "1954",
+   "completeness": "partial",
+   "center": {
+    "lat": 43.67028,
+    "lon": -79.38667
+   },
+   "attractions": 12,
+   "costIndex": 1.12,
+   "unlockCost": 435714
+  },
+  {
+   "id": "osaka",
+   "nameRu": "Осака",
+   "nameEn": "Osaka",
+   "countryRu": "Япония",
+   "countryEn": "Japan",
+   "population": 2751862,
+   "stations": 122,
+   "lines": 15,
+   "opened": null,
+   "completeness": "partial",
+   "center": {
+    "lat": 34.69375,
+    "lon": 135.50211
+   },
+   "attractions": 12,
+   "costIndex": 1.3,
+   "unlockCost": 499961
+  },
+  {
+   "id": "rome",
+   "nameRu": "Рим",
+   "nameEn": "Rome",
+   "countryRu": "Италия",
+   "countryEn": "Italy",
+   "population": 2743851,
+   "stations": 82,
+   "lines": 4,
+   "opened": null,
+   "completeness": "verified",
+   "center": {
+    "lat": 41.89306,
+    "lon": 12.48278
+   },
+   "attractions": 12,
+   "costIndex": 1.05,
+   "unlockCost": 402932
+  },
+  {
+   "id": "chicago",
+   "nameRu": "Чикаго",
+   "nameEn": "Chicago",
+   "countryRu": "США",
+   "countryEn": "United States",
+   "population": 2731585,
+   "stations": 237,
+   "lines": 18,
+   "opened": "1892",
+   "completeness": "partial",
+   "center": {
+    "lat": 41.88194,
+    "lon": -87.62778
+   },
+   "attractions": 12,
+   "costIndex": 1.1,
+   "unlockCost": 420704
+  },
+  {
+   "id": "kaohsiung",
+   "nameRu": "Гаосюн",
+   "nameEn": "Kaohsiung",
+   "countryRu": "Тайвань",
+   "countryEn": "Taiwan",
+   "population": 2713032,
+   "stations": 47,
+   "lines": 2,
+   "opened": "2008",
+   "completeness": "partial",
+   "center": {
+    "lat": 22.615,
+    "lon": 120.2975
+   },
+   "attractions": 12,
+   "costIndex": 0.85,
+   "unlockCost": 323432
+  },
+  {
+   "id": "miami",
+   "nameRu": "Майами",
+   "nameEn": "Miami",
+   "countryRu": "США",
+   "countryEn": "United States",
+   "population": 2701767,
+   "stations": 25,
+   "lines": 4,
+   "opened": "1984",
+   "completeness": "partial",
+   "center": {
+    "lat": 25.77417,
+    "lon": -80.19361
+   },
+   "attractions": 12,
+   "costIndex": 1.1,
+   "unlockCost": 417255
+  },
+  {
+   "id": "fortaleza",
+   "nameRu": "Форталеза",
+   "nameEn": "Fortaleza",
+   "countryRu": "Бразилия",
+   "countryEn": "Brazil",
+   "population": 2578483,
+   "stations": 12,
+   "lines": 2,
+   "opened": null,
+   "completeness": "incomplete",
+   "center": {
+    "lat": -3.7275,
+    "lon": -38.5275
+   },
+   "attractions": 12,
+   "costIndex": 0.62,
+   "unlockCost": 227084
+  },
+  {
+   "id": "salvador",
+   "nameRu": "Салвадор",
+   "nameEn": "Salvador",
+   "countryRu": "Бразилия",
+   "countryEn": "Brazil",
+   "population": 2564204,
+   "stations": 24,
+   "lines": 2,
+   "opened": "2014",
+   "completeness": "partial",
+   "center": {
+    "lat": -12.98306,
+    "lon": -38.49278
+   },
+   "attractions": 12,
+   "costIndex": 0.62,
+   "unlockCost": 226141
+  },
+  {
+   "id": "medellin",
+   "nameRu": "Медельин",
+   "nameEn": "Medellín",
+   "countryRu": "Колумбия",
+   "countryEn": "Colombia",
+   "population": 2529403,
+   "stations": 29,
+   "lines": 2,
+   "opened": "1995",
+   "completeness": "partial",
+   "center": {
+    "lat": 6.2502,
+    "lon": -75.56758
+   },
+   "attractions": 12,
+   "costIndex": 0.55,
+   "unlockCost": 198563
+  },
+  {
+   "id": "stockholm",
+   "nameRu": "Стокгольм",
+   "nameEn": "Stockholm",
+   "countryRu": "Швеция",
+   "countryEn": "Sweden",
+   "population": 2487896,
+   "stations": 124,
+   "lines": 4,
+   "opened": "1950",
+   "completeness": "partial",
+   "center": {
+    "lat": 59.33333,
+    "lon": 18.16667
+   },
+   "attractions": 4,
+   "costIndex": 1.18,
+   "unlockCost": 420754
+  },
+  {
+   "id": "nagpur",
+   "nameRu": "Нагпур",
+   "nameEn": "Nagpur",
+   "countryRu": "Индия",
+   "countryEn": "India",
+   "population": 2405665,
+   "stations": 41,
+   "lines": 2,
+   "opened": "2019",
+   "completeness": "verified",
+   "center": {
+    "lat": 21.14972,
+    "lon": 79.08056
+   },
+   "attractions": 7,
+   "costIndex": 0.4,
+   "unlockCost": 139078
+  },
+  {
+   "id": "baku",
+   "nameRu": "Баку",
+   "nameEn": "Baku",
+   "countryRu": "Азербайджан",
+   "countryEn": "Azerbaijan",
+   "population": 2300500,
+   "stations": 34,
+   "lines": 3,
+   "opened": "1940",
+   "completeness": "partial",
+   "center": {
+    "lat": 40.36666,
+    "lon": 49.83518
+   },
+   "attractions": 12,
+   "costIndex": 0.62,
+   "unlockCost": 208464
+  },
+  {
+   "id": "almaty",
+   "nameRu": "Алматы",
+   "nameEn": "Almaty",
+   "countryRu": "Казахстан",
+   "countryEn": "Kazakhstan",
+   "population": 2228675,
+   "stations": 14,
+   "lines": 1,
+   "opened": "2011",
+   "completeness": "partial",
+   "center": {
+    "lat": 43.24,
+    "lon": 76.915
+   },
+   "attractions": 12,
+   "costIndex": 0.62,
+   "unlockCost": 203563
+  },
+  {
+   "id": "paris",
+   "nameRu": "Париж",
+   "nameEn": "Paris",
+   "countryRu": "Франция",
+   "countryEn": "France",
+   "population": 2103778,
+   "stations": 416,
+   "lines": 20,
+   "opened": "1900",
+   "completeness": "partial",
+   "center": {
+    "lat": 48.85667,
+    "lon": 2.35222
+   },
+   "attractions": 12,
+   "costIndex": 1.12,
+   "unlockCost": 352160
+  },
+  {
+   "id": "saint-petersburg",
+   "nameRu": "Ленинградская область",
+   "nameEn": "Leningrad Oblast",
+   "countryRu": "Россия",
+   "countryEn": "Russia",
+   "population": 2035762,
+   "stations": 103,
+   "lines": 6,
+   "opened": "1955",
+   "completeness": "partial",
+   "center": {
+    "lat": 60.05,
+    "lon": 31.75
+   },
+   "attractions": 0,
+   "costIndex": 0.7,
+   "unlockCost": 214741
+  },
+  {
+   "id": "vienna",
+   "nameRu": "Вена",
+   "nameEn": "Vienna",
+   "countryRu": "Австрия",
+   "countryEn": "Austria",
+   "population": 2028289,
+   "stations": 116,
+   "lines": 6,
+   "opened": "1978",
+   "completeness": "verified",
+   "center": {
+    "lat": 48.20833,
+    "lon": 16.3725
+   },
+   "attractions": 0,
+   "costIndex": 1.2,
+   "unlockCost": 367114
+  },
+  {
+   "id": "minsk",
+   "nameRu": "Минск",
+   "nameEn": "Minsk",
+   "countryRu": "Беларусь",
+   "countryEn": "Belarus",
+   "population": 1995091,
+   "stations": 68,
+   "lines": 4,
+   "opened": "1984",
+   "completeness": "incomplete",
+   "center": {
+    "lat": 53.90225,
+    "lon": 27.56184
+   },
+   "attractions": 12,
+   "costIndex": 0.62,
+   "unlockCost": 187342
+  },
+  {
+   "id": "montreal",
+   "nameRu": "Монреаль",
+   "nameEn": "Montreal",
+   "countryRu": "Канада",
+   "countryEn": "Canada",
+   "population": 1895211,
+   "stations": 112,
+   "lines": 6,
+   "opened": "1966",
+   "completeness": "partial",
+   "center": {
+    "lat": 45.50334,
+    "lon": -73.58684
+   },
+   "attractions": 12,
+   "costIndex": 1.12,
+   "unlockCost": 325637
+  },
+  {
+   "id": "hamburg",
+   "nameRu": "Гамбург",
+   "nameEn": "Hamburg",
+   "countryRu": "Германия",
+   "countryEn": "Germany",
+   "population": 1869473,
+   "stations": 103,
+   "lines": 13,
+   "opened": "1912",
+   "completeness": "partial",
+   "center": {
+    "lat": 53.55,
+    "lon": 10
+   },
+   "attractions": 12,
+   "costIndex": 1.15,
+   "unlockCost": 330948
+  },
+  {
+   "id": "warsaw",
+   "nameRu": "Варшава",
+   "nameEn": "Warsaw",
+   "countryRu": "Польша",
+   "countryEn": "Poland",
+   "population": 1862402,
+   "stations": 49,
+   "lines": 2,
+   "opened": "1995",
+   "completeness": "partial",
+   "center": {
+    "lat": 52.23,
+    "lon": 21.01111
+   },
+   "attractions": 12,
+   "costIndex": 0.82,
+   "unlockCost": 235311
+  },
+  {
+   "id": "quito",
+   "nameRu": "Кито",
+   "nameEn": "Quito",
+   "countryRu": "Эквадор",
+   "countryEn": "Ecuador",
+   "population": 1763275,
+   "stations": 16,
+   "lines": 1,
+   "opened": null,
+   "completeness": "partial",
+   "center": {
+    "lat": -0.22,
+    "lon": -78.5125
+   },
+   "attractions": 12,
+   "costIndex": 0.55,
+   "unlockCost": 151487
+  },
+  {
+   "id": "barcelona",
+   "nameRu": "Барселона",
+   "nameEn": "Barcelona",
+   "countryRu": "Испания",
+   "countryEn": "Spain",
+   "population": 1731649,
+   "stations": 185,
+   "lines": 12,
+   "opened": "1924",
+   "completeness": "verified",
+   "center": {
+    "lat": 41.3825,
+    "lon": 2.17694
+   },
+   "attractions": 12,
+   "costIndex": 1,
+   "unlockCost": 271717
+  },
+  {
+   "id": "bucharest",
+   "nameRu": "Бухарест",
+   "nameEn": "Bucharest",
+   "countryRu": "Румыния",
+   "countryEn": "Romania",
+   "population": 1716961,
+   "stations": 66,
+   "lines": 6,
+   "opened": "1979",
+   "completeness": "partial",
+   "center": {
+    "lat": 44.41336,
+    "lon": 26.09778
+   },
+   "attractions": 12,
+   "costIndex": 0.75,
+   "unlockCost": 202490
+  },
+  {
+   "id": "budapest",
+   "nameRu": "Будапешт",
+   "nameEn": "Budapest",
+   "countryRu": "Венгрия",
+   "countryEn": "Hungary",
+   "population": 1675777,
+   "stations": 58,
+   "lines": 4,
+   "opened": "1896",
+   "completeness": "partial",
+   "center": {
+    "lat": 47.49833,
+    "lon": 19.04083
+   },
+   "attractions": 12,
+   "costIndex": 0.8,
+   "unlockCost": 212092
+  },
+  {
+   "id": "novosibirsk",
+   "nameRu": "Новосибирск",
+   "nameEn": "Novosibirsk",
+   "countryRu": "Россия",
+   "countryEn": "Russia",
+   "population": 1637266,
+   "stations": 22,
+   "lines": 2,
+   "opened": "1986",
+   "completeness": "partial",
+   "center": {
+    "lat": 55.03333,
+    "lon": 82.91667
+   },
+   "attractions": 12,
+   "costIndex": 0.7,
+   "unlockCost": 182373
+  },
+  {
+   "id": "philadelphia",
+   "nameRu": "Филадельфия",
+   "nameEn": "Philadelphia",
+   "countryRu": "США",
+   "countryEn": "United States",
+   "population": 1603797,
+   "stations": 202,
+   "lines": 12,
+   "opened": null,
+   "completeness": "verified",
+   "center": {
+    "lat": 39.95278,
+    "lon": -75.16361
+   },
+   "attractions": 12,
+   "costIndex": 1.1,
+   "unlockCost": 282181
+  },
+  {
+   "id": "recife",
+   "nameRu": "Ресифи",
+   "nameEn": "Recife",
+   "countryRu": "Бразилия",
+   "countryEn": "Brazil",
+   "population": 1588376,
+   "stations": 31,
+   "lines": 3,
+   "opened": "1985",
+   "completeness": "partial",
+   "center": {
+    "lat": -8.05389,
+    "lon": -34.88083
+   },
+   "attractions": 12,
+   "costIndex": 0.62,
+   "unlockCost": 157899
+  },
+  {
+   "id": "panama",
+   "nameRu": "Панама",
+   "nameEn": "Panama City",
+   "countryRu": "Панама",
+   "countryEn": "Panama",
+   "population": 1540000,
+   "stations": 41,
+   "lines": 4,
+   "opened": "2014",
+   "completeness": "partial",
+   "center": {
+    "lat": 8.97111,
+    "lon": -79.53472
+   },
+   "attractions": 12,
+   "costIndex": 0.65,
+   "unlockCost": 161743
+  },
+  {
+   "id": "munich",
+   "nameRu": "Мюнхен",
+   "nameEn": "Munich",
+   "countryRu": "Германия",
+   "countryEn": "Germany",
+   "population": 1505036,
+   "stations": 109,
+   "lines": 9,
+   "opened": null,
+   "completeness": "partial",
+   "center": {
+    "lat": 48.1375,
+    "lon": 11.575
+   },
+   "attractions": 12,
+   "costIndex": 1.15,
+   "unlockCost": 281275
+  },
+  {
+   "id": "yekaterinburg",
+   "nameRu": "Екатеринбург",
+   "nameEn": "Yekaterinburg",
+   "countryRu": "Россия",
+   "countryEn": "Russia",
+   "population": 1468833,
+   "stations": 16,
+   "lines": 1,
+   "opened": "1991",
+   "completeness": "partial",
+   "center": {
+    "lat": 56.83556,
+    "lon": 60.61278
+   },
+   "attractions": 12,
+   "costIndex": 0.7,
+   "unlockCost": 168112
+  },
+  {
+   "id": "kharkiv",
+   "nameRu": "Харьков",
+   "nameEn": "Kharkiv",
+   "countryRu": "Украина",
+   "countryEn": "Ukraine",
+   "population": 1421125,
+   "stations": 44,
+   "lines": 3,
+   "opened": "1975",
+   "completeness": "partial",
+   "center": {
+    "lat": 49.9925,
+    "lon": 36.23111
+   },
+   "attractions": 12,
+   "costIndex": 0.58,
+   "unlockCost": 135886
+  },
+  {
+   "id": "prague",
+   "nameRu": "Прага",
+   "nameEn": "Prague",
+   "countryRu": "Чехия",
+   "countryEn": "Czech Republic",
+   "population": 1397880,
+   "stations": 69,
+   "lines": 4,
+   "opened": "1974",
+   "completeness": "partial",
+   "center": {
+    "lat": 50.0875,
+    "lon": 14.42139
+   },
+   "attractions": 0,
+   "costIndex": 0.9,
+   "unlockCost": 208266
+  },
+  {
+   "id": "porto-alegre",
+   "nameRu": "Порту-Алегри",
+   "nameEn": "Porto Alegre",
+   "countryRu": "Бразилия",
+   "countryEn": "Brazil",
+   "population": 1388794,
+   "stations": 7,
+   "lines": 1,
+   "opened": "1985",
+   "completeness": "partial",
+   "center": {
+    "lat": -30.03278,
+    "lon": -51.23
+   },
+   "attractions": 12,
+   "costIndex": 0.62,
+   "unlockCost": 142772
+  },
+  {
+   "id": "milan",
+   "nameRu": "Милан",
+   "nameEn": "Milan",
+   "countryRu": "Италия",
+   "countryEn": "Italy",
+   "population": 1363093,
+   "stations": 132,
+   "lines": 6,
+   "opened": "1964",
+   "completeness": "verified",
+   "center": {
+    "lat": 45.46694,
+    "lon": 9.19
+   },
+   "attractions": 12,
+   "costIndex": 1.05,
+   "unlockCost": 238427
+  },
+  {
+   "id": "kazan",
+   "nameRu": "Казань",
+   "nameEn": "Kazan",
+   "countryRu": "Россия",
+   "countryEn": "Russia",
+   "population": 1329825,
+   "stations": 20,
+   "lines": 2,
+   "opened": "2005",
+   "completeness": "partial",
+   "center": {
+    "lat": 55.79083,
+    "lon": 49.11444
+   },
+   "attractions": 12,
+   "costIndex": 0.7,
+   "unlockCost": 156033
+  },
+  {
+   "id": "sofia",
+   "nameRu": "София",
+   "nameEn": "Sofia",
+   "countryRu": "Болгария",
+   "countryEn": "Bulgaria",
+   "population": 1303813,
+   "stations": 52,
+   "lines": 4,
+   "opened": "1998",
+   "completeness": "verified",
+   "center": {
+    "lat": 42.68647,
+    "lon": 23.30561
+   },
+   "attractions": 12,
+   "costIndex": 0.72,
+   "unlockCost": 158131
+  },
+  {
+   "id": "tbilisi",
+   "nameRu": "Тбилиси",
+   "nameEn": "Tbilisi",
+   "countryRu": "Грузия",
+   "countryEn": "Georgia",
+   "population": 1258526,
+   "stations": 27,
+   "lines": 2,
+   "opened": "1966",
+   "completeness": "partial",
+   "center": {
+    "lat": 41.7225,
+    "lon": 44.7925
+   },
+   "attractions": 12,
+   "costIndex": 0.6,
+   "unlockCost": 128328
+  },
+  {
+   "id": "brussels",
+   "nameRu": "Брюссель",
+   "nameEn": "Brussels",
+   "countryRu": "Бельгия",
+   "countryEn": "Belgium",
+   "population": 1255795,
+   "stations": 75,
+   "lines": 5,
+   "opened": null,
+   "completeness": "partial",
+   "center": {
+    "lat": 50.84667,
+    "lon": 4.3525
+   },
+   "attractions": 2,
+   "costIndex": 1.2,
+   "unlockCost": 256238
+  },
+  {
+   "id": "nizhny-novgorod",
+   "nameRu": "Нижний Новгород",
+   "nameEn": "Nizhny Novgorod",
+   "countryRu": "Россия",
+   "countryEn": "Russia",
+   "population": 1198245,
+   "stations": 25,
+   "lines": 2,
+   "opened": "1985",
+   "completeness": "partial",
+   "center": {
+    "lat": 56.32694,
+    "lon": 44.0075
+   },
+   "attractions": 12,
+   "costIndex": 0.7,
+   "unlockCost": 144304
+  },
+  {
+   "id": "bilbao",
+   "nameRu": "Бильбао",
+   "nameEn": "Bilbao",
+   "countryRu": "Испания",
+   "countryEn": "Spain",
+   "population": 1160133,
+   "stations": 53,
+   "lines": 8,
+   "opened": "1995",
+   "completeness": "verified",
+   "center": {
+    "lat": 43.26194,
+    "lon": -2.93222
+   },
+   "attractions": 9,
+   "costIndex": 1,
+   "unlockCost": 201212
+  },
+  {
+   "id": "samara",
+   "nameRu": "Самара",
+   "nameEn": "Samara",
+   "countryRu": "Россия",
+   "countryEn": "Russia",
+   "population": 1154223,
+   "stations": 23,
+   "lines": 2,
+   "opened": "1987",
+   "completeness": "partial",
+   "center": {
+    "lat": 53.18333,
+    "lon": 50.11667
+   },
+   "attractions": 12,
+   "costIndex": 0.7,
+   "unlockCost": 140310
+  },
+  {
+   "id": "dnipro",
+   "nameRu": "Днепр",
+   "nameEn": "Dnipro",
+   "countryRu": "Украина",
+   "countryEn": "Ukraine",
+   "population": 968502,
+   "stations": 11,
+   "lines": 1,
+   "opened": "1995",
+   "completeness": "partial",
+   "center": {
+    "lat": 48.4675,
+    "lon": 35.04
+   },
+   "attractions": 12,
+   "costIndex": 0.58,
+   "unlockCost": 101924
+  },
+  {
+   "id": "amsterdam",
+   "nameRu": "Амстердам",
+   "nameEn": "Amsterdam",
+   "countryRu": "Нидерланды",
+   "countryEn": "Netherlands",
+   "population": 917923,
+   "stations": 66,
+   "lines": 9,
+   "opened": "1977",
+   "completeness": "partial",
+   "center": {
+    "lat": 52.36667,
+    "lon": 4.88333
+   },
+   "attractions": 12,
+   "costIndex": 1.22,
+   "unlockCost": 205938
+  },
+  {
+   "id": "naples",
+   "nameRu": "Неаполь",
+   "nameEn": "Naples",
+   "countryRu": "Италия",
+   "countryEn": "Italy",
+   "population": 901747,
+   "stations": 47,
+   "lines": 4,
+   "opened": "1993",
+   "completeness": "verified",
+   "center": {
+    "lat": 40.83583,
+    "lon": 14.24861
+   },
+   "attractions": 12,
+   "costIndex": 1.05,
+   "unlockCost": 174894
+  },
+  {
+   "id": "marseille",
+   "nameRu": "Марсель",
+   "nameEn": "Marseille",
+   "countryRu": "Франция",
+   "countryEn": "France",
+   "population": 886040,
+   "stations": 31,
+   "lines": 2,
+   "opened": "1977",
+   "completeness": "partial",
+   "center": {
+    "lat": 43.29667,
+    "lon": 5.37639
+   },
+   "attractions": 12,
+   "costIndex": 1.12,
+   "unlockCost": 184111
+  },
+  {
+   "id": "valencia",
+   "nameRu": "Валенсия",
+   "nameEn": "Valencia",
+   "countryRu": "Испания",
+   "countryEn": "Spain",
+   "population": 840792,
+   "stations": 72,
+   "lines": 8,
+   "opened": null,
+   "completeness": "partial",
+   "center": {
+    "lat": 39.47,
+    "lon": -0.37639
+   },
+   "attractions": 12,
+   "costIndex": 1,
+   "unlockCost": 158048
+  },
+  {
+   "id": "oslo",
+   "nameRu": "Осло",
+   "nameEn": "Oslo",
+   "countryRu": "Норвегия",
+   "countryEn": "Norway",
+   "population": 728714,
+   "stations": 145,
+   "lines": 11,
+   "opened": "1928",
+   "completeness": "partial",
+   "center": {
+    "lat": 59.91183,
+    "lon": 10.73367
+   },
+   "attractions": 12,
+   "costIndex": 1.5,
+   "unlockCost": 212952
+  },
+  {
+   "id": "washington",
+   "nameRu": "Вашингтон",
+   "nameEn": "Washington, D.C.",
+   "countryRu": "США",
+   "countryEn": "United States",
+   "population": 689545,
+   "stations": 138,
+   "lines": 13,
+   "opened": "1976",
+   "completeness": "partial",
+   "center": {
+    "lat": 38.895,
+    "lon": -77.03667
+   },
+   "attractions": 0,
+   "costIndex": 1.1,
+   "unlockCost": 149826
+  },
+  {
+   "id": "seville",
+   "nameRu": "Севилья",
+   "nameEn": "Seville",
+   "countryRu": "Испания",
+   "countryEn": "Spain",
+   "population": 689423,
+   "stations": 47,
+   "lines": 4,
+   "opened": null,
+   "completeness": "incomplete",
+   "center": {
+    "lat": 37.38861,
+    "lon": -5.995
+   },
+   "attractions": 12,
+   "costIndex": 1,
+   "unlockCost": 136187
+  },
+  {
+   "id": "helsinki",
+   "nameRu": "Хельсинки",
+   "nameEn": "Helsinki",
+   "countryRu": "Финляндия",
+   "countryEn": "Finland",
+   "population": 686595,
+   "stations": 38,
+   "lines": 3,
+   "opened": "1982",
+   "completeness": "partial",
+   "center": {
+    "lat": 60.17083,
+    "lon": 24.9375
+   },
+   "attractions": 12,
+   "costIndex": 1.2,
+   "unlockCost": 162922
+  },
+  {
+   "id": "rotterdam",
+   "nameRu": "Роттердам",
+   "nameEn": "Rotterdam",
+   "countryRu": "Нидерланды",
+   "countryEn": "Netherlands",
+   "population": 655468,
+   "stations": 82,
+   "lines": 11,
+   "opened": "1968",
+   "completeness": "partial",
+   "center": {
+    "lat": 51.95,
+    "lon": 4.41667
+   },
+   "attractions": 12,
+   "costIndex": 1.22,
+   "unlockCost": 159973
+  },
+  {
+   "id": "genoa",
+   "nameRu": "Генуя",
+   "nameEn": "Genoa",
+   "countryRu": "Италия",
+   "countryEn": "Italy",
+   "population": 567362,
+   "stations": 12,
+   "lines": 1,
+   "opened": "1990",
+   "completeness": "partial",
+   "center": {
+    "lat": 44.40722,
+    "lon": 8.93389
+   },
+   "attractions": 12,
+   "costIndex": 1.05,
+   "unlockCost": 123554
+  },
+  {
+   "id": "lisbon",
+   "nameRu": "Лиссабон",
+   "nameEn": "Lisbon",
+   "countryRu": "Португалия",
+   "countryEn": "Portugal",
+   "population": 545796,
+   "stations": 60,
+   "lines": 4,
+   "opened": "1959",
+   "completeness": "partial",
+   "center": {
+    "lat": 38.70804,
+    "lon": -9.13902
+   },
+   "attractions": 12,
+   "costIndex": 0.92,
+   "unlockCost": 105156
+  },
+  {
+   "id": "nuremberg",
+   "nameRu": "Нюрнберг",
+   "nameEn": "Nuremberg",
+   "countryRu": "Германия",
+   "countryEn": "Germany",
+   "population": 531159,
+   "stations": 56,
+   "lines": 3,
+   "opened": "1972",
+   "completeness": "partial",
+   "center": {
+    "lat": 49.45389,
+    "lon": 11.0775
+   },
+   "attractions": 12,
+   "costIndex": 1.15,
+   "unlockCost": 128792
+  },
+  {
+   "id": "lyon",
+   "nameRu": "Лион",
+   "nameEn": "Lyon",
+   "countryRu": "Франция",
+   "countryEn": "France",
+   "population": 519127,
+   "stations": 48,
+   "lines": 4,
+   "opened": "1978",
+   "completeness": "partial",
+   "center": {
+    "lat": 45.7675,
+    "lon": 4.835
+   },
+   "attractions": 12,
+   "costIndex": 1.12,
+   "unlockCost": 123295
+  },
+  {
+   "id": "atlanta",
+   "nameRu": "Атланта",
+   "nameEn": "Atlanta",
+   "countryRu": "США",
+   "countryEn": "United States",
+   "population": 498715,
+   "stations": 42,
+   "lines": 4,
+   "opened": "1979",
+   "completeness": "partial",
+   "center": {
+    "lat": 33.75444,
+    "lon": -84.38972
+   },
+   "attractions": 12,
+   "costIndex": 1.1,
+   "unlockCost": 117505
+  },
+  {
+   "id": "athens",
+   "nameRu": "Северные Афины",
+   "nameEn": "North Athens",
+   "countryRu": "Греция",
+   "countryEn": "Greece",
+   "population": 481758,
+   "stations": 88,
+   "lines": 5,
+   "opened": "1869",
+   "completeness": "verified",
+   "center": {
+    "lat": 38.05,
+    "lon": 23.8
+   },
+   "attractions": 0,
+   "costIndex": 0.9,
+   "unlockCost": 93678
+  },
+  {
+   "id": "thessaloniki",
+   "nameRu": "Салоники",
+   "nameEn": "Thessaloniki",
+   "countryRu": "Греция",
+   "countryEn": "Greece",
+   "population": 244569,
+   "stations": 21,
+   "lines": 2,
+   "opened": "2024",
+   "completeness": "partial",
+   "center": {
+    "lat": 40.63333,
+    "lon": 22.95
+   },
+   "attractions": 12,
+   "costIndex": 0.9,
+   "unlockCost": 57276
+  }
+ ]
+}
