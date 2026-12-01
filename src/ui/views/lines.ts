@@ -44,7 +44,7 @@ export function renderLines(s: Store, metrics: CityMetrics): string {
               <dt>${esc(t('common.income'))}</dt><dd>${money(lm?.revenue || 0)}/${esc(t('common.hour'))}</dd>
             </dl>
             <div class="mt12">${progress(lm && lm.demand ? (lm.served / lm.demand) * 100 : 0, lm && lm.demand && lm.served / lm.demand < 0.7 ? 'warn' : '')}</div>
-            ${line.trainIds.length === 0 && line.active ? `<p class="small text-warn mt8">${esc(t('lines.needTrain'))}</p>` : ''}
+            ${line.trainIds.length === 0 && line.active ? `<div class="row wrap mt8" style="align-items:center;gap:10px"><p class="small text-warn" style="margin:0">${esc(t('lines.needTrain'))}</p><a class="btn sm" href="#/trains" data-action="go" data-route="trains">${icon('train', 15)} ${esc(t('overview.buyTrain'))}</a></div>` : ''}
           </div>
           <div>
             <label class="small muted" style="display:block;margin-bottom:6px">${esc(t('lines.fare'))}</label>
@@ -63,7 +63,7 @@ export function renderLines(s: Store, metrics: CityMetrics): string {
             ${freeTrains.length ? `<div class="row wrap mt8">${freeTrains.slice(0, 6).map(tr => {
               const model = TRAINS.find(m => m.id === tr.modelId);
               return `<button class="btn sm secondary" data-action="assign-train" data-train="${esc(tr.id)}" data-line="${esc(line.id)}">${icon('plus', 13)} ${esc(model ? (lang === 'ru' ? model.name.ru : model.name.en) : '—')}</button>`;
-            }).join('')}</div>` : ''}
+            }).join('')}</div>` : `<a class="btn sm secondary mt8" href="#/trains" data-action="go" data-route="trains">${icon('train', 15)} ${esc(t('overview.buyTrain'))}</a>`}
           </div>
         </div>
       </div>

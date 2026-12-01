@@ -3,6 +3,7 @@ import { esc, money, int, num, empty } from '../dom';
 import { icon } from '../icons';
 import type { Store } from '../../app/store';
 import { fmtDate } from '../../core/format';
+import { tutorialActive } from '../tutorial';
 
 export function renderSettings(s: Store): string {
   const { state, ui, index } = s;
@@ -20,6 +21,14 @@ export function renderSettings(s: Store): string {
             <button class="btn ${lang === 'ru' ? '' : 'secondary'}" data-action="set-lang" data-lang="ru">${esc(t('settings.russian'))}</button>
             <button class="btn ${lang === 'en' ? '' : 'secondary'}" data-action="set-lang" data-lang="en">${esc(t('settings.english'))}</button>
           </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>${esc(t('settings.tutorial'))}</h2><span class="chip ${tutorialActive(s) ? 'accent' : ''}">${esc(t(tutorialActive(s) ? 'tut.active' : 'tut.done'))}</span></div>
+        <div class="panel-body">
+          <p class="small muted">${esc(t('settings.tutorialHint'))}</p>
+          <button class="btn secondary mt12" data-action="tutorial-restart">${icon('target', 16)} ${esc(t('settings.tutorialRestart'))}</button>
         </div>
       </section>
 

@@ -183,6 +183,7 @@ export interface GameSettings {
   autosave: boolean;
   mapMode: 'schematic' | 'geo';
   lastSaveAt?: number;
+  tutorialCollapsed?: boolean;
 }
 
 export interface GameState {

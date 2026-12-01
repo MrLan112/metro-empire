@@ -39,7 +39,7 @@ export function createInitialState(lang: Lang): GameState {
     research: {},
     currentCity: null,
     cities: {},
-    settings: { language: lang, autosave: true, mapMode: 'schematic' },
+    settings: { language: lang, autosave: true, mapMode: 'schematic', tutorialCollapsed: false },
     achievements: [],
     global: { revenue: 0, expenses: 0, passengers: 0, playSeconds: 0, bestSatisfaction: 0, bestEfficiency: 0, history: [] },
     tutorialStep: 0,
@@ -81,7 +81,9 @@ export function migrate(state: GameState): GameState {
   if (s.version < 1) {
     s.version = 1;
   }
-  s.settings = { language: s.settings?.language === 'en' ? 'en' : 'ru', autosave: s.settings?.autosave !== false, mapMode: s.settings?.mapMode === 'geo' ? 'geo' : 'schematic' };
+  s.settings = { language: s.settings?.language === 'en' ? 'en' : 'ru', autosave: s.settings?.autosave !== false, mapMode: s.settings?.mapMode === 'geo' ? 'geo' : 'schematic', tutorialCollapsed: s.settings?.tutorialCollapsed === true, lastSaveAt: s.settings?.lastSaveAt };
+  const step = Number(s.tutorialStep);
+  s.tutorialStep = step === 99 ? 99 : Number.isFinite(step) ? Math.max(0, Math.min(5, Math.floor(step))) : 0;
   s.global.bestSatisfaction = s.global.bestSatisfaction || 0;
   s.global.bestEfficiency = s.global.bestEfficiency || 0;
   s.log = Array.isArray(s.log) ? s.log.slice(-100) : [];

@@ -32,6 +32,7 @@ export function startGame(state: GameState, cityId: string, pair: [string, strin
   }
   state.currentCity = cityId;
   state.tutorialStep = 0;
+  state.settings.tutorialCollapsed = false;
   state.lastTick = Date.now();
   state.lastSeen = Date.now();
   return ok('toast.purchased');
@@ -49,7 +50,7 @@ export function buyStation(state: GameState, city: CityData, cs: CityState, stat
   cs.owned[station.id] = { upgrades: {}, condition: 100, boughtAt: Date.now() };
   cs.totals.expenses += 0;
   state.log.push({ t: Date.now(), key: 'log.buyStation', params: { name: station.nameRu } });
-  if (state.tutorialStep === 0) state.tutorialStep = 1;
+  if (state.tutorialStep === 0) { state.tutorialStep = 1; state.settings.tutorialCollapsed = false; }
   return ok('stations.bought', { name: station.nameRu });
 }
 
@@ -108,7 +109,7 @@ export function createLine(
     created: Date.now(),
   };
   cs.lines.push(line);
-  if (state.tutorialStep < 2) state.tutorialStep = 2;
+  if (state.tutorialStep === 1) { state.tutorialStep = 2; state.settings.tutorialCollapsed = false; }
   return ok('lines.created', { name: line.name }, line);
 }
 
@@ -140,11 +141,11 @@ export function buyTrain(state: GameState, city: CityData, cs: CityState, modelI
   if (state.money < cost) return fail('common.notEnoughMoney');
   state.money -= cost;
   cs.trains.push({ id: uid('train'), modelId, lineId: null, condition: 100 });
-  if (state.tutorialStep < 3) state.tutorialStep = 3;
+  if (state.tutorialStep === 2) { state.tutorialStep = 3; state.settings.tutorialCollapsed = false; }
   return ok('trains.bought');
 }
 
-export function assignTrain(cs: CityState, trainId: string, lineId: string | null): ActionResult {
+export function assignTrain(state: GameState, cs: CityState, trainId: string, lineId: string | null): ActionResult {
   const train = cs.trains.find(t => t.id === trainId);
   if (!train) return fail('error.invalidAction');
   if (lineId) {
@@ -156,6 +157,7 @@ export function assignTrain(cs: CityState, trainId: string, lineId: string | nul
     }
     train.lineId = lineId;
     if (!line.trainIds.includes(trainId)) line.trainIds.push(trainId);
+    if (state.tutorialStep === 3) { state.tutorialStep = 4; state.settings.tutorialCollapsed = false; }
     return ok('trains.assigned');
   }
   if (train.lineId) {
@@ -165,8 +167,6 @@ export function assignTrain(cs: CityState, trainId: string, lineId: string | nul
   train.lineId = null;
   return ok('trains.unassignedDone');
 }
-
-function state_tutorialDonePlaceholder(): boolean { return false; }
 
 export function buyUpgrade(state: GameState, city: CityData, cs: CityState, stationId: string, upgradeId: string): ActionResult {
   const st = cs.owned[stationId];
@@ -180,6 +180,7 @@ export function buyUpgrade(state: GameState, city: CityData, cs: CityState, stat
   if (state.money < cost) return fail('common.notEnoughMoney');
   state.money -= cost;
   st.upgrades[upgradeId] = lvl + 1;
+  if (state.tutorialStep === 4) { state.tutorialStep = 5; state.settings.tutorialCollapsed = false; }
   return ok('toast.upgraded');
 }
 
@@ -214,6 +215,7 @@ export function buyResearch(state: GameState, defId: string): ActionResult {
   if (state.researchPoints < cost) return fail('research.needPoints');
   state.researchPoints -= cost;
   state.research[defId] = lvl + 1;
+  if (state.tutorialStep === 4) { state.tutorialStep = 5; state.settings.tutorialCollapsed = false; }
   return ok('research.bought', { name: def.name.ru });
 }
 

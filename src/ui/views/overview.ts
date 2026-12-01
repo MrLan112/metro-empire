@@ -15,10 +15,6 @@ export function renderOverview(s: Store, metrics: CityMetrics): string {
   const profitHour = metrics.profit;
   const maxLineServed = Math.max(...metrics.lineMetrics.map(l => l.served), 1);
 
-  const tutorialStep = state.tutorialStep;
-  const tutorialText = tutorialStep === 0 ? t('overview.tutorial1') : tutorialStep === 1 ? t('overview.tutorial2') : tutorialStep === 2 ? t('overview.tutorial3') : tutorialStep === 3 ? t('overview.tutorial4') : '';
-  const showTutorial = tutorialStep < 4 && tutorialStep < 99;
-
   const events = cs.events.filter(e => !e.resolved);
   const eventBlock = events.length
     ? `<div class="stack">${events.map(e => {
@@ -45,6 +41,7 @@ export function renderOverview(s: Store, metrics: CityMetrics): string {
       <div class="page-actions">
         <button class="btn" data-action="go" data-route="stations">${icon('pin', 17)} ${esc(t('overview.buyStation'))}</button>
         <button class="btn secondary" data-action="go" data-route="lines">${icon('route', 17)} ${esc(t('overview.buildLine'))}</button>
+        <button class="btn secondary" data-action="go" data-route="trains">${icon('train', 17)} ${esc(t('overview.buyTrain'))}</button>
       </div>
     </div>
 
@@ -54,12 +51,6 @@ export function renderOverview(s: Store, metrics: CityMetrics): string {
       <div class="metric"><div class="k">${esc(t('overview.networkCoverage'))}</div><div class="v" data-live="coverage">${pct(metrics.coverage)}</div><div class="d">${int(metrics.ownedStations)} / ${int(metrics.totalStations)} ${esc(t('common.stations')).toLowerCase()}</div></div>
       <div class="metric"><div class="k">${esc(t('overview.activeLines'))}</div><div class="v" data-live="lines">${int(metrics.lines)}</div><div class="d">${esc(pluralCount(metrics.trains, getLang(), ['поезд', 'поезда', 'поездов'], ['train', 'trains']))} · ${pct(metrics.satisfaction)} ${esc(t('common.satisfaction')).toLowerCase()}</div></div>
     </div>
-
-    ${showTutorial ? `<div class="tutorial mb16">
-      <span>${icon('target', 20)}</span>
-      <div class="grow"><h3>${esc(t('overview.tutorial'))}</h3><p>${esc(tutorialText)}</p></div>
-      <button class="icon-btn close" data-action="dismiss-tutorial" aria-label="${esc(t('tutorial.skip'))}">${icon('close', 16)}</button>
-    </div>` : ''}
 
     <div class="grid side">
       <div class="stack">
@@ -116,6 +107,7 @@ export function renderOverview(s: Store, metrics: CityMetrics): string {
           <div class="panel-body"><div class="quick-actions">
             <button class="quick-action" data-action="go" data-route="stations">${icon('pin', 20)}<span>${esc(t('overview.buyStation'))}<small>${int(metrics.totalStations - metrics.ownedStations)} ${esc(t('common.available')).toLowerCase()}</small></span></button>
             <button class="quick-action" data-action="go" data-route="lines">${icon('route', 20)}<span>${esc(t('overview.buildLine'))}<small>${int(cs.lines.length)} ${esc(t('common.lines')).toLowerCase()}</small></span></button>
+            <button class="quick-action" data-action="go" data-route="trains">${icon('train', 20)}<span>${esc(t('overview.buyTrain'))}<small>${esc(pluralCount(cs.trains.length, getLang(), ['поезд', 'поезда', 'поездов'], ['train', 'trains']))} ${esc(t('overview.inFleet'))}</small></span></button>
             <button class="quick-action" data-action="go" data-route="research">${icon('flask', 20)}<span>${esc(t('overview.openResearch'))}<small>${num(state.researchPoints)} ${esc(t('common.points'))}</small></span></button>
             <button class="quick-action" data-action="go" data-route="attractions">${icon('landmark', 20)}<span>${esc(t('nav.attractions'))}<small>${int(Object.keys(cs.attractions).length)} ${esc(t('common.owned')).toLowerCase()}</small></span></button>
           </div></div>

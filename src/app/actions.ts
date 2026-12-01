@@ -30,6 +30,7 @@ export async function handleAction(action: string, el: HTMLElement): Promise<voi
   switch (action) {
     case 'go': {
       setRoute(d('route') as never);
+      if (s.ui.modal) { s.ui.modal = null; notify(); }
       break;
     }
     case 'toggle-sheet': {
@@ -115,7 +116,7 @@ export async function handleAction(action: string, el: HTMLElement): Promise<voi
     }
     case 'assign-train': {
       if (!cs) return;
-      afterAction(assignTrain(cs, d('train'), d('line') || null));
+      afterAction(assignTrain(s.state, cs, d('train'), d('line') || null));
       break;
     }
     case 'toggle-line': {
@@ -185,6 +186,7 @@ export async function handleAction(action: string, el: HTMLElement): Promise<voi
     }
     case 'open-modal': {
       s.ui.modal = { kind: d('kind') };
+      s.ui.moreOpen = false;
       notify();
       break;
     }
@@ -301,6 +303,44 @@ export async function handleAction(action: string, el: HTMLElement): Promise<voi
     case 'dismiss-tutorial': {
       s.state.tutorialStep = 99;
       scheduleSave(500);
+      notify();
+      break;
+    }
+    case 'tutorial-collapse': {
+      s.state.settings.tutorialCollapsed = true;
+      scheduleSave(500);
+      notify();
+      break;
+    }
+    case 'tutorial-expand': {
+      s.state.settings.tutorialCollapsed = false;
+      scheduleSave(500);
+      notify();
+      break;
+    }
+    case 'tutorial-next': {
+      s.state.tutorialStep = Math.min(6, (s.state.tutorialStep || 0) + 1);
+      s.state.settings.tutorialCollapsed = false;
+      if (s.state.tutorialStep >= 5) toast(t('tut.finished'), 'ok');
+      scheduleSave(500);
+      notify();
+      break;
+    }
+    case 'tutorial-skip': {
+      s.state.tutorialStep = 99;
+      s.state.settings.tutorialCollapsed = true;
+      scheduleSave(500);
+      toast(t('tut.skipped'), 'info');
+      notify();
+      break;
+    }
+    case 'tutorial-restart': {
+      s.state.tutorialStep = 0;
+      s.state.settings.tutorialCollapsed = false;
+      s.ui.modal = null;
+      setRoute('overview');
+      scheduleSave(500);
+      toast(t('tut.restarted'), 'ok');
       notify();
       break;
     }

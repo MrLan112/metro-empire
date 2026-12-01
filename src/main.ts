@@ -16,6 +16,7 @@ import { renderEmpire } from './ui/views/empire';
 import { renderStatistics } from './ui/views/statistics';
 import { renderAchievements } from './ui/views/achievements';
 import { renderSettings } from './ui/views/settings';
+import { renderTutorial } from './ui/tutorial';
 import { initMapInteractions, consumeSuppressClick } from './ui/map-interactions';
 import { t } from './i18n/i18n';
 import { fmtInt, fmtMoney } from './core/format';
@@ -27,6 +28,7 @@ let viewSignature = '';
 let onboardingHtml = '';
 let lastRenderAt = 0;
 let renderQueued = false;
+let lastTutorialSig = '';
 
 function metricsSignature(s: ReturnType<typeof getStore>): string {
   const m = s.metrics;
@@ -51,6 +53,7 @@ function viewKey(s: ReturnType<typeof getStore>): string {
     ui.route === 'empire' ? ui.empireQuery : '',
     cs ? Object.keys(cs.owned).length + '/' + cs.lines.length + '/' + cs.trains.length + '/' + Object.keys(cs.attractions).length + '/' + Object.keys(cs.infrastructure).length : '',
     state.tutorialStep, state.achievements.length,
+    state.settings.tutorialCollapsed ? 'tc' : 'to',
     s.index.cities.length,
   ].join('|');
 }
@@ -78,9 +81,19 @@ function scheduleRender(force = false): void {
   window.setTimeout(run, 420);
 }
 
+function updateTutorial(s: ReturnType<typeof getStore>, force = false): void {
+  const el = document.getElementById('tutorial-root');
+  if (!el) return;
+  const sig = `${s.state.tutorialStep}|${s.state.settings.tutorialCollapsed ? 1 : 0}|${s.state.settings.language}|${s.state.currentCity ? 1 : 0}`;
+  if (sig === lastTutorialSig && !force) return;
+  lastTutorialSig = sig;
+  el.innerHTML = renderTutorial(s);
+}
+
 function render(force = false): void {
   const s = getStore();
   const { state, ui } = s;
+  updateTutorial(s, force);
 
   if (ui.route === 'onboarding' || !state.currentCity) {
     const selected = ui.onboardingCity ? s.cities.get(ui.onboardingCity) || null : null;
