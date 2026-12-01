@@ -31,6 +31,12 @@ export async function handleAction(action: string, el: HTMLElement): Promise<voi
     case 'go': {
       setRoute(d('route') as never);
       if (s.ui.modal) { s.ui.modal = null; notify(); }
+      if (s.ui.moreOpen) { s.ui.moreOpen = false; notify(); }
+      if (s.state.tutorialStep < 5 && !s.state.settings.tutorialCollapsed) {
+        s.state.settings.tutorialCollapsed = true;
+        scheduleSave(800);
+        notify();
+      }
       break;
     }
     case 'toggle-sheet': {

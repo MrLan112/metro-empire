@@ -54,6 +54,7 @@ function viewKey(s: ReturnType<typeof getStore>): string {
     cs ? Object.keys(cs.owned).length + '/' + cs.lines.length + '/' + cs.trains.length + '/' + Object.keys(cs.attractions).length + '/' + Object.keys(cs.infrastructure).length : '',
     state.tutorialStep, state.achievements.length,
     state.settings.tutorialCollapsed ? 'tc' : 'to',
+    ui.moreOpen ? 'more' : '',
     s.index.cities.length,
   ].join('|');
 }

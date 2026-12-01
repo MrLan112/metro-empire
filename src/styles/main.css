@@ -666,6 +666,7 @@ table.data.compact td, table.data.compact th { padding: 8px 10px; }
   .map-toolbar { gap: 4px; }
   .seg button { padding: 6px 8px; }
   .table-wrap table.data { min-width: 560px; }
+  .table-wrap table.data.stations-table { min-width: 0; }
   .hide-xs { display: none !important; }
 }
 

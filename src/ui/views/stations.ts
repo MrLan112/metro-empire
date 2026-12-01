@@ -28,12 +28,12 @@ export function renderStations(s: Store, metrics: CityMetrics): string {
     });
 
   const shown = rows.slice(0, 200);
-  const table = `<table class="data">
+  const table = `<table class="data stations-table">
     <thead><tr>
       <th>${esc(t('stations.name'))}</th>
       <th class="hide-xs">${esc(t('stations.lines'))}</th>
-      <th class="right">${esc(t('stations.demand'))}</th>
-      <th class="right">${esc(t('stations.price'))}</th>
+      <th class="right hide-xs">${esc(t('stations.demand'))}</th>
+      <th class="right hide-xs">${esc(t('stations.price'))}</th>
       <th></th>
     </tr></thead>
     <tbody>${shown.map(({ st, status }) => {
@@ -46,8 +46,8 @@ export function renderStations(s: Store, metrics: CityMetrics): string {
       return `<tr>
         <td><div class="name">${esc(stationName(st))}</div><div class="sub">${st.lat != null ? `${st.lat.toFixed(3)}, ${st.lon!.toFixed(3)}` : esc(t('map.noCoords'))}</div></td>
         <td class="hide-xs">${st.lines.length ? esc(city.lines.filter(l => st.lines.includes(l.id)).map(l => lineName(l)).join(' · ')) : '—'}</td>
-        <td class="num">${int(st.demand)}</td>
-        <td class="num">${status === 'owned' ? '—' : money(price)}</td>
+        <td class="num hide-xs">${int(st.demand)}</td>
+        <td class="num hide-xs">${status === 'owned' ? '—' : money(price)}</td>
         <td><div class="row-actions">${act}</div></td>
       </tr>`;
     }).join('')}</tbody></table>`;
