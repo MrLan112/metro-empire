@@ -409,6 +409,22 @@ table.data.compact td, table.data.compact th { padding: 8px 10px; }
 .line-row .meta small { color: var(--muted); font-size: 11px; }
 .line-row .nums { font-family: var(--mono); font-size: 12px; color: var(--ink-2); text-align: right; white-space: nowrap; }
 
+.real-line-list { display: grid; }
+.real-line-row {
+  display: grid; grid-template-columns: 4px minmax(0, 1fr) auto; align-items: start; gap: 12px;
+  padding: 13px 16px; border-bottom: 1px solid var(--line);
+}
+.real-line-row:last-child { border-bottom: 0; }
+.real-line-row.done { background: #fbfaf7; }
+.real-line-row > .line-badge { height: auto; align-self: stretch; min-height: 42px; }
+.real-line-main { min-width: 0; }
+.real-line-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.real-line-top strong { font-size: 14px; font-weight: 500; }
+.real-line-missing { font-size: 11.5px; color: var(--muted); margin-top: 5px; overflow-wrap: anywhere; }
+.real-line-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.real-line-actions .btn { white-space: nowrap; }
+.real-line-actions .small { text-align: right; max-width: 150px; }
+
 /* ---------- map ---------- */
 .map-shell { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-m); overflow: hidden; }
 .map-toolbar {
@@ -622,6 +638,10 @@ table.data.compact td, table.data.compact th { padding: 8px 10px; }
   .mobile-more.open { display: block; }
   .mobile-more .nav-item { min-height: 46px; }
   .grid.two, .grid.three { grid-template-columns: 1fr; }
+  .real-line-row { grid-template-columns: 4px minmax(0, 1fr); }
+  .real-line-actions { grid-column: 1 / -1; align-items: stretch; }
+  .real-line-actions .btn { width: 100%; }
+  .real-line-actions .small { text-align: left; max-width: none; }
   .page-head { margin-bottom: 14px; }
   .page-head h1 { font-size: 21px; }
   .quick-actions { grid-template-columns: 1fr; }
@@ -657,6 +677,11 @@ table.data.compact td, table.data.compact th { padding: 8px 10px; }
   .sheet-toggle svg { transition: transform 0.2s ease; }
   .station-panel.open .sheet-toggle svg { transform: rotate(90deg); }
   .grid.side { gap: 12px; }
+}
+
+@media (max-width: 700px) {
+  .table-wrap table.data.stations-table { min-width: 0; }
+  .stations-table .hide-xs { display: none !important; }
 }
 
 @media (max-width: 480px) {

@@ -1,8 +1,9 @@
-import type { CityData, CityState, GameState, StationData } from '../core/types';
+import type { CityData, CityState, GameState, LineData, StationData } from '../core/types';
 import { stationBonuses } from './upgrades';
 import { researchBonuses, type ResearchBonuses } from './research';
 import { infraBonuses } from './infrastructure';
 import { TRAIN_MAP } from './trains';
+import { CONNECTION_FEE, networkContext, realLineProgress, stationStatus, type StationStatus } from './network';
 
 /**
  * The economy runs on a compressed clock: one real second advances ECONOMY_SPEED
@@ -284,12 +285,55 @@ export function stationPurchasePrice(city: CityData, cs: CityState, station: Sta
   return Math.round(station.price * (1 + owned / 70));
 }
 
-export function availableStations(city: CityData, cs: CityState): StationData[] {
+/**
+ * Locked stations can still be bought: the extra connection fee pays for a new
+ * tunnel into the network, so a city with incomplete real-link data never
+ * becomes a dead end.
+ */
+export function stationPrice(city: CityData, cs: CityState, station: StationData, status?: StationStatus): number {
+  const st = status || stationStatus(networkContext(city, cs), station);
+  const base = stationPurchasePrice(city, cs, station);
+  return st === 'locked' ? Math.round(base * (1 + CONNECTION_FEE)) : base;
+}
+
+export function stationPurchaseCost(state: GameState, city: CityData, cs: CityState, station: StationData, status?: StationStatus): number {
+  const rb = researchBonuses(state.research);
+  return Math.round(stationPrice(city, cs, station, status) * (1 - rb.buildCost));
+}
+
+/**
+ * Exact cost of finishing a real line. It simulates the purchases in order:
+ * buying the first station on an untouched line makes the rest of that line
+ * available, so only the first one carries the connection surcharge.
+ */
+export function realLineMissingCost(state: GameState, city: CityData, cs: CityState, line: LineData): number {
+  const progress = realLineProgress(city, cs, line);
+  if (!progress.missingIds.length) return 0;
+  const byId = new Map(city.stations.map(s => [s.id, s]));
   const owned = new Set(Object.keys(cs.owned));
-  const out: StationData[] = [];
-  for (const s of city.stations) {
-    if (owned.has(s.id)) continue;
-    if (s.connections.some(c => owned.has(c))) out.push(s);
+  const rb = researchBonuses(state.research);
+  let ownedCount = owned.size;
+  let lineOwned = line.stationIds.some(id => owned.has(id));
+  let total = 0;
+
+  for (const id of progress.missingIds) {
+    const station = byId.get(id);
+    if (!station) continue;
+    const connected = station.connections.some(cid => owned.has(cid)) || (station.transfers || []).some(cid => owned.has(cid));
+    const status: StationStatus = lineOwned || connected ? 'available' : 'locked';
+    const base = Math.round(station.price * (1 + ownedCount / 70));
+    const price = status === 'locked' ? Math.round(base * (1 + CONNECTION_FEE)) : base;
+    total += Math.round(price * (1 - rb.buildCost));
+    owned.add(id);
+    ownedCount++;
+    lineOwned = true;
   }
-  return out.sort((a, b) => b.demand - a.demand);
+  return total;
+}
+
+export function availableStations(city: CityData, cs: CityState): StationData[] {
+  const ctx = networkContext(city, cs);
+  return city.stations
+    .filter(s => stationStatus(ctx, s) === 'available')
+    .sort((a, b) => b.demand - a.demand);
 }

@@ -106,6 +106,8 @@ export interface PlayerLine {
   fare: number;
   active: boolean;
   created: number;
+  /** Real city line this player line was built from, when created automatically. */
+  realLineId?: string;
 }
 
 export interface TrainInstance {

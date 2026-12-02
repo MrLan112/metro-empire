@@ -1,6 +1,7 @@
 import { escapeHtml, fmtInt, fmtMoney, fmtNum, fmtPct } from '../core/format';
 import { getLang, t } from '../i18n/i18n';
 import type { CityData, CityState, HistoryPoint, LineData, StationData } from '../core/types';
+import { networkContext, stationStatus } from '../game/network';
 import { icon } from './icons';
 
 export const esc = escapeHtml;
@@ -35,10 +36,9 @@ export function countryName(c: { countryRu: string; countryEn: string }): string
 }
 
 export function statusOf(city: CityData, cs: CityState, id: string): 'owned' | 'available' | 'locked' {
-  if (cs.owned[id]) return 'owned';
   const s = city.stations.find(x => x.id === id);
-  if (s?.connections.some(c => cs.owned[c])) return 'available';
-  return 'locked';
+  if (!s) return 'locked';
+  return stationStatus(networkContext(city, cs), s);
 }
 
 export function statusChip(status: 'owned' | 'available' | 'locked'): string {

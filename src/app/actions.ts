@@ -1,8 +1,8 @@
 ﻿import type { CityData, CityState, GameState, StationData } from '../core/types';
 import { getStore, notify, persist, scheduleSave, toast, ensureCity, currentCity, currentCityState, recomputeMetrics, setRoute } from '../app/store';
 import {
-  assignTrain, bestStartPair, buyAttraction, buyResearch, buyStation, buyTrain, buyUpgrade,
-  createLine, deleteLine, ensureCityState, repairStation, repairTrain, resolveEvent, setFare,
+  assignTrain, bestStartPair, buyAttraction, buyRealLineStations, buyResearch, buyStation, buyTrain, buyUpgrade,
+  createLine, createRealLine, deleteLine, ensureCityState, repairStation, repairTrain, resolveEvent, setFare,
   startGame, toggleLine, unlockCity, upgradeAttraction, upgradeInfrastructure, type ActionResult,
 } from '../game/actions';
 import { t } from '../i18n/i18n';
@@ -223,6 +223,16 @@ export async function handleAction(action: string, el: HTMLElement): Promise<voi
       const res = createLine(s.state, city, cs, draft.stations, nameInput?.value || '', colorInput?.dataset.lineColor || draft.color);
       if (res.ok) s.ui.lineDraft = { stations: [], name: '', color: '#0E6B5B' };
       afterAction(res);
+      break;
+    }
+    case 'create-real-line': {
+      if (!city || !cs) return;
+      afterAction(createRealLine(s.state, city, cs, d('id')));
+      break;
+    }
+    case 'buy-real-line-stations': {
+      if (!city || !cs) return;
+      afterAction(buyRealLineStations(s.state, city, cs, d('id')));
       break;
     }
     case 'save-now': {

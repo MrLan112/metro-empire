@@ -1,13 +1,48 @@
 import { getLang, t } from '../../i18n/i18n';
-import { esc, money, int, pct, stationName, progress, empty } from '../dom';
+import { esc, money, int, stationName, lineName, progress, empty } from '../dom';
 import { icon } from '../icons';
 import type { Store } from '../../app/store';
-import type { CityData, CityState } from '../../core/types';
-import type { CityMetrics } from '../../game/economy';
+import type { CityData, CityState, LineData } from '../../core/types';
+import { realLineMissingCost, type CityMetrics } from '../../game/economy';
+import { realLineProgress } from '../../game/network';
 import { pluralCount } from '../../core/format';
 import { TRAINS } from '../../game/trains';
 
 const COLORS = ['#C2542C', '#0E6B5B', '#2F5D8A', '#8A6A2F', '#6A4C93', '#A23B5A', '#4C7A3F', '#3F6E75', '#B03A3A', '#17191C'];
+
+function sameStationSet(a: string[], b: string[]): boolean {
+  if (a.length !== b.length) return false;
+  const set = new Set(a);
+  return b.every(id => set.has(id));
+}
+
+interface RealLineRow {
+  line: LineData;
+  order: string[];
+  ownedIds: string[];
+  missingIds: string[];
+  created: boolean;
+  missingCost: number;
+}
+
+function realLineRows(s: Store, city: CityData, cs: CityState): RealLineRow[] {
+  return city.lines.map(line => {
+    const progress = realLineProgress(city, cs, line);
+    const created = cs.lines.some(l => l.realLineId === line.id || sameStationSet(l.stationIds, progress.order));
+    return {
+      line,
+      order: progress.order,
+      ownedIds: progress.ownedIds,
+      missingIds: progress.missingIds,
+      created,
+      missingCost: progress.missingIds.length ? realLineMissingCost(s.state, city, cs, line) : 0,
+    };
+  }).sort((a, b) => {
+    if (a.created !== b.created) return a.created ? 1 : -1;
+    if (a.missingIds.length !== b.missingIds.length) return a.missingIds.length - b.missingIds.length;
+    return lineName(a.line).localeCompare(lineName(b.line), getLang() === 'ru' ? 'ru' : 'en');
+  });
+}
 
 export function renderLines(s: Store, metrics: CityMetrics): string {
   const { state, ui } = s;
@@ -17,8 +52,61 @@ export function renderLines(s: Store, metrics: CityMetrics): string {
   const lang = getLang();
   const draft = ui.lineDraft;
   const owned = city.stations.filter(st => cs.owned[st.id]);
+  const rows = realLineRows(s, city, cs);
+  const createdCount = rows.filter(r => r.created).length;
 
-  const list = cs.lines.length ? cs.lines.map(line => {
+  const realList = rows.map(row => {
+    const total = row.order.length;
+    const ownedCount = row.ownedIds.length;
+    const complete = total >= 2 && row.missingIds.length === 0;
+    const missingNames = row.missingIds.slice(0, 6).map(id => {
+      const st = city.stations.find(x => x.id === id);
+      return st ? stationName(st) : id;
+    });
+    const moreNames = row.missingIds.length > missingNames.length ? ` +${row.missingIds.length - missingNames.length}` : '';
+    const missingHint = row.missingIds.length
+      ? `${t('lines.missingHint', { count: pluralCount(row.missingIds.length, lang, ['станцию', 'станции', 'станций'], ['station', 'stations']) })} · ${t('lines.missingTotal', { price: money(row.missingCost) })}`
+      : t('lines.allOwned');
+
+    let action = '';
+    if (total < 2) {
+      action = `<span class="chip">${esc(t('lines.noStationsData'))}</span>`;
+    } else if (row.created) {
+      action = `<span class="chip ok">${esc(t('lines.createdReal'))}</span>`;
+    } else if (complete) {
+      action = `<button class="btn sm" data-action="create-real-line" data-id="${esc(row.line.id)}">${icon('plus', 15)} ${esc(t('lines.createReal'))}</button>`;
+    } else {
+      const affordable = state.money >= row.missingCost;
+      action = `<button class="btn sm secondary" data-action="buy-real-line-stations" data-id="${esc(row.line.id)}" ${affordable ? '' : 'disabled'}>${icon('plus', 15)} ${esc(t('lines.buyMissing'))}</button>
+        ${affordable ? '' : `<span class="small muted">${esc(t('lines.needMoney', { price: money(row.missingCost - state.money) }))}</span>`}`;
+    }
+
+    return `<div class="real-line-row${row.created ? ' done' : ''}">
+      <span class="line-badge" style="background:${esc(row.line.color)}"></span>
+      <div class="real-line-main">
+        <div class="real-line-top">
+          <strong>${esc(lineName(row.line))}</strong>
+          <span class="chip">${int(ownedCount)} / ${int(total)}</span>
+        </div>
+        ${progress(total ? (ownedCount / total) * 100 : 0, complete ? '' : 'signal')}
+        <div class="small muted mt8">${esc(missingHint)}</div>
+        ${missingNames.length ? `<div class="real-line-missing">${esc(missingNames.join(' · '))}${moreNames ? esc(moreNames) : ''}</div>` : ''}
+      </div>
+      <div class="real-line-actions">${action}</div>
+    </div>`;
+  }).join('');
+
+  const realPanel = `<section class="panel">
+    <div class="panel-head">
+      <div><h2>${esc(t('lines.realTitle'))}</h2><p class="small muted" style="margin:2px 0 0">${esc(t('lines.realSubtitle'))}</p></div>
+      <span class="chip accent">${int(createdCount)} / ${int(city.lines.length)}</span>
+    </div>
+    ${rows.length
+      ? `<div class="panel-body flush"><div class="real-line-list">${realList}</div></div>`
+      : `<div class="panel-body">${empty(t('lines.noRealLines'), '', '')}</div>`}
+  </section>`;
+
+  const playerList = cs.lines.length ? cs.lines.map(line => {
     const lm = metrics.lineMetrics.find(l => l.id === line.id);
     const names = line.stationIds.map(id => city.stations.find(x => x.id === id)).filter(Boolean).map(st => stationName(st!));
     const route = names.length > 3 ? `${names[0]} — ${names[names.length - 1]}` : names.join(' · ');
@@ -70,8 +158,11 @@ export function renderLines(s: Store, metrics: CityMetrics): string {
     </div>`;
   }).join('') : `<div class="panel"><div class="panel-body">${empty(t('lines.noLines'), '', `<a class="btn" href="#/stations" data-action="go" data-route="stations">${esc(t('overview.buyStation'))}</a>`)}</div></div>`;
 
-  const draftPanel = `<section class="panel">
-    <div class="panel-head"><h2>${esc(t('lines.create'))}</h2></div>
+  const manualPanel = `<section class="panel">
+    <div class="panel-head">
+      <div><h2>${esc(t('lines.manualTitle'))}</h2><p class="small muted" style="margin:2px 0 0">${esc(t('lines.manualHint'))}</p></div>
+      <span class="chip">${esc(t('lines.optional'))}</span>
+    </div>
     <div class="panel-body">
       <p class="small muted mb12">${esc(t('lines.pathHint'))}</p>
       <div class="grid two" style="gap:14px">
@@ -94,9 +185,11 @@ export function renderLines(s: Store, metrics: CityMetrics): string {
 
   return `
     <div class="page-head"><div><h1>${esc(t('lines.title'))}</h1><p>${esc(t('lines.subtitle'))}</p></div>
-      <div class="page-actions"><span class="chip">${esc(pluralCount(cs.lines.length, getLang(), ['линия', 'линии', 'линий'], ['line', 'lines']))}</span></div></div>
-    <div class="grid side">
-      <div class="stack">${list}</div>
-      <div class="stack">${draftPanel}</div>
+      <div class="page-actions"><span class="chip">${esc(pluralCount(cs.lines.length, lang, ['линия', 'линии', 'линий'], ['line', 'lines']))}</span></div></div>
+    <div class="stack">
+      ${realPanel}
+      ${cs.lines.length ? `<div class="page-head" style="margin-top:4px"><div><h1 style="font-size:19px">${esc(t('lines.myLines'))}</h1><p class="muted small">${esc(t('lines.myLinesHint'))}</p></div></div>` : ''}
+      ${playerList}
+      ${manualPanel}
     </div>`;
 }

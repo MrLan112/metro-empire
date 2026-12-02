@@ -4,7 +4,7 @@ import { icon } from '../icons';
 import type { Store } from '../../app/store';
 import type { CityData, CityState, StationData } from '../../core/types';
 import { stationBonuses, UPGRADES, upgradeCost, upgradeGate, upgradeName } from '../../game/upgrades';
-import { stationPurchasePrice, type CityMetrics } from '../../game/economy';
+import { stationPrice, type CityMetrics } from '../../game/economy';
 import { RESEARCH_MAP } from '../../game/research';
 
 export function renderStations(s: Store, metrics: CityMetrics): string {
@@ -37,12 +37,12 @@ export function renderStations(s: Store, metrics: CityMetrics): string {
       <th></th>
     </tr></thead>
     <tbody>${shown.map(({ st, status }) => {
-      const price = stationPurchasePrice(city, cs, st);
+      const price = stationPrice(city, cs, st, status);
       const act = status === 'owned'
         ? `<button class="btn sm secondary" data-action="select-station" data-id="${esc(st.id)}">${esc(t('common.details'))}</button>`
         : status === 'available'
           ? `<button class="btn sm" data-action="buy-station" data-id="${esc(st.id)}" ${state.money < price ? 'disabled' : ''}>${esc(t('common.buy'))} ${money(price)}</button>`
-          : `<span class="chip">${esc(t('common.locked'))}</span>`;
+          : `<button class="btn sm secondary" data-action="buy-station" data-id="${esc(st.id)}" ${state.money < price ? 'disabled' : ''}>${esc(t('stations.buyConnection'))} ${money(price)}</button>`;
       return `<tr>
         <td><div class="name">${esc(stationName(st))}</div><div class="sub">${st.lat != null ? `${st.lat.toFixed(3)}, ${st.lon!.toFixed(3)}` : esc(t('map.noCoords'))}</div></td>
         <td class="hide-xs">${st.lines.length ? esc(city.lines.filter(l => st.lines.includes(l.id)).map(l => lineName(l)).join(' · ')) : '—'}</td>

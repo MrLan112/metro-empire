@@ -6,7 +6,7 @@ import type { CityData, CityState, PlayerLine, StationData } from '../../core/ty
 import { layoutCity } from '../../maps/layout';
 import { stationBonuses, UPGRADES, upgradeCost } from '../../game/upgrades';
 import type { CityMetrics } from '../../game/economy';
-import { stationPurchasePrice } from '../../game/economy';
+import { stationPrice } from '../../game/economy';
 import { pluralCount } from '../../core/format';
 
 const MEDALS = ['#B03A3A', '#2F5D8A', '#0E6B5B'];
@@ -131,8 +131,7 @@ function renderStationPanel(city: CityData, cs: CityState, st: StationData, metr
   const own = cs.owned[st.id];
   const m = metrics.stationMetrics.get(st.id);
   const lines = city.lines.filter(l => st.lines.includes(l.id));
-  const hadBuy = status === 'available';
-  const price = stationPurchasePrice(city, cs, st);
+  const price = stationPrice(city, cs, st, status);
   const lang = getLang();
 
   const header = `<div class="station-title">
@@ -158,7 +157,8 @@ function renderStationPanel(city: CityData, cs: CityState, st: StationData, metr
   if (status === 'available') {
     actions = `<button class="btn block" data-action="buy-station" data-id="${escapeAttr(st.id)}">${icon('pin', 17)} ${esc(t('stations.buyFor'))} ${money(price)}</button>`;
   } else if (status === 'locked') {
-    actions = `<p class="small muted">${esc(t('stations.notAdjacent'))}</p>`;
+    actions = `<p class="small muted">${esc(t('stations.connectionHint'))}</p>
+      <button class="btn block" data-action="buy-station" data-id="${escapeAttr(st.id)}">${icon('plug', 17)} ${esc(t('stations.buyConnection'))} ${money(price)}</button>`;
   } else if (status === 'owned') {
     const b = stationBonuses(own?.upgrades);
     const upgradeRows = UPGRADES.slice(0, 6).map(def => {
@@ -180,13 +180,12 @@ function renderStationPanel(city: CityData, cs: CityState, st: StationData, metr
 }
 
 function renderStationList(city: CityData, cs: CityState, metrics: CityMetrics): string {
-  const status = statusOf;
   const rows = city.stations
-    .filter(s => cs.owned[s.id] || s.connections.some(c => cs.owned[c]))
+    .map(s => ({ s, st: statusOf(city, cs, s.id) }))
+    .filter(x => x.st !== 'locked')
+    .sort((a, b) => (a.st === 'owned' ? 0 : 1) - (b.st === 'owned' ? 0 : 1) || b.s.demand - a.s.demand)
     .slice(0, 24)
-    .map(s => {
-      const st = status(city, cs, s.id);
-      const m = metrics.stationMetrics.get(s.id);
+    .map(({ s, st }) => {
       return `<tr data-action="select-station" data-id="${escapeAttr(s.id)}" style="cursor:pointer">
         <td class="name">${esc(stationName(s))}</td>
         <td class="num">${int(s.demand)}</td>

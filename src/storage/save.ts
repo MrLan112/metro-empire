@@ -94,10 +94,15 @@ export function migrate(state: GameState): GameState {
     cs.history = Array.isArray(cs.history) ? cs.history : [];
     cs.stats = cs.stats || { revenue: 0, expenses: 0, passengers: 0, tourists: 0, satisfaction: 0, reputation: 0, efficiency: 0 };
     cs.totals = cs.totals || { revenue: 0, expenses: 0, passengers: 0, tourists: 0 };
+    cs.lines = Array.isArray(cs.lines) ? cs.lines : [];
+    cs.trains = Array.isArray(cs.trains) ? cs.trains : [];
+    cs.owned = cs.owned && typeof cs.owned === 'object' ? cs.owned : {};
     for (const line of cs.lines) {
+      line.stationIds = Array.isArray(line.stationIds) ? line.stationIds : [];
       line.trainIds = Array.isArray(line.trainIds) ? line.trainIds : [];
       line.active = line.active !== false;
       line.fare = line.fare || 1;
+      line.realLineId = typeof line.realLineId === 'string' ? line.realLineId : undefined;
     }
     for (const t of cs.trains) if (typeof t.condition !== 'number') t.condition = 100;
     for (const st of Object.values(cs.owned)) if (typeof st.condition !== 'number') st.condition = 100;
