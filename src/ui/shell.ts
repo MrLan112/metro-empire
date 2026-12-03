@@ -163,5 +163,6 @@ export function renderModal(s: Store): string {
 }
 
 export function renderToasts(s: Store): string {
-  return s.ui.toasts.map(t => `<div class="toast ${t.kind === 'err' ? 'err' : t.kind === 'ok' ? 'ok' : ''}">${esc(t.text)}</div>`).join('');
+  // Keep the newest messages only: a burst of rewards should not cover the page.
+  return s.ui.toasts.slice(-3).map(t => `<div class="toast ${t.kind === 'err' ? 'err' : t.kind === 'ok' ? 'ok' : ''}">${esc(t.text)}</div>`).join('');
 }

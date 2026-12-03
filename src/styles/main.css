@@ -669,7 +669,7 @@ table.data.compact td, table.data.compact th { padding: 7px 10px; }
   .page-head { margin-bottom: 14px; }
   .page-head h1 { font-size: 21px; }
   .quick-actions { grid-template-columns: 1fr; }
-  .toasts { left: 12px; right: 12px; top: calc(var(--topbar) + 10px); bottom: auto; max-width: none; }
+  .toasts { left: 12px; right: 12px; top: auto; bottom: calc(56px + env(safe-area-inset-bottom) + 10px); max-width: none; }
   #tutorial-root { left: 12px; right: 12px; bottom: calc(64px + env(safe-area-inset-bottom)); display: flex; justify-content: flex-end; }
   .tut-card { width: 100%; max-width: none; }
   .tut-desc { font-size: 13px; }

@@ -30,6 +30,39 @@ let lastRenderAt = 0;
 let renderQueued = false;
 let queuedForce = false;
 let lastTutorialSig = '';
+let lastRenderedRoute = '';
+
+interface ScrollSnapshot {
+  y: number;
+  items: { selector: string; index: number; top: number; left: number }[];
+}
+
+// The ticker re-renders the view while money changes. Capturing the scroll
+// position before replacing the DOM and restoring it afterwards keeps long
+// station, line and research lists from jumping back to the top.
+const SCROLLERS = ['.table-wrap', '.station-scroll', '.check-list', '.cat-tabs', '.modal-body'];
+
+function captureScroll(): ScrollSnapshot {
+  const items: ScrollSnapshot['items'] = [];
+  for (const selector of SCROLLERS) {
+    document.querySelectorAll<HTMLElement>(selector).forEach((el, index) => {
+      if (el.scrollTop > 0 || el.scrollLeft > 0) {
+        items.push({ selector, index, top: el.scrollTop, left: el.scrollLeft });
+      }
+    });
+  }
+  return { y: window.scrollY || document.documentElement.scrollTop || 0, items };
+}
+
+function restoreScroll(snapshot: ScrollSnapshot): void {
+  for (const item of snapshot.items) {
+    const el = document.querySelectorAll<HTMLElement>(item.selector)[item.index];
+    if (!el) continue;
+    el.scrollTop = item.top;
+    el.scrollLeft = item.left;
+  }
+  window.scrollTo(0, snapshot.y);
+}
 
 function metricsSignature(s: ReturnType<typeof getStore>): string {
   const m = s.metrics;
@@ -109,6 +142,7 @@ function render(force = false): void {
       bindOnboarding();
     }
     shellSignature = '';
+    lastRenderedRoute = ui.route;
     return;
   }
 
@@ -139,6 +173,8 @@ function render(force = false): void {
   }
 
   lastRenderAt = performance.now();
+  const routeChanged = ui.route !== lastRenderedRoute;
+  const scroll = routeChanged ? null : captureScroll();
   const content = routeContent(s, metric);
   viewSignature = sig;
   const shell = renderShell(s, content);
@@ -154,6 +190,8 @@ function render(force = false): void {
   if (toasts) toasts.innerHTML = renderToasts(s);
   const modalRoot = document.getElementById('modal-root');
   if (modalRoot) modalRoot.innerHTML = renderModal(s);
+  if (scroll) restoreScroll(scroll);
+  lastRenderedRoute = ui.route;
   updateLive(s);
   if (isMap) initMapInteractions();
   bindViewInputs();

@@ -1,4 +1,4 @@
-import type { CityData, CityState, GameState, PlayerLine, StationData } from '../core/types';
+import type { CityData, CityState, GameState, LineData, PlayerLine, StationData } from '../core/types';
 import { uid } from '../core/format';
 import { RESEARCH_MAP, researchCost } from './research';
 import { UPGRADE_MAP, upgradeCost, upgradeGate } from './upgrades';
@@ -7,7 +7,10 @@ import { INFRA_MAP, infraCost } from './infrastructure';
 import { EVENTS, EVENT_MAP, applyEventChoice } from './events';
 import { createCityState } from '../storage/save';
 import { realLineMissingCost, stationPurchaseCost } from './economy';
-import { networkContext, realLineProgress, stationStatus } from './network';
+import {
+  missingPurchaseOrder, networkContext, pickOwnedRun, realLineOrder, realLineProgress,
+  realOwnedRuns, stationStatus,
+} from './network';
 
 export interface ActionResult {
   ok: boolean;
@@ -22,6 +25,27 @@ const fail = (key: string, params?: Record<string, string | number>): ActionResu
 export function ensureCityState(state: GameState, cityId: string): CityState {
   if (!state.cities[cityId]) state.cities[cityId] = createCityState();
   return state.cities[cityId];
+}
+
+/** Keep an opened real line in sync with the stations the player owns now. */
+function syncRealLine(city: CityData, cs: CityState, real: LineData): void {
+  const playerLine = cs.lines.find(l => l.realLineId === real.id);
+  if (!playerLine) return;
+  const run = pickOwnedRun(realOwnedRuns(city, cs, real), playerLine.stationIds);
+  if (!run) return;
+  const same = run.length === playerLine.stationIds.length
+    && run.every((id, index) => id === playerLine.stationIds[index]);
+  if (!same) playerLine.stationIds = run;
+}
+
+function syncRealLinesForStation(city: CityData, cs: CityState, stationId: string): void {
+  for (const real of city.lines) {
+    if (real.stationIds.includes(stationId)) syncRealLine(city, cs, real);
+  }
+}
+
+function sharedRealLine(city: CityData, ids: string[]): LineData | null {
+  return city.lines.find(line => ids.every(id => line.stationIds.includes(id))) || null;
 }
 
 export function startGame(state: GameState, cityId: string, pair: [string, string]): ActionResult {
@@ -47,6 +71,7 @@ export function buyStation(state: GameState, city: CityData, cs: CityState, stat
   state.money -= price;
   cs.owned[station.id] = { upgrades: {}, condition: 100, boughtAt: Date.now() };
   cs.totals.expenses += 0;
+  syncRealLinesForStation(city, cs, station.id);
   state.log.push({ t: Date.now(), key: 'log.buyStation', params: { name: station.nameRu } });
   if (state.tutorialStep === 0) { state.tutorialStep = 1; state.settings.tutorialCollapsed = false; }
   return ok(status === 'locked' ? 'stations.boughtConnected' : 'stations.bought', { name: station.nameRu });
@@ -90,21 +115,37 @@ export function createLine(
       if (p && (!best || p.length > best.path.length)) best = { a: uniq[i], b: uniq[j], path: p };
     }
   }
-  if (!best) return fail('lines.invalidPath');
-  if (!uniq.every(id => best!.path.includes(id))) return fail('lines.invalidPath');
-  const sig = best.path.join('>');
-  if (cs.lines.some(l => l.stationIds.join('>') === sig || l.stationIds.join('>') === [...best!.path].reverse().join('>'))) {
+  let path: string[] | null = best && uniq.every(id => best!.path.includes(id)) ? best.path : null;
+  let realLineId: string | undefined;
+  if (!path) {
+    // Real-line neighbours are connected by the metro line even when the
+    // adjacency dataset has a gap. Order the chosen stations along that line
+    // instead of rejecting the route as "not connected".
+    const shared = sharedRealLine(city, uniq);
+    if (shared) {
+      const along = realLineOrder(city, shared, new Set(uniq)).filter(id => uniq.includes(id));
+      if (along.length === uniq.length) {
+        path = along;
+        realLineId = shared.id;
+      }
+    }
+  }
+  if (!path) return fail('lines.invalidPath');
+  if (realLineId && cs.lines.some(l => l.realLineId === realLineId)) return fail('error.lineExists');
+  const sig = path.join('>');
+  if (cs.lines.some(l => l.stationIds.join('>') === sig || l.stationIds.join('>') === [...path!].reverse().join('>'))) {
     return fail('error.lineExists');
   }
   const line: PlayerLine = {
     id: uid('line'),
     name: name.trim() || (state.settings.language === 'ru' ? `Линия ${cs.lines.length + 1}` : `Line ${cs.lines.length + 1}`),
     color,
-    stationIds: best.path,
+    stationIds: path,
     trainIds: [],
     fare: 1,
     active: true,
     created: Date.now(),
+    realLineId,
   };
   cs.lines.push(line);
   if (state.tutorialStep === 1) { state.tutorialStep = 2; state.settings.tutorialCollapsed = false; }
@@ -118,9 +159,9 @@ function sameStationSet(a: string[], b: string[]): boolean {
 }
 
 /**
- * A real line becomes a player route only when every one of its stations is
- * owned. The route order comes from the real line data, not from manual
- * station picking, so a complete line always produces a usable route.
+ * Opens a real line from all owned stations, or from the longest owned segment
+ * when the line is still incomplete. Buying more stations later extends the
+ * same player line automatically.
  */
 export function createRealLine(state: GameState, city: CityData, cs: CityState, realLineId: string): ActionResult {
   const real = city.lines.find(l => l.id === realLineId);
@@ -128,15 +169,17 @@ export function createRealLine(state: GameState, city: CityData, cs: CityState, 
   if (cs.lines.some(l => l.realLineId === realLineId)) return fail('error.lineExists');
   const progress = realLineProgress(city, cs, real);
   if (progress.order.length < 2) return fail('lines.noStationsData');
-  if (progress.missingIds.length) return fail('lines.needStations', { count: progress.missingIds.length });
-  if (cs.lines.some(l => sameStationSet(l.stationIds, progress.order))) return fail('error.lineExists');
+  const run = pickOwnedRun(realOwnedRuns(city, cs, real));
+  const stations = progress.missingIds.length ? (run || []) : progress.order;
+  if (stations.length < 2) return fail('lines.needTwoOwned');
+  if (cs.lines.some(l => sameStationSet(l.stationIds, stations))) return fail('error.lineExists');
 
   const name = state.settings.language === 'ru' ? real.nameRu : real.nameEn;
   const line: PlayerLine = {
     id: uid('line'),
     name: name || (state.settings.language === 'ru' ? `Линия ${cs.lines.length + 1}` : `Line ${cs.lines.length + 1}`),
     color: real.color || '#0E6B5B',
-    stationIds: progress.order,
+    stationIds: stations,
     trainIds: [],
     fare: 1,
     active: true,
@@ -148,18 +191,25 @@ export function createRealLine(state: GameState, city: CityData, cs: CityState, 
   return ok('lines.created', { name: line.name }, line);
 }
 
-/** Buy every still-missing station on a real line in one action. */
-export function buyRealLineStations(state: GameState, city: CityData, cs: CityState, realLineId: string): ActionResult {
+/**
+ * Buy missing stations starting from the owned part of the line. Purchases are
+ * partial: whatever the wallet allows is bought and the rest stays available,
+ * so a large line never becomes an all-or-nothing purchase.
+ */
+export function buyRealLineStations(
+  state: GameState, city: CityData, cs: CityState, realLineId: string,
+  limit = 1,
+): ActionResult {
   const real = city.lines.find(l => l.id === realLineId);
   if (!real) return fail('error.invalidAction');
-  const progress = realLineProgress(city, cs, real);
-  if (!progress.missingIds.length) return fail('lines.allOwned');
-  const total = realLineMissingCost(state, city, cs, real);
-  if (state.money < total) return fail('common.notEnoughMoney');
+  const playerLine = cs.lines.find(l => l.realLineId === real.id);
+  const order = missingPurchaseOrder(city, cs, real, playerLine?.stationIds || []);
+  if (!order.length) return fail('lines.allOwned');
 
   const byId = new Map(city.stations.map(s => [s.id, s]));
   let bought = 0;
-  for (const id of progress.missingIds) {
+  for (const id of order) {
+    if (bought >= limit) break;
     const station = byId.get(id);
     if (!station) continue;
     const status = stationStatus(networkContext(city, cs), station);
@@ -167,44 +217,51 @@ export function buyRealLineStations(state: GameState, city: CityData, cs: CitySt
     if (state.money < price) break;
     state.money -= price;
     cs.owned[id] = { upgrades: {}, condition: 100, boughtAt: Date.now() };
+    syncRealLinesForStation(city, cs, id);
     state.log.push({ t: Date.now(), key: 'log.buyStation', params: { name: station.nameRu } });
     bought++;
   }
   if (!bought) return fail('common.notEnoughMoney');
+  syncRealLine(city, cs, real);
   if (state.tutorialStep === 0) { state.tutorialStep = 1; state.settings.tutorialCollapsed = false; }
-  return ok('lines.boughtMissing', { count: bought });
+  const left = order.length - bought;
+  return ok(left > 0 ? 'lines.boughtMissingLeft' : 'lines.boughtMissing', { count: bought, left });
 }
 
 /**
- * Finish and open every real line the player can currently afford. Complete
- * lines are opened first, then the cheapest unfinished lines are bought one by
- * one. This is the city-wide "collect everything" action; it never spends more
- * than the wallet and never invents stations.
+ * Open every line that already has an owned segment, then finish lines whose
+ * full remaining cost fits the budget. This never invents stations and never
+ * spends more than the wallet.
  */
 export function collectAllRealLines(state: GameState, city: CityData, cs: CityState): ActionResult {
-  const rows = city.lines.map(line => {
+  const candidates = city.lines.filter(line => {
     const progress = realLineProgress(city, cs, line);
-    const created = cs.lines.some(l => l.realLineId === line.id || sameStationSet(l.stationIds, progress.order));
-    return { line, order: progress.order, created, cost: progress.missingIds.length ? realLineMissingCost(state, city, cs, line) : 0 };
-  }).filter(r => r.order.length >= 2 && !r.created)
-    .sort((a, b) => a.cost - b.cost || a.order.length - b.order.length);
+    return progress.order.length >= 2
+      && !cs.lines.some(l => l.realLineId === line.id || sameStationSet(l.stationIds, progress.order));
+  });
 
   let bought = 0;
   let created = 0;
-  for (const row of rows) {
-    const progress = realLineProgress(city, cs, row.line);
-    if (!progress.missingIds.length) {
-      const res = createRealLine(state, city, cs, row.line.id);
-      if (res.ok) created++;
-      continue;
-    }
-    const cost = realLineMissingCost(state, city, cs, row.line);
-    if (state.money < cost) continue;
-    const res = buyRealLineStations(state, city, cs, row.line.id);
+
+  // First pass: opening an owned segment is free.
+  for (const line of candidates) {
+    const res = createRealLine(state, city, cs, line.id);
+    if (res.ok) created++;
+  }
+
+  // Second pass: complete lines that fit the budget.
+  for (const line of candidates) {
+    const opened = cs.lines.find(l => l.realLineId === line.id);
+    const progress = realLineProgress(city, cs, line);
+    if (!progress.missingIds.length) continue;
+    if (realLineMissingCost(state, city, cs, line) > state.money) continue;
+    const res = buyRealLineStations(state, city, cs, line.id, Number.POSITIVE_INFINITY);
     if (!res.ok) continue;
     bought += Number(res.params?.count || 0);
-    const after = createRealLine(state, city, cs, row.line.id);
-    if (after.ok) created++;
+    if (!opened) {
+      const after = createRealLine(state, city, cs, line.id);
+      if (after.ok) created++;
+    }
   }
 
   if (!bought && !created) return fail('lines.nothingToCollect');

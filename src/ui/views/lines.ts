@@ -3,8 +3,8 @@ import { esc, money, int, stationName, lineName, progress, empty } from '../dom'
 import { icon } from '../icons';
 import type { Store } from '../../app/store';
 import type { CityData, CityState, LineData } from '../../core/types';
-import { realLineMissingCost, type CityMetrics } from '../../game/economy';
-import { realLineProgress } from '../../game/network';
+import { realLineMissingCost, realLineNextStation, type CityMetrics } from '../../game/economy';
+import { pickOwnedRun, realLineProgress, realOwnedRuns } from '../../game/network';
 import { pluralCount } from '../../core/format';
 import { TRAINS } from '../../game/trains';
 
@@ -22,19 +22,26 @@ interface RealLineRow {
   ownedIds: string[];
   missingIds: string[];
   created: boolean;
+  createdStations: number;
+  run: string[] | null;
+  nextCost: number;
   missingCost: number;
 }
 
 function realLineRows(s: Store, city: CityData, cs: CityState): RealLineRow[] {
   return city.lines.map(line => {
     const progress = realLineProgress(city, cs, line);
-    const created = cs.lines.some(l => l.realLineId === line.id || sameStationSet(l.stationIds, progress.order));
+    const playerLine = cs.lines.find(l => l.realLineId === line.id || sameStationSet(l.stationIds, progress.order));
+    const next = realLineNextStation(s.state, city, cs, line);
     return {
       line,
       order: progress.order,
       ownedIds: progress.ownedIds,
       missingIds: progress.missingIds,
-      created,
+      created: !!playerLine,
+      createdStations: playerLine?.stationIds.length || 0,
+      run: pickOwnedRun(realOwnedRuns(city, cs, line)),
+      nextCost: next?.cost || 0,
       missingCost: progress.missingIds.length ? realLineMissingCost(s.state, city, cs, line) : 0,
     };
   }).sort((a, b) => {
@@ -64,21 +71,41 @@ export function renderLines(s: Store, metrics: CityMetrics): string {
       return st ? stationName(st) : id;
     });
     const moreNames = row.missingIds.length > missingNames.length ? ` +${row.missingIds.length - missingNames.length}` : '';
-    const missingHint = row.missingIds.length
-      ? `${t('lines.missingHint', { count: pluralCount(row.missingIds.length, lang, ['станцию', 'станции', 'станций'], ['station', 'stations']) })} · ${t('lines.missingTotal', { price: money(row.missingCost) })}`
-      : t('lines.allOwned');
+    let missingHint: string;
+    if (!row.missingIds.length) {
+      missingHint = t('lines.allOwned');
+    } else if (row.run && row.run.length >= 2 && !row.created) {
+      missingHint = `${t('lines.segmentHint', { owned: ownedCount, total, count: row.run.length })} · ${t('lines.missingTotal', { price: money(row.missingCost) })}`;
+    } else if (row.created && row.createdStations < total) {
+      missingHint = `${t('lines.segmentOpenHint', { owned: ownedCount, total })} · ${t('lines.missingTotal', { price: money(row.missingCost) })}`;
+    } else {
+      missingHint = `${t('lines.missingHint', { count: pluralCount(row.missingIds.length, lang, ['станцию', 'станции', 'станций'], ['station', 'stations']) })} · ${t('lines.missingTotal', { price: money(row.missingCost) })}`;
+    }
+
+    const canBuyNext = row.nextCost > 0 && state.money >= row.nextCost;
+    const buyLabel = ownedCount === 0 ? t('lines.buyFirst') : t('lines.buyNext');
+    const buyButton = row.nextCost
+      ? `<button class="btn sm secondary" data-action="buy-real-line-stations" data-id="${esc(row.line.id)}" ${canBuyNext ? '' : 'disabled'}>${icon('plus', 15)} ${esc(buyLabel)} ${money(row.nextCost)}</button>`
+      : '';
+    const needHint = row.nextCost && !canBuyNext
+      ? `<span class="small muted">${esc(t('lines.needMoney', { price: money(row.nextCost - state.money) }))}</span>`
+      : '';
 
     let action = '';
     if (total < 2) {
       action = `<span class="chip">${esc(t('lines.noStationsData'))}</span>`;
     } else if (row.created) {
-      action = `<span class="chip ok">${esc(t('lines.createdReal'))}</span>`;
+      const label = row.createdStations < total
+        ? t('lines.segmentOpen', { count: row.createdStations })
+        : t('lines.createdReal');
+      action = `<span class="chip ok">${esc(label)}</span>${row.createdStations < total ? `${buyButton}${needHint}` : ''}`;
     } else if (complete) {
       action = `<button class="btn sm" data-action="create-real-line" data-id="${esc(row.line.id)}">${icon('plus', 15)} ${esc(t('lines.createReal'))}</button>`;
     } else {
-      const affordable = state.money >= row.missingCost;
-      action = `<button class="btn sm secondary" data-action="buy-real-line-stations" data-id="${esc(row.line.id)}" ${affordable ? '' : 'disabled'}>${icon('plus', 15)} ${esc(t('lines.buyMissing'))}</button>
-        ${affordable ? '' : `<span class="small muted">${esc(t('lines.needMoney', { price: money(row.missingCost - state.money) }))}</span>`}`;
+      const segmentButton = row.run && row.run.length >= 2
+        ? `<button class="btn sm" data-action="create-real-line" data-id="${esc(row.line.id)}">${icon('route', 15)} ${esc(t('lines.createSegment', { count: row.run.length }))}</button>`
+        : '';
+      action = `${segmentButton}${buyButton}${needHint}`;
     }
 
     return `<div class="real-line-row${row.created ? ' done' : ''}">
@@ -190,9 +217,8 @@ export function renderLines(s: Store, metrics: CityMetrics): string {
     <div class="page-head"><div><h1>${esc(t('lines.title'))}</h1><p>${esc(t('lines.subtitle'))}</p></div>
       <div class="page-actions"><span class="chip">${esc(pluralCount(cs.lines.length, lang, ['линия', 'линии', 'линий'], ['line', 'lines']))}</span></div></div>
     <div class="stack">
+      ${cs.lines.length ? `<div class="page-head" style="margin-top:4px"><div><h1 style="font-size:19px">${esc(t('lines.myLines'))}</h1><p class="muted small">${esc(t('lines.myLinesHint'))}</p></div></div>${playerList}` : ''}
       ${realPanel}
-      ${cs.lines.length ? `<div class="page-head" style="margin-top:4px"><div><h1 style="font-size:19px">${esc(t('lines.myLines'))}</h1><p class="muted small">${esc(t('lines.myLinesHint'))}</p></div></div>` : ''}
-      ${playerList}
       ${manualPanel}
     </div>`;
 }

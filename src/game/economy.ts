@@ -3,7 +3,7 @@ import { stationBonuses } from './upgrades';
 import { researchBonuses, type ResearchBonuses } from './research';
 import { infraBonuses } from './infrastructure';
 import { TRAIN_MAP } from './trains';
-import { CONNECTION_FEE, networkContext, realLineProgress, stationStatus, type StationStatus } from './network';
+import { CONNECTION_FEE, missingPurchaseOrder, networkContext, realLineProgress, stationStatus, type StationStatus } from './network';
 
 /**
  * The economy runs on a compressed clock: one real second advances ECONOMY_SPEED
@@ -313,10 +313,11 @@ export function realLineMissingCost(state: GameState, city: CityData, cs: CitySt
   const owned = new Set(Object.keys(cs.owned));
   const rb = researchBonuses(state.research);
   let ownedCount = owned.size;
-  let lineOwned = line.stationIds.some(id => owned.has(id));
+  let lineOwned = progress.ownedIds.length > 0;
   let total = 0;
 
-  for (const id of progress.missingIds) {
+  const playerLine = cs.lines.find(l => l.realLineId === line.id);
+  for (const id of missingPurchaseOrder(city, cs, line, playerLine?.stationIds || [])) {
     const station = byId.get(id);
     if (!station) continue;
     const connected = station.connections.some(cid => owned.has(cid)) || (station.transfers || []).some(cid => owned.has(cid));
@@ -329,6 +330,19 @@ export function realLineMissingCost(state: GameState, city: CityData, cs: CitySt
     lineOwned = true;
   }
   return total;
+}
+
+/** Price of the next station that would actually extend the owned part. */
+export function realLineNextStation(
+  state: GameState, city: CityData, cs: CityState, line: LineData,
+): { id: string; cost: number } | null {
+  const playerLine = cs.lines.find(l => l.realLineId === line.id);
+  const nextId = missingPurchaseOrder(city, cs, line, playerLine?.stationIds || [])[0];
+  if (!nextId) return null;
+  const station = city.stations.find(s => s.id === nextId);
+  if (!station) return null;
+  const status = stationStatus(networkContext(city, cs), station);
+  return { id: nextId, cost: stationPurchaseCost(state, city, cs, station, status) };
 }
 
 export function availableStations(city: CityData, cs: CityState): StationData[] {

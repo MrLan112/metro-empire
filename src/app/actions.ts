@@ -81,8 +81,12 @@ export async function handleAction(action: string, el: HTMLElement): Promise<voi
       break;
     }
     case 'select-station': {
+      // Opens the station card on the map, so "Details" in the station list
+      // always leads somewhere visible.
+      if (s.ui.route !== 'map') setRoute('map');
       s.ui.selectedStation = d('id');
-      notify();
+      s.ui.sheetOpen = true;
+      notify(true);
       break;
     }
     case 'close-station': {
@@ -223,11 +227,14 @@ export async function handleAction(action: string, el: HTMLElement): Promise<voi
       const res = createLine(s.state, city, cs, draft.stations, nameInput?.value || '', colorInput?.dataset.lineColor || draft.color);
       if (res.ok) s.ui.lineDraft = { stations: [], name: '', color: '#0E6B5B' };
       afterAction(res);
+      if (res.ok) window.scrollTo({ top: 0, behavior: 'auto' });
       break;
     }
     case 'create-real-line': {
       if (!city || !cs) return;
-      afterAction(createRealLine(s.state, city, cs, d('id')));
+      const res = createRealLine(s.state, city, cs, d('id'));
+      afterAction(res);
+      if (res.ok) window.scrollTo({ top: 0, behavior: 'auto' });
       break;
     }
     case 'buy-real-line-stations': {
@@ -237,7 +244,9 @@ export async function handleAction(action: string, el: HTMLElement): Promise<voi
     }
     case 'collect-real-lines': {
       if (!city || !cs) return;
-      afterAction(collectAllRealLines(s.state, city, cs));
+      const res = collectAllRealLines(s.state, city, cs);
+      afterAction(res);
+      if (res.ok) window.scrollTo({ top: 0, behavior: 'auto' });
       break;
     }
     case 'save-now': {
