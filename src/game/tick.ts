@@ -2,6 +2,7 @@ import type { CityData, CityState, GameState, OfflineReport } from '../core/type
 import { computeCity, type CityMetrics } from './economy';
 import { achievementContext, ACHIEVEMENTS } from './achievements';
 import { EVENTS, type EventDef } from './events';
+import { transitPayout } from './transit';
 import { uid } from '../core/format';
 
 export interface TickResult {
@@ -23,7 +24,14 @@ export function simulateTick(
   const hours = dtSeconds / 3600;
   const income = metrics.totalRevenue * hours;
   const expenses = metrics.totalExpenses * hours;
-  state.money += income - expenses;
+  // Line ticket revenue is paid when a train reaches a station. Everything
+  // else stays continuous, so the hourly rate is unchanged while the wallet
+  // moves in visible train-sized chunks. The active revenue modifier is applied
+  // to the deferred part too, otherwise a temporary boost would be lost.
+  const revenueModifier = cs.modifiers.until > now ? cs.modifiers.revenue : 1;
+  const lineRevenue = metrics.lineMetrics.reduce((sum, line) => sum + line.revenue, 0) * revenueModifier;
+  const transit = transitPayout(cs, metrics, now - dtSeconds * 1000, now);
+  state.money += (metrics.totalRevenue - lineRevenue) * hours + transit.amount * revenueModifier - expenses;
   state.researchPoints += metrics.researchGain * hours;
 
   cs.stats.revenue = metrics.totalRevenue;

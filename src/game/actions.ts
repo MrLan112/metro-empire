@@ -175,6 +175,42 @@ export function buyRealLineStations(state: GameState, city: CityData, cs: CitySt
   return ok('lines.boughtMissing', { count: bought });
 }
 
+/**
+ * Finish and open every real line the player can currently afford. Complete
+ * lines are opened first, then the cheapest unfinished lines are bought one by
+ * one. This is the city-wide "collect everything" action; it never spends more
+ * than the wallet and never invents stations.
+ */
+export function collectAllRealLines(state: GameState, city: CityData, cs: CityState): ActionResult {
+  const rows = city.lines.map(line => {
+    const progress = realLineProgress(city, cs, line);
+    const created = cs.lines.some(l => l.realLineId === line.id || sameStationSet(l.stationIds, progress.order));
+    return { line, order: progress.order, created, cost: progress.missingIds.length ? realLineMissingCost(state, city, cs, line) : 0 };
+  }).filter(r => r.order.length >= 2 && !r.created)
+    .sort((a, b) => a.cost - b.cost || a.order.length - b.order.length);
+
+  let bought = 0;
+  let created = 0;
+  for (const row of rows) {
+    const progress = realLineProgress(city, cs, row.line);
+    if (!progress.missingIds.length) {
+      const res = createRealLine(state, city, cs, row.line.id);
+      if (res.ok) created++;
+      continue;
+    }
+    const cost = realLineMissingCost(state, city, cs, row.line);
+    if (state.money < cost) continue;
+    const res = buyRealLineStations(state, city, cs, row.line.id);
+    if (!res.ok) continue;
+    bought += Number(res.params?.count || 0);
+    const after = createRealLine(state, city, cs, row.line.id);
+    if (after.ok) created++;
+  }
+
+  if (!bought && !created) return fail('lines.nothingToCollect');
+  return ok('lines.collectedAll', { bought, created });
+}
+
 export function deleteLine(cs: CityState, lineId: string): ActionResult {
   const line = cs.lines.find(l => l.id === lineId);
   if (!line) return fail('error.invalidAction');

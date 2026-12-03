@@ -8,7 +8,7 @@ import { realLineProgress } from '../../game/network';
 import { pluralCount } from '../../core/format';
 import { TRAINS } from '../../game/trains';
 
-const COLORS = ['#C2542C', '#0E6B5B', '#2F5D8A', '#8A6A2F', '#6A4C93', '#A23B5A', '#4C7A3F', '#3F6E75', '#B03A3A', '#17191C'];
+const COLORS = ['#C2410C', '#0B5D7A', '#2F5D8A', '#8A6A2F', '#6A4C93', '#A23B5A', '#4C7A3F', '#3F6E75', '#B02A37', '#10161D'];
 
 function sameStationSet(a: string[], b: string[]): boolean {
   if (a.length !== b.length) return false;
@@ -99,7 +99,10 @@ export function renderLines(s: Store, metrics: CityMetrics): string {
   const realPanel = `<section class="panel">
     <div class="panel-head">
       <div><h2>${esc(t('lines.realTitle'))}</h2><p class="small muted" style="margin:2px 0 0">${esc(t('lines.realSubtitle'))}</p></div>
-      <span class="chip accent">${int(createdCount)} / ${int(city.lines.length)}</span>
+      <div class="row wrap" style="gap:8px">
+        <span class="chip accent">${int(createdCount)} / ${int(city.lines.length)}</span>
+        ${createdCount < city.lines.length ? `<button class="btn sm" data-action="collect-real-lines" title="${esc(t('lines.collectHint'))}">${icon('route', 15)} ${esc(t('lines.collectAll'))}</button>` : ''}
+      </div>
     </div>
     ${rows.length
       ? `<div class="panel-body flush"><div class="real-line-list">${realList}</div></div>`

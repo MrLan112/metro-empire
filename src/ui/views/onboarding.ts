@@ -38,7 +38,7 @@ export function renderOnboarding(
       const stA = selectedCity.stations.find(s => s.id === a)!;
       const stB = selectedCity.stations.find(s => s.id === b)!;
       const active = selectedPair && selectedPair[0] === a && selectedPair[1] === b;
-      return `<button class="pair-btn" data-action="onboard-pair" data-a="${esc(a)}" data-b="${esc(b)}" style="${active ? 'border-color:var(--accent);background:#f6fbf9' : ''}">
+      return `<button class="pair-btn" data-action="onboard-pair" data-a="${esc(a)}" data-b="${esc(b)}" style="${active ? 'border-color:var(--accent);background:var(--accent-soft)' : ''}">
         <span class="icon" style="color:var(--accent)">${icon('pin', 16)}</span>
         <span>${esc(loc(stA.nameRu, stA.nameEn))}</span>
         <span class="arrow">${icon('arrow', 14)}</span>

@@ -113,7 +113,7 @@ function apply(svg: SVGSVGElement, v: ViewState): void {
   if (!layers) return;
   layers.setAttribute('transform', `translate(${v.x.toFixed(2)} ${v.y.toFixed(2)}) scale(${v.k.toFixed(3)})`);
   const labels = svg.querySelector('#map-labels') as SVGGElement | null;
-  if (labels) labels.style.display = v.k > 0.75 ? '' : 'none';
+  if (labels) labels.style.display = v.k > 1.45 ? '' : 'none';
 }
 
 function zoomAt(view: ViewState, svg: SVGSVGElement, clientX: number, clientY: number, factor: number): void {

@@ -25,8 +25,8 @@
 
 1. При первом запуске выберите город и стартовую пару станций.
 2. Покупайте станции. Доступные станции примыкают к вашей сети или идут по уже начатой реальной линии. Станцию без связи тоже можно купить — кнопка «Подключить за …» строит к ней отдельный тоннель с наценкой 60 %.
-3. Откройте «Линии»: там показаны все реальные линии города с прогрессом «куплено / всего» и подсказкой «Купите ещё N станций, чтобы создать линию». Купите недостающие одной кнопкой или создайте линию, когда собраны все её станции, — маршрут построится автоматически по реальному порядку станций.
-4. Купите поезд и назначьте его на линию — пассажиры начнут приносить доход.
+3. Откройте «Линии»: там показаны все реальные линии города с прогрессом «куплено / всего» и подсказкой «Купите ещё N станций, чтобы создать линию». Купите недостающие одной кнопкой, создайте линию, когда собраны все её станции, или нажмите «Собрать все возможные» — маршрут построится автоматически по реальному порядку станций.
+4. Купите поезд и назначьте его на линию — пассажиры начнут приносить доход. На карте поезда видимо идут по маршруту, а выручка от билетов начисляется в момент прибытия на станцию (сумма за час при этом не меняется).
 5. Вкладывайтесь в улучшения станций, инфраструктуру и исследования: они поднимают спрос, провозную способность и маржу.
 6. Открывайте достопримечательности рядом со станциями — это туризм и дополнительный доход.
 7. Когда город станет прибыльным, откройте следующий город в разделе «Империя».
@@ -101,6 +101,6 @@ docs/           архитектура и данные
 
 METRO EMPIRE is a client-side metro management and economy sim: real station data for 123 cities, line building, trains, upgrades, research, attractions, multi-city empire, offline income (up to 12 h), RU/EN UI, local saves with JSON export/import.
 
-Stations unlock along owned real lines and adjacent links; a station outside the network can still be connected for a 60% surcharge, so expansion never dead-ends. On the Lines screen each real line shows owned/total stations and the remaining cost; once every station is owned, the route is created automatically in real line order. The manual line builder remains as an optional fallback.
+Stations unlock along owned real lines and adjacent links; a station outside the network can still be connected for a 60% surcharge, so expansion never dead-ends. On the Lines screen each real line shows owned/total stations and the remaining cost; once every station is owned, the route is created automatically in real line order, and “Collect all possible” finishes every affordable line at once. The manual line builder remains as an optional fallback. Trains are animated along their routes on the map, and ticket revenue is paid out at each station arrival while hourly totals stay the same.
 
 Play at **https://mrlan112.github.io/metro-empire/**. On Windows install it from Chrome/Edge as a PWA. On iPhone open the link in Safari → Share → Add to Home Screen. Progress stays on your device; use Settings → Export/Import to move a save.

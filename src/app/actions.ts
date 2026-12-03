@@ -2,7 +2,7 @@
 import { getStore, notify, persist, scheduleSave, toast, ensureCity, currentCity, currentCityState, recomputeMetrics, setRoute } from '../app/store';
 import {
   assignTrain, bestStartPair, buyAttraction, buyRealLineStations, buyResearch, buyStation, buyTrain, buyUpgrade,
-  createLine, createRealLine, deleteLine, ensureCityState, repairStation, repairTrain, resolveEvent, setFare,
+  collectAllRealLines, createLine, createRealLine, deleteLine, ensureCityState, repairStation, repairTrain, resolveEvent, setFare,
   startGame, toggleLine, unlockCity, upgradeAttraction, upgradeInfrastructure, type ActionResult,
 } from '../game/actions';
 import { t } from '../i18n/i18n';
@@ -18,7 +18,7 @@ function afterAction(result: ActionResult): void {
   }
   recomputeMetrics();
   scheduleSave(1200);
-  notify();
+  notify(true);
 }
 
 export async function handleAction(action: string, el: HTMLElement): Promise<void> {
@@ -233,6 +233,11 @@ export async function handleAction(action: string, el: HTMLElement): Promise<voi
     case 'buy-real-line-stations': {
       if (!city || !cs) return;
       afterAction(buyRealLineStations(s.state, city, cs, d('id')));
+      break;
+    }
+    case 'collect-real-lines': {
+      if (!city || !cs) return;
+      afterAction(collectAllRealLines(s.state, city, cs));
       break;
     }
     case 'save-now': {

@@ -40,7 +40,7 @@ export interface Store {
   cities: Map<string, CityData>;
   ui: UIState;
   metrics: CityMetrics | null;
-  listeners: Set<() => void>;
+  listeners: Set<(force?: boolean) => void>;
 }
 
 let store: Store | null = null;
@@ -50,11 +50,11 @@ export function getStore(): Store {
   return store;
 }
 
-export function notify(): void {
-  store?.listeners.forEach(fn => fn());
+export function notify(force = false): void {
+  store?.listeners.forEach(fn => fn(force));
 }
 
-export function subscribe(fn: () => void): () => void {
+export function subscribe(fn: (force?: boolean) => void): () => void {
   const s = getStore();
   s.listeners.add(fn);
   return () => s.listeners.delete(fn);

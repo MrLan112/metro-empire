@@ -28,6 +28,7 @@ let viewSignature = '';
 let onboardingHtml = '';
 let lastRenderAt = 0;
 let renderQueued = false;
+let queuedForce = false;
 let lastTutorialSig = '';
 
 function metricsSignature(s: ReturnType<typeof getStore>): string {
@@ -45,7 +46,7 @@ function viewKey(s: ReturnType<typeof getStore>): string {
   const cs = state.currentCity ? state.cities[state.currentCity] : null;
   return [
     ui.route, state.settings.language, state.currentCity,
-    ui.route === 'map' ? ui.selectedStation : '',
+    ui.route === 'map' ? state.settings.mapMode + '|' + ui.selectedStation : '',
     ui.route === 'map' ? (ui.sheetOpen ? 'sheet' : '') : '',
     ui.route === 'stations' ? ui.stationFilter + '|' + ui.stationQuery + '|' + Math.round(state.money / 500) : '',
     ui.route === 'research' ? ui.researchCategory : '',
@@ -66,12 +67,15 @@ function budgetLeft(): boolean {
 }
 
 function scheduleRender(force = false): void {
+  queuedForce = queuedForce || force;
   if (renderQueued) return;
   renderQueued = true;
   const run = (): void => {
     if (!renderQueued) return;
     renderQueued = false;
-    render(force);
+    const f = queuedForce;
+    queuedForce = false;
+    render(f);
   };
   if (typeof document !== 'undefined' && document.visibilityState === 'hidden') {
     window.setTimeout(run, 140);
@@ -124,11 +128,9 @@ function render(force = false): void {
   const active = document.activeElement as HTMLElement | null;
   const typing = !!active && (active.tagName === 'INPUT' || active.tagName === 'SELECT' || active.tagName === 'TEXTAREA');
   const isMap = ui.route === 'map';
-  const mapSig = `${viewKey(s)}|${state.settings.mapMode}|${ui.selectedStation}`;
 
   if (!force) {
     if (typing && !isMap) { updateLive(s); return; }
-    if (isMap && viewSignature.startsWith(mapSig)) { updateLive(s); return; }
     if (sig === viewSignature) { updateLive(s); return; }
     if (!budgetLeft()) {
       window.setTimeout(() => scheduleRender(), 220);
@@ -288,7 +290,7 @@ async function boot(): Promise<void> {
   if (hashRoute && ROUTES.includes(hashRoute) && getStore().state.currentCity) {
     getStore().ui.route = hashRoute as never;
   }
-  subscribe(() => scheduleRender());
+  subscribe((force) => scheduleRender(force));
   render(true);
   startTicker();
   setTimeout(() => { if (getStore().state.currentCity) void persist(); }, 8000);
@@ -314,7 +316,7 @@ document.addEventListener('click', async (e) => {
     s.ui.lineDraft.color = actionEl.dataset.lineColor || '#0E6B5B';
     return;
   }
-  if (action === 'line-draft' || action.startsWith('map-')) return;
+  if (action === 'line-draft' || action === 'map-zoom' || action === 'map-reset') return;
   if (consumeSuppressClick()) return;
   e.preventDefault();
   await handleAction(action, actionEl);

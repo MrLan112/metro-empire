@@ -8,8 +8,9 @@ import { stationBonuses, UPGRADES, upgradeCost } from '../../game/upgrades';
 import type { CityMetrics } from '../../game/economy';
 import { stationPrice } from '../../game/economy';
 import { pluralCount } from '../../core/format';
+import { renderMapTrains } from '../map-trains';
 
-const MEDALS = ['#B03A3A', '#2F5D8A', '#0E6B5B'];
+const MEDALS = ['#B02A37', '#2F5D8A', '#0B5D7A'];
 
 export function renderMap(s: Store, metrics: CityMetrics): string {
   const { state, ui } = s;
@@ -52,7 +53,7 @@ export function renderMap(s: Store, metrics: CityMetrics): string {
         </div>
         <div class="map-canvas" id="map-canvas" data-city="${esc(city.id)}">
           ${canvas}
-          <div class="map-hint">${esc(t('map.hint'))}</div>
+          <div class="map-hint">${esc(t('map.hint'))} ${esc(t('map.zoomHint'))}</div>
         </div>
         ${legend}
       </div>
@@ -73,7 +74,7 @@ function renderSvg(city: CityData, cs: CityState, pos: Map<string, { x: number; 
       if (pts.length < 2) continue;
       const d = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
       const owned = seg.filter(id => cs.owned[id]).length / seg.length;
-      const opacity = owned > 0 ? 0.85 : 0.32;
+      const opacity = owned > 0 ? 0.85 : 0.28;
       parts.push(`<path d="${d}" fill="none" stroke="${escapeAttr(line.color)}" stroke-width="${mode === 'geo' ? 3 : 5}" stroke-linecap="round" stroke-linejoin="round" opacity="${opacity}"/>`);
     }
   }
@@ -83,7 +84,7 @@ function renderSvg(city: CityData, cs: CityState, pos: Map<string, { x: number; 
     const pts = pl.stationIds.map(id => pos.get(id)).filter(Boolean) as { x: number; y: number }[];
     if (pts.length < 2) continue;
     const d = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
-    parts.push(`<path d="${d}" fill="none" stroke="#17191C" stroke-width="${mode === 'geo' ? 7 : 9}" stroke-linecap="round" stroke-linejoin="round" opacity="0.18"/>`);
+    parts.push(`<path d="${d}" fill="none" stroke="#10161d" stroke-width="${mode === 'geo' ? 7 : 9}" stroke-linecap="round" stroke-linejoin="round" opacity="0.16"/>`);
     parts.push(`<path d="${d}" fill="none" stroke="${escapeAttr(pl.color)}" stroke-width="${mode === 'geo' ? 4.5 : 6}" stroke-linecap="round" stroke-linejoin="round"/>`);
   }
 
@@ -94,34 +95,72 @@ function renderSvg(city: CityData, cs: CityState, pos: Map<string, { x: number; 
     const status = statusOf(city, cs, st.id);
     const interchange = st.lines.length > 1;
     const isSel = sel === st.id;
-    let r = 4.5, fill = '#b9b4a8', stroke = '#ffffff', sw = 1.5;
-    if (status === 'owned') { r = 6; fill = '#0E6B5B'; }
-    else if (status === 'available') { r = 5.5; fill = '#C2542C'; }
-    if (interchange) { fill = '#ffffff'; stroke = '#17191C'; sw = 2.5; if (status === 'owned') stroke = '#0E6B5B'; else if (status === 'available') stroke = '#C2542C'; }
-    if (isSel) parts.push(`<circle cx="${p.x}" cy="${p.y}" r="13" fill="none" stroke="#17191C" stroke-width="1.5" opacity="0.55"/>`);
+    let r = 4.5, fill = '#aeb8c1', stroke = '#ffffff', sw = 1.5;
+    if (status === 'owned') { r = 6; fill = '#0b5d7a'; }
+    else if (status === 'available') { r = 5.5; fill = '#c2410c'; }
+    if (interchange) { fill = '#ffffff'; stroke = '#10161d'; sw = 2.5; if (status === 'owned') stroke = '#0b5d7a'; else if (status === 'available') stroke = '#c2410c'; }
+    if (isSel) parts.push(`<circle cx="${p.x}" cy="${p.y}" r="13" fill="none" stroke="#10161d" stroke-width="1.5" opacity="0.55"/>`);
     parts.push(`<g class="station-node" data-action="select-station" data-id="${escapeAttr(st.id)}" tabindex="0" role="button" aria-label="${escapeAttr(stationName(st))}">
       <circle class="hit" cx="${p.x}" cy="${p.y}" r="14" fill="transparent"/>
       <circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>
     </g>`);
   }
 
-  // labels for owned + selected when zoomed enough (we always show owned to keep useful)
+  // Termini of active player lines are always labelled; the full set appears
+  // after zooming in, so a fully built city stays readable at a glance.
+  const keyIds = new Set<string>();
+  if (sel) keyIds.add(sel);
+  const activeLines = cs.lines
+    .filter(l => l.active && l.trainIds.length > 0 && l.stationIds.length > 1)
+    .sort((a, b) => b.trainIds.length - a.trainIds.length);
+  for (const line of activeLines) {
+    if (keyIds.size >= 16) break;
+    keyIds.add(line.stationIds[0]);
+    keyIds.add(line.stationIds[line.stationIds.length - 1]);
+  }
   const labelParts: string[] = [];
-  for (const st of city.stations) {
+  const keyLabelParts: string[] = [];
+  const placed: { x: number; y: number; w: number; h: number }[] = [];
+  const mobileLabels = typeof matchMedia !== 'undefined' && matchMedia('(max-width: 860px)').matches;
+  const labelScale = mobileLabels ? 1.45 : 1;
+
+  const ordered = [...city.stations]
+    .filter(st => cs.owned[st.id] || st.id === sel)
+    .sort((a, b) => {
+      const rank = (st: StationData): number => st.id === sel ? 0 : keyIds.has(st.id) ? 1 : 2;
+      return rank(a) - rank(b) || b.demand - a.demand;
+    });
+
+  for (const st of ordered) {
     const p = pos.get(st.id);
     if (!p) continue;
-    const status = statusOf(city, cs, st.id);
-    if (status !== 'owned' && st.id !== sel) continue;
-    labelParts.push(`<text x="${(p.x + 11).toFixed(1)}" y="${(p.y + 4).toFixed(1)}" font-size="11" fill="#17191C" paint-order="stroke" stroke="#F7F5F0" stroke-width="3" stroke-linejoin="round">${escapeText(stationName(st))}</text>`);
+    const key = keyIds.has(st.id);
+    const text = stationName(st);
+    const fontSize = key ? 12.5 : 11;
+    const x = p.x + 11;
+    const y = p.y + 4 - fontSize * labelScale;
+    const w = Math.max(18, text.length * fontSize * 0.56 * labelScale) + 2;
+    const h = fontSize * labelScale + 3;
+    const collides = placed.some(r => !(x > r.x + r.w || x + w < r.x || y > r.y + r.h || y + h < r.y));
+    // The selected station is always labelled; everything else is decluttered.
+    if (collides && st.id !== sel) continue;
+    placed.push({ x, y, w, h });
+    const markup = `<text x="${x.toFixed(1)}" y="${(p.y + 4).toFixed(1)}" font-size="${fontSize}" fill="#10161d" paint-order="stroke" stroke="#f8fafb" stroke-width="3" stroke-linejoin="round">${escapeText(text)}</text>`;
+    if (key) keyLabelParts.push(markup);
+    else labelParts.push(markup);
   }
 
+  const trains = renderMapTrains(cs, pos);
+
   return `<svg viewBox="0 0 1000 700" id="map-svg" role="img" aria-label="${escapeAttr(city.nameEn)}">
-    <defs><pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#E4E0D6" stroke-width="1"/></pattern></defs>
-    <rect width="1000" height="700" fill="#F7F5F0"/>
-    <rect width="1000" height="700" fill="url(#grid)" opacity="0.7"/>
+    <defs><pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#dfe5ea" stroke-width="1"/></pattern></defs>
+    <rect width="1000" height="700" fill="#f8fafb"/>
+    <rect width="1000" height="700" fill="url(#grid)" opacity="0.75"/>
     <g id="map-layers">
       <g id="map-lines">${parts.join('')}</g>
+      <g id="map-trains">${trains}</g>
       <g id="map-labels">${labelParts.join('')}</g>
+      <g id="map-key-labels">${keyLabelParts.join('')}</g>
     </g>
   </svg>`;
 }
