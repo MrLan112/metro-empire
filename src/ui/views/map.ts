@@ -4,7 +4,7 @@ import { icon } from '../icons';
 import type { Store } from '../../app/store';
 import type { CityData, CityState, PlayerLine, StationData } from '../../core/types';
 import { layoutCity } from '../../maps/layout';
-import { stationBonuses, UPGRADES, upgradeCost } from '../../game/upgrades';
+import { UPGRADES, upgradeCost, upgradeGate, hasAffordableUpgrade } from '../../game/upgrades';
 import type { CityMetrics } from '../../game/economy';
 import { stationPrice } from '../../game/economy';
 import { pluralCount } from '../../core/format';
@@ -32,7 +32,7 @@ export function renderMap(s: Store, metrics: CityMetrics): string {
     <span>${icon('route', 13)} ${esc(t('map.playerLines'))}</span>
   </div>`;
 
-  const panel = selected ? renderStationPanel(city, cs, selected, metrics) : renderStationList(city, cs, metrics);
+  const panel = selected ? renderStationPanel(city, cs, selected, metrics, state.research, state.money) : renderStationList(city, cs, metrics);
   const sheetOpen = !!selected || ui.sheetOpen;
 
   return `
@@ -165,7 +165,7 @@ function renderSvg(city: CityData, cs: CityState, pos: Map<string, { x: number; 
   </svg>`;
 }
 
-function renderStationPanel(city: CityData, cs: CityState, st: StationData, metrics: CityMetrics): string {
+function renderStationPanel(city: CityData, cs: CityState, st: StationData, metrics: CityMetrics, research: Record<string, number>, balance: number): string {
   const status = statusOf(city, cs, st.id);
   const own = cs.owned[st.id];
   const m = metrics.stationMetrics.get(st.id);
@@ -199,18 +199,27 @@ function renderStationPanel(city: CityData, cs: CityState, st: StationData, metr
     actions = `<p class="small muted">${esc(t('stations.connectionHint'))}</p>
       <button class="btn block" data-action="buy-station" data-id="${escapeAttr(st.id)}">${icon('plug', 17)} ${esc(t('stations.buyConnection'))} ${money(price)}</button>`;
   } else if (status === 'owned') {
-    const b = stationBonuses(own?.upgrades);
+    const canMax = hasAffordableUpgrade(own?.upgrades, research, city.costIndex, balance);
     const upgradeRows = UPGRADES.slice(0, 6).map(def => {
       const lvl = own?.upgrades[def.id] || 0;
+      const maxed = lvl >= def.maxLevel;
+      const gate = upgradeGate(def, lvl, research);
       const cost = upgradeCost(def, lvl, city.costIndex);
+      const canBuy = !maxed && !gate && balance >= cost;
+      const right = maxed
+        ? `<span class="chip ok">${esc(t('common.max'))}</span>`
+        : gate
+          ? `<span class="chip warn">${esc(t('stations.gate'))}</span>`
+          : `<button class="btn sm secondary" data-action="buy-upgrade" data-station="${escapeAttr(st.id)}" data-upgrade="${def.id}" ${canBuy ? '' : 'disabled'}>${money(cost)}</button>
+             <button class="btn sm ghost" data-action="max-upgrade" data-station="${escapeAttr(st.id)}" data-upgrade="${def.id}" title="${esc(t('max.hint'))}" ${canBuy ? '' : 'disabled'}>${esc(t('max.short'))}</button>`;
       return `<div class="row" style="justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)">
         <span class="small">${icon(def.icon, 14)} ${esc(lang === 'ru' ? def.name.ru : def.name.en)}</span>
-        <span class="row" style="gap:6px"><span class="mono small">${lvl} ${esc(t('stations.levelShort'))}</span>
-        <button class="btn sm secondary" data-action="buy-upgrade" data-station="${escapeAttr(st.id)}" data-upgrade="${def.id}" ${own && own.condition > 0 ? '' : ''}>${money(cost)}</button></span>
+        <span class="row" style="gap:5px;justify-content:flex-end;flex-wrap:wrap"><span class="mono small">${lvl} ${esc(t('stations.levelShort'))}</span>${right}</span>
       </div>`;
     }).join('');
-    actions = `<div class="mt8"><div class="small muted mb8">${esc(t('stations.upgrades'))}</div>${upgradeRows}
-      <button class="btn sm secondary block mt8" data-action="buy-station" data-id="${escapeAttr(st.id)}" disabled style="display:none"></button>
+    actions = `<div class="mt8">
+      <button class="btn sm block" data-action="max-upgrade" data-station="${escapeAttr(st.id)}" title="${esc(t('max.hint'))}" ${canMax ? '' : 'disabled'}>${icon('bolt', 15)} ${esc(t('max.upgrade'))}</button>
+      <div class="small muted mb8 mt12">${esc(t('stations.upgrades'))}</div>${upgradeRows}
       <a class="btn ghost sm block mt8" href="#/stations" data-action="go" data-route="stations">${esc(t('common.details'))} ${icon('chevron', 14)}</a></div>`;
   }
 

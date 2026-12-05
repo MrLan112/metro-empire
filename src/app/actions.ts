@@ -2,7 +2,8 @@
 import { getStore, notify, persist, scheduleSave, toast, ensureCity, currentCity, currentCityState, recomputeMetrics, setRoute } from '../app/store';
 import {
   assignTrain, bestStartPair, buyAttraction, buyRealLineStations, buyResearch, buyStation, buyTrain, buyUpgrade,
-  collectAllRealLines, createLine, createRealLine, deleteLine, ensureCityState, repairStation, repairTrain, resolveEvent, setFare,
+  collectAllRealLines, createLine, createRealLine, deleteLine, ensureCityState, maxAttraction, maxInfrastructure,
+  maxResearch, maxUpgradeStation, repairStation, repairTrain, resolveEvent, setFare,
   startGame, toggleLine, unlockCity, upgradeAttraction, upgradeInfrastructure, type ActionResult,
 } from '../game/actions';
 import { t } from '../i18n/i18n';
@@ -107,6 +108,11 @@ export async function handleAction(action: string, el: HTMLElement): Promise<voi
       afterAction(buyUpgrade(s.state, city, cs, d('station'), d('upgrade')));
       break;
     }
+    case 'max-upgrade': {
+      if (!city || !cs) return;
+      afterAction(maxUpgradeStation(s.state, city, cs, d('station'), d('upgrade') || undefined));
+      break;
+    }
     case 'repair-station': {
       if (!city || !cs) return;
       const st = city.stations.find(x => x.id === d('id'));
@@ -150,6 +156,10 @@ export async function handleAction(action: string, el: HTMLElement): Promise<voi
       afterAction(buyResearch(s.state, d('id')));
       break;
     }
+    case 'max-research': {
+      afterAction(maxResearch(s.state, d('id') || undefined, d('category') || undefined));
+      break;
+    }
     case 'research-cat': {
       s.ui.researchCategory = d('id');
       notify();
@@ -160,6 +170,11 @@ export async function handleAction(action: string, el: HTMLElement): Promise<voi
       afterAction(upgradeInfrastructure(s.state, city, cs, d('id')));
       break;
     }
+    case 'max-infra': {
+      if (!city || !cs) return;
+      afterAction(maxInfrastructure(s.state, city, cs, d('id') || undefined));
+      break;
+    }
     case 'buy-attraction': {
       if (!city || !cs) return;
       afterAction(buyAttraction(s.state, city, cs, d('id')));
@@ -168,6 +183,11 @@ export async function handleAction(action: string, el: HTMLElement): Promise<voi
     case 'upgrade-attraction': {
       if (!city || !cs) return;
       afterAction(upgradeAttraction(s.state, city, cs, d('id')));
+      break;
+    }
+    case 'max-attraction': {
+      if (!city || !cs) return;
+      afterAction(maxAttraction(s.state, city, cs, d('id') || undefined));
       break;
     }
     case 'unlock-city': {

@@ -75,6 +75,18 @@ export function infraCost(def: InfraDef, level: number, costIndex: number): numb
   return Math.round(def.baseCost * Math.pow(1.2, level) * (0.7 + costIndex * 0.3));
 }
 
+export function hasAffordableInfrastructure(
+  levels: Record<string, number>,
+  costIndex: number,
+  money: number,
+  defs: InfraDef[] = INFRASTRUCTURE,
+): boolean {
+  return defs.some(def => {
+    const lvl = levels[def.id] || 0;
+    return lvl < def.maxLevel && money >= infraCost(def, lvl, costIndex);
+  });
+}
+
 export interface InfraBonuses {
   capacity: number; speed: number; frequency: number; reliability: number;
   safety: number; satisfaction: number; expense: number;

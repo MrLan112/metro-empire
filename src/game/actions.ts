@@ -1,9 +1,10 @@
 import type { CityData, CityState, GameState, LineData, PlayerLine, StationData } from '../core/types';
-import { uid } from '../core/format';
-import { RESEARCH_MAP, researchCost } from './research';
-import { UPGRADE_MAP, upgradeCost, upgradeGate } from './upgrades';
+import { fmtInt, fmtMoney, uid } from '../core/format';
+import { RESEARCH, RESEARCH_MAP, researchCost, type ResearchDef } from './research';
+import { UPGRADES, UPGRADE_MAP, upgradeCost, upgradeGate, type UpgradeDef } from './upgrades';
 import { TRAIN_MAP } from './trains';
-import { INFRA_MAP, infraCost } from './infrastructure';
+import { INFRASTRUCTURE, INFRA_MAP, infraCost, type InfraDef } from './infrastructure';
+import { ATTRACTION_MAX_LEVEL, attractionBuyCost, attractionUpgradeCost } from './attractions';
 import { EVENTS, EVENT_MAP, applyEventChoice } from './events';
 import { createCityState } from '../storage/save';
 import { realLineMissingCost, stationPurchaseCost } from './economy';
@@ -21,6 +22,12 @@ export interface ActionResult {
 
 const ok = (key: string, params?: Record<string, string | number>, data?: unknown): ActionResult => ({ ok: true, key, params, data });
 const fail = (key: string, params?: Record<string, string | number>): ActionResult => ({ ok: false, key, params });
+
+function maxFailure(allMax: boolean, gated: boolean, points = false): ActionResult {
+  if (allMax) return fail('max.allMax');
+  if (gated) return fail('max.gated');
+  return fail(points ? 'common.notEnoughRp' : 'common.notEnoughMoney');
+}
 
 export function ensureCityState(state: GameState, cityId: string): CityState {
   if (!state.cities[cityId]) state.cities[cityId] = createCityState();
@@ -339,6 +346,52 @@ export function buyUpgrade(state: GameState, city: CityData, cs: CityState, stat
   return ok('toast.upgraded');
 }
 
+/**
+ * Spends the whole wallet on the cheapest next station upgrade, one level at a
+ * time. Buying cheapest-first maximises the number of levels a budget can buy.
+ * With an upgrade id only that upgrade is raised; otherwise every upgrade of
+ * the station is eligible.
+ */
+export function maxUpgradeStation(
+  state: GameState, city: CityData, cs: CityState, stationId: string, upgradeId?: string,
+): ActionResult {
+  const st = cs.owned[stationId];
+  if (!st) return fail('error.invalidAction');
+  const defs: UpgradeDef[] = upgradeId
+    ? [UPGRADE_MAP.get(upgradeId)].filter((d): d is UpgradeDef => !!d)
+    : UPGRADES;
+  if (!defs.length) return fail('error.invalidAction');
+
+  let levels = 0;
+  let spent = 0;
+  for (;;) {
+    let best: { def: UpgradeDef; lvl: number; cost: number } | null = null;
+    for (const def of defs) {
+      const lvl = st.upgrades[def.id] || 0;
+      if (lvl >= def.maxLevel || upgradeGate(def, lvl, state.research)) continue;
+      const cost = upgradeCost(def, lvl, city.costIndex);
+      if (state.money < cost) continue;
+      if (!best || cost < best.cost) best = { def, lvl, cost };
+    }
+    if (!best) break;
+    state.money -= best.cost;
+    st.upgrades[best.def.id] = best.lvl + 1;
+    levels++;
+    spent += best.cost;
+  }
+
+  if (!levels) {
+    const allMax = defs.every(def => (st.upgrades[def.id] || 0) >= def.maxLevel);
+    const gated = !allMax && defs.every(def => {
+      const lvl = st.upgrades[def.id] || 0;
+      return lvl >= def.maxLevel || !!upgradeGate(def, lvl, state.research);
+    });
+    return maxFailure(allMax, gated);
+  }
+  if (state.tutorialStep === 4) { state.tutorialStep = 5; state.settings.tutorialCollapsed = false; }
+  return ok('max.resultMoney', { count: levels, spent: fmtMoney(spent, state.settings.language) });
+}
+
 export function repairStation(state: GameState, city: CityData, cs: CityState, station: StationData): ActionResult {
   const st = cs.owned[station.id];
   if (!st) return fail('error.invalidAction');
@@ -374,6 +427,45 @@ export function buyResearch(state: GameState, defId: string): ActionResult {
   return ok('research.bought', { name: def.name.ru });
 }
 
+/**
+ * Spends all research points on the cheapest next level. An id restricts the
+ * purchase to one technology, a category to one branch, and neither to the
+ * whole tree.
+ */
+export function maxResearch(state: GameState, defId?: string, category?: string): ActionResult {
+  const defs: ResearchDef[] = defId
+    ? [RESEARCH_MAP.get(defId)].filter((d): d is ResearchDef => !!d)
+    : category
+      ? RESEARCH.filter(r => r.category === category)
+      : RESEARCH;
+  if (!defs.length) return fail('error.invalidAction');
+
+  let levels = 0;
+  let spent = 0;
+  for (;;) {
+    let best: { def: ResearchDef; lvl: number; cost: number } | null = null;
+    for (const def of defs) {
+      const lvl = state.research[def.id] || 0;
+      if (lvl >= def.maxLevel) continue;
+      const cost = researchCost(def, lvl);
+      if (state.researchPoints < cost) continue;
+      if (!best || cost < best.cost) best = { def, lvl, cost };
+    }
+    if (!best) break;
+    state.researchPoints -= best.cost;
+    state.research[best.def.id] = best.lvl + 1;
+    levels++;
+    spent += best.cost;
+  }
+
+  if (!levels) {
+    const allMax = defs.every(def => (state.research[def.id] || 0) >= def.maxLevel);
+    return maxFailure(allMax, false, true);
+  }
+  if (state.tutorialStep === 4) { state.tutorialStep = 5; state.settings.tutorialCollapsed = false; }
+  return ok('max.resultPoints', { count: levels, spent: fmtInt(spent, state.settings.language) });
+}
+
 export function upgradeInfrastructure(state: GameState, city: CityData, cs: CityState, id: string): ActionResult {
   const def = INFRA_MAP.get(id);
   if (!def) return fail('error.invalidAction');
@@ -386,11 +478,45 @@ export function upgradeInfrastructure(state: GameState, city: CityData, cs: City
   return ok('infra.bought');
 }
 
+/** Spends the whole wallet on the cheapest next infrastructure level. */
+export function maxInfrastructure(
+  state: GameState, city: CityData, cs: CityState, id?: string,
+): ActionResult {
+  const defs: InfraDef[] = id
+    ? [INFRA_MAP.get(id)].filter((d): d is InfraDef => !!d)
+    : INFRASTRUCTURE;
+  if (!defs.length) return fail('error.invalidAction');
+
+  let levels = 0;
+  let spent = 0;
+  for (;;) {
+    let best: { def: InfraDef; lvl: number; cost: number } | null = null;
+    for (const def of defs) {
+      const lvl = cs.infrastructure[def.id] || 0;
+      if (lvl >= def.maxLevel) continue;
+      const cost = infraCost(def, lvl, city.costIndex);
+      if (state.money < cost) continue;
+      if (!best || cost < best.cost) best = { def, lvl, cost };
+    }
+    if (!best) break;
+    state.money -= best.cost;
+    cs.infrastructure[best.def.id] = best.lvl + 1;
+    levels++;
+    spent += best.cost;
+  }
+
+  if (!levels) {
+    const allMax = defs.every(def => (cs.infrastructure[def.id] || 0) >= def.maxLevel);
+    return maxFailure(allMax, false);
+  }
+  return ok('max.resultMoney', { count: levels, spent: fmtMoney(spent, state.settings.language) });
+}
+
 export function buyAttraction(state: GameState, city: CityData, cs: CityState, id: string): ActionResult {
   const attr = city.attractions.find(a => a.id === id);
   if (!attr) return fail('error.invalidAction');
   if (cs.attractions[id]) return fail('error.invalidAction');
-  const cost = Math.round(attr.price * (0.8 + city.costIndex * 0.2));
+  const cost = attractionBuyCost(attr, city.costIndex);
   if (state.money < cost) return fail('common.notEnoughMoney');
   state.money -= cost;
   cs.attractions[id] = { level: 1, boughtAt: Date.now() };
@@ -401,12 +527,44 @@ export function upgradeAttraction(state: GameState, city: CityData, cs: CityStat
   const attr = city.attractions.find(a => a.id === id);
   const st = cs.attractions[id];
   if (!attr || !st) return fail('error.invalidAction');
-  if (st.level >= 10) return fail('common.max');
-  const cost = Math.round(attr.price * (0.55 + st.level * 0.35));
+  if (st.level >= ATTRACTION_MAX_LEVEL) return fail('common.max');
+  const cost = attractionUpgradeCost(attr, st.level);
   if (state.money < cost) return fail('common.notEnoughMoney');
   state.money -= cost;
   st.level++;
   return ok('attractions.upgraded');
+}
+
+/** Spends the whole wallet developing owned attractions, cheapest level first. */
+export function maxAttraction(
+  state: GameState, city: CityData, cs: CityState, id?: string,
+): ActionResult {
+  const attrs = city.attractions.filter(a => cs.attractions[a.id] && (!id || a.id === id));
+  if (!attrs.length) return fail('error.invalidAction');
+
+  let levels = 0;
+  let spent = 0;
+  for (;;) {
+    let best: { attr: (typeof attrs)[number]; level: number; cost: number } | null = null;
+    for (const attr of attrs) {
+      const st = cs.attractions[attr.id];
+      if (!st || st.level >= ATTRACTION_MAX_LEVEL) continue;
+      const cost = attractionUpgradeCost(attr, st.level);
+      if (state.money < cost) continue;
+      if (!best || cost < best.cost) best = { attr, level: st.level, cost };
+    }
+    if (!best) break;
+    state.money -= best.cost;
+    cs.attractions[best.attr.id].level = best.level + 1;
+    levels++;
+    spent += best.cost;
+  }
+
+  if (!levels) {
+    const allMax = attrs.every(a => cs.attractions[a.id].level >= ATTRACTION_MAX_LEVEL);
+    return maxFailure(allMax, false);
+  }
+  return ok('max.resultMoney', { count: levels, spent: fmtMoney(spent, state.settings.language) });
 }
 
 export function unlockCity(state: GameState, city: CityData): ActionResult {

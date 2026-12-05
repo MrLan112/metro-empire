@@ -163,6 +163,20 @@ export function upgradeGate(def: UpgradeDef, level: number, research: Record<str
   return null;
 }
 
+export function hasAffordableUpgrade(
+  upgrades: Record<string, number> | undefined,
+  research: Record<string, number>,
+  costIndex: number,
+  money: number,
+  defs: UpgradeDef[] = UPGRADES,
+): boolean {
+  return defs.some(def => {
+    const lvl = upgrades?.[def.id] || 0;
+    if (lvl >= def.maxLevel || upgradeGate(def, lvl, research)) return false;
+    return money >= upgradeCost(def, lvl, costIndex);
+  });
+}
+
 export function totalUpgradeLevels(owned: Record<string, StationState>): number {
   let n = 0;
   for (const s of Object.values(owned)) for (const l of Object.values(s.upgrades)) n += l;

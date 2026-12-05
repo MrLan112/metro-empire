@@ -219,6 +219,17 @@ export function researchCost(def: ResearchDef, level: number): number {
   return Math.round(def.cost * Math.pow(1.45, level));
 }
 
+export function hasAffordableResearch(
+  levels: Record<string, number>,
+  points: number,
+  defs: ResearchDef[] = RESEARCH,
+): boolean {
+  return defs.some(def => {
+    const lvl = levels[def.id] || 0;
+    return lvl < def.maxLevel && points >= researchCost(def, lvl);
+  });
+}
+
 export function researchName(id: string, lang: Lang): string {
   const d = RESEARCH_MAP.get(id);
   return d ? d.name[lang] : id;

@@ -277,6 +277,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .panel-body { padding: 16px; }
 .panel-body.flush { padding: 0; }
 .panel-foot { border-top: 1px solid var(--line); padding: 12px 16px; }
+.panel-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--surface); }
 
 .metric-grid {
   display: grid;
@@ -498,7 +499,8 @@ table.data.compact td, table.data.compact th { padding: 7px 10px; }
 }
 .card h3 { font-size: 15px; }
 .card .sub { font-size: 12px; color: var(--muted); }
-.card .card-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.card .card-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.card-actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; flex-wrap: wrap; }
 .card.locked { background: var(--surface-2); }
 .card .price { font-family: var(--mono); font-size: 14px; }
 .card .stat-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-2); }
@@ -517,6 +519,7 @@ table.data.compact td, table.data.compact th { padding: 7px 10px; }
 .research-item .effect { font-size: 12px; color: var(--ink-2); }
 .research-item .lvl { font-family: var(--mono); font-size: 12px; color: var(--muted); }
 .research-item .buy { align-self: center; }
+.buy-actions { display: flex; flex-direction: column; align-items: stretch; gap: 4px; }
 .cat-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
 .cat-tabs button {
   border: 1px solid var(--line); background: var(--surface); border-radius: 20px;

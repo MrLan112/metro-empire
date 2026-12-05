@@ -3,6 +3,7 @@ import { esc, money, int, pct, empty, attrName, stationName, iconForCategory, pr
 import { icon } from '../icons';
 import type { Store } from '../../app/store';
 import type { CityData, CityState } from '../../core/types';
+import { ATTRACTION_MAX_LEVEL, attractionBuyCost, attractionUpgradeCost, hasAffordableAttractionUpgrade } from '../../game/attractions';
 
 export function renderAttractions(s: Store): string {
   const { state } = s;
@@ -21,11 +22,13 @@ export function renderAttractions(s: Store): string {
     if (!groups.has(a.category)) groups.set(a.category, []);
     groups.get(a.category)!.push(a);
   }
+  const canMaxAll = hasAffordableAttractionUpgrade(cs.attractions, city.attractions, state.money);
 
   const card = (a: (typeof city.attractions)[number]): string => {
     const own = cs.attractions[a.id];
-    const cost = Math.round(a.price * (0.8 + city.costIndex * 0.2));
-    const nextCost = Math.round(a.price * (0.55 + (own?.level || 1) * 0.35));
+    const cost = attractionBuyCost(a, city.costIndex);
+    const nextCost = attractionUpgradeCost(a, own?.level ?? 1);
+    const maxed = !!own && own.level >= ATTRACTION_MAX_LEVEL;
     const near = a.nearestStation ? city.stations.find(st => st.id === a.nearestStation) : null;
     const income = (55 + a.baseRating * 95) * (own?.level || 1);
     return `<div class="card">
@@ -38,10 +41,10 @@ export function renderAttractions(s: Store): string {
         <div class="stat-row"><span>${esc(t('attractions.maintenance'))}</span><b>${int(a.maintenance)}</b></div>
         <div class="stat-row"><span>${esc(t('attractions.nearest'))}</span><b class="small" style="max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(near ? stationName(near) : '—')}</b></div>
       </div>
-      ${own ? `<div class="small muted">${esc(t('attractions.level'))}: ${own.level} / 10</div><div>${progress(own.level * 10)}</div>` : ''}
+      ${own ? `<div class="small muted">${esc(t('attractions.level'))}: ${own.level} / ${ATTRACTION_MAX_LEVEL}</div><div>${progress(own.level * 10)}</div>` : ''}
       <div class="card-foot">
         ${own
-          ? (own.level >= 10 ? `<span class="chip ok">${esc(t('common.max'))}</span>` : `<button class="btn sm" data-action="upgrade-attraction" data-id="${esc(a.id)}" ${state.money < nextCost ? 'disabled' : ''}>${esc(t('attractions.upgrade'))} ${money(nextCost)}</button>`)
+          ? (maxed ? `<span class="chip ok">${esc(t('common.max'))}</span>` : `<div class="card-actions"><button class="btn sm" data-action="upgrade-attraction" data-id="${esc(a.id)}" ${state.money < nextCost ? 'disabled' : ''}>${esc(t('attractions.upgrade'))} ${money(nextCost)}</button><button class="btn sm ghost" data-action="max-attraction" data-id="${esc(a.id)}" title="${esc(t('max.hint'))}" ${state.money < nextCost ? 'disabled' : ''}>${esc(t('max.short'))}</button></div>`)
           : `<span class="price">${money(cost)}</span><button class="btn sm" data-action="buy-attraction" data-id="${esc(a.id)}" ${state.money < cost ? 'disabled' : ''}>${esc(t('attractions.buy'))}</button>`}
       </div>
     </div>`;
@@ -56,7 +59,7 @@ export function renderAttractions(s: Store): string {
 
   return `
     <div class="page-head"><div><h1>${esc(t('attractions.title'))}</h1><p>${esc(t('attractions.subtitle'))} · ${esc(lang === 'ru' ? city.nameRu : city.nameEn)}</p></div>
-      <div class="page-actions"><span class="chip accent">${int(ownedCount)} / ${int(city.attractions.length)}</span></div></div>
+      <div class="page-actions"><button class="btn sm" data-action="max-attraction" title="${esc(t('max.hint'))}" ${canMaxAll ? '' : 'disabled'}>${icon('bolt', 15)} ${esc(t('max.all'))}</button><span class="chip accent">${int(ownedCount)} / ${int(city.attractions.length)}</span></div></div>
     <div class="panel mb16"><div class="panel-body"><p class="small muted">${esc(t('attractions.bonusHint'))}</p></div></div>
     ${sections}`;
 }

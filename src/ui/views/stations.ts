@@ -3,7 +3,7 @@ import { esc, money, int, pct, stationName, lineName, statusOf, progress, empty 
 import { icon } from '../icons';
 import type { Store } from '../../app/store';
 import type { CityData, CityState, StationData } from '../../core/types';
-import { stationBonuses, UPGRADES, upgradeCost, upgradeGate, upgradeName } from '../../game/upgrades';
+import { stationBonuses, UPGRADES, upgradeCost, upgradeGate, upgradeName, hasAffordableUpgrade } from '../../game/upgrades';
 import { stationPrice, type CityMetrics } from '../../game/economy';
 import { RESEARCH_MAP } from '../../game/research';
 
@@ -80,7 +80,11 @@ export function renderStationUpgrades(city: CityData, cs: CityState, st: Station
   if (!own) return '';
   const b = stationBonuses(own.upgrades);
   const m = Object.values(own.upgrades).reduce((a, v) => a + v, 0);
+  const canMax = hasAffordableUpgrade(own.upgrades, research, city.costIndex, balance);
   const lines = `<div class="panel-head"><div class="row"><span class="chip accent">${esc(t('common.owned'))}</span><h2>${esc(stationName(st))}</h2></div><span class="hint">${int(m)} ${esc(t('stations.levelShort'))} · ${esc(t('stations.condition'))} ${pct(own.condition)}</span></div>`;
+  const tools = `<div class="panel-tools">
+    <button class="btn sm" data-action="max-upgrade" data-station="${esc(st.id)}" title="${esc(t('max.hint'))}" ${canMax ? '' : 'disabled'}>${icon('bolt', 15)} ${esc(t('max.upgrade'))}</button>
+  </div>`;
   const rows = UPGRADES.map(def => {
     const lvl = own.upgrades[def.id] || 0;
     const maxed = lvl >= def.maxLevel;
@@ -92,10 +96,10 @@ export function renderStationUpgrades(city: CityData, cs: CityState, st: Station
       <td><div class="row" style="gap:7px">${icon(def.icon, 16)}<span class="name">${esc(upgradeName(def, lang))}</span></div><div class="sub">${esc(def.desc[lang])}</div></td>
       <td class="num">${lvl} / ${def.maxLevel}</td>
       <td class="num">${maxed ? '—' : money(cost)}</td>
-      <td class="right">${maxed ? `<span class="chip ok">${esc(t('common.max'))}</span>` : gate ? `<span class="chip warn">${esc(gateText)}</span>` : `<button class="btn sm secondary" data-action="buy-upgrade" data-station="${esc(st.id)}" data-upgrade="${def.id}" ${disabled ? 'disabled' : ''}>+1</button>`}</td>
+      <td class="right">${maxed ? `<span class="chip ok">${esc(t('common.max'))}</span>` : gate ? `<span class="chip warn">${esc(gateText)}</span>` : `<div class="row" style="gap:4px;justify-content:flex-end;flex-wrap:wrap"><button class="btn sm secondary" data-action="buy-upgrade" data-station="${esc(st.id)}" data-upgrade="${def.id}" ${disabled ? 'disabled' : ''}>+1</button><button class="btn sm ghost" data-action="max-upgrade" data-station="${esc(st.id)}" data-upgrade="${def.id}" title="${esc(t('max.hint'))}" ${disabled ? 'disabled' : ''}>${esc(t('max.short'))}</button></div>`}</td>
     </tr>`;
   }).join('');
-  return `<section class="panel">${lines}
+  return `<section class="panel">${lines}${tools}
     <div class="panel-body flush"><div class="table-wrap"><table class="data compact"><tbody>${rows}</tbody></table></div></div>
     <div class="panel-foot"><div class="row wrap small muted">
       <span>${esc(t('common.passengers'))}: ${(b.capacity * 100 - 100).toFixed(0)}%</span>
